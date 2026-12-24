@@ -2,7 +2,7 @@
 
 A local payment analytics platform built with Apache Kafka, PySpark Structured Streaming, and Delta Lake. It publishes deterministic payment lifecycles, keeps raw Kafka records for investigation, and serves event-time merchant metrics through Streamlit.
 
-[Watch the 48-second demo](docs/evidence/demo.webm) Â· [See the customer dashboard](docs/evidence/paying-customers-dashboard.png) Â· [Read the benchmark](docs/silver-sustained-load.md)
+[Watch the 48-second demo](docs/evidence/demo.webm) · [See the customer dashboard](docs/evidence/paying-customers-dashboard.png) · [Read the benchmark](docs/silver-sustained-load.md)
 
 ## Results on a local Docker stack
 
@@ -36,7 +36,7 @@ python ops/validate.py --project txintel-validation --output review-evidence/val
 python ops/benchmark.py --project txintel-validation --validation review-evidence/validation.json --output review-evidence/benchmark.json
 ```
 
-Use an empty project for validation. The driver deliberately stops the selected projectâ€™s broker and Spark driver. It records unit results, raw source counts, the independent Gold comparison, and observed recovery times. Run the benchmark after validation or against a new project. Choose distinct run IDs and a later event-time start when repeating against retained volumes. `DASHBOARD_PORT` and `GRAFANA_PORT` can be set for a parallel project.
+Use an empty project for validation. The driver deliberately stops the selected project’s broker and Spark driver. It records unit results, raw source counts, the independent Gold comparison, and observed recovery times. Run the benchmark after validation or against a new project. Choose distinct run IDs and a later event-time start when repeating against retained volumes. `DASHBOARD_PORT` and `GRAFANA_PORT` can be set for a parallel project.
 
 | Stage | Responsibility |
 | --- | --- |
@@ -47,7 +47,7 @@ Use an empty project for validation. The driver deliberately stops the selected 
 
 See the [architecture](docs/architecture.md), [contract and metric definitions](docs/data-model.md), [design decisions](docs/decisions.md), and [operations guide](docs/operations.md). See the [measured benchmark](docs/benchmark-results.md), [failure recovery results](docs/recovery-results.md), and [clean deployment check](docs/evidence/d-drive-smoke.json).
 
-See the [matched sustained-load comparison](docs/silver-sustained-load.md) for the current pipelineâ€™s Silver optimization and replay evidence.
+See the [matched sustained-load comparison](docs/silver-sustained-load.md) for the current pipeline’s Silver optimization and replay evidence.
 
 ## Demo
 
@@ -58,8 +58,3 @@ The [demo guide](docs/demo.md) shows how to publish a nine-record fixture, verif
 - [Data quality view](docs/evidence/data-quality.png)
 - [Grafana pipeline dashboard](docs/evidence/pipeline-dashboard.png)
 - [48-second recorded demo](docs/evidence/demo.webm) showing a real 916-event publication and the dashboard refresh
-
-## RÃ©sumÃ© description
-
-- Built a Kafka, PySpark Structured Streaming, and Delta Lake payment pipeline with checkpoint recovery, durable deduplication, and exact distinct-customer counts by merchant.
-- Reduced Silver p95 micro-batch time by 22% on a matched 100,025-event local workload and verified output parity through batch reconciliation, a post-commit crash, and replay.
