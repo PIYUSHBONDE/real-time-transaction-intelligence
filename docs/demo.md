@@ -1,6 +1,6 @@
-# Interview demo walkthrough
+# Payment pipeline demo
 
-Open the [48-second recording](evidence/demo.webm) to see the original business dashboard update during a real 916-event run. Open the populated [live dashboard](http://127.0.0.1:8511) or its [customer metric screenshot](evidence/paying-customers-dashboard.png) to see the new view. Use the steps below to demonstrate it with a nine-record fixture you can count by hand.
+Open the [48-second recording](evidence/demo.webm) to see the original business dashboard update during a real 916-event run. The [customer metric screenshot](evidence/paying-customers-dashboard.png) shows the distinct-customer view. Use the steps below to demonstrate it with a nine-record fixture you can count by hand.
 
 ## 1. Start a separate demo project
 
@@ -74,18 +74,8 @@ docker compose -p txintel-customers-demo exec -T producer python -m txintel.prod
 docker compose -p txintel-customers-demo exec -T dashboard python -m txintel.inspect_data --steps customers_seed customers --run-id customers-demo-replay
 ```
 
-Wait for the verifier to reconcile. Bronze and Silver each reach 18 rows because the replay creates nine new Kafka positions. The selected replay has nine duplicates and the four customer counts are identical. Keep the [integration evidence](evidence/paying-customers.json) open when presenting the measured run. The test also exercised an intentional Spark exit after the customer-count commit and verified recovery on the same checkpoint. The evidence run used an existing seven-record Silver snapshot to exercise the upgrade, so its raw row totals include that history.
+Wait for the verifier to reconcile. Bronze and Silver each reach 18 rows because the replay creates nine new Kafka positions. The selected replay has nine duplicates and the four customer counts are identical. The [integration evidence](evidence/paying-customers.json) records the measured run. The test also exercised an intentional Spark exit after the customer-count commit and verified recovery on the same checkpoint. The evidence run used an existing seven-record Silver snapshot to exercise the upgrade, so its raw row totals include that history.
 
 ```powershell
 docker compose -p txintel-customers-demo down
 ```
-
-## 5. Explain the implementation in an interview
-
-> I defined a paying customer as a unique customer ID with a successful capture at a merchant during a UTC event-time window. Spark consumes accepted Silver events, groups by merchant and minute, and maintains an exact set of paying customer IDs. Gold stores the size of that set. A watermark evicts old state, and the Delta sink upserts the full count by merchant and window. I used a hand-counted fixture, a separate batch oracle, and a Kafka replay to verify the behavior.
-
-- **Why a separate Gold query?** The original sales grain includes currency. The customer grain crosses currencies and keeps its own checkpoint, so it can backfill retained Silver during an upgrade.
-- **Why care about grain?** Alice appears at merchant A in two windows. Adding the window counts would count Alice twice across the longer period. Recalculate the distinct count at the requested grain.
-- **What is the performance cost?** Exact sets use memory in proportion to distinct customers in open merchant windows. The watermark bounds state lifetime. For much higher cardinality, discuss approximate counting and its error tolerance with the metric owner.
-
-Read [the stateful query](../txintel/streaming.py), [the independent oracle](../txintel/reference.py), and [the dashboard](../txintel/dashboard.py) in that order.

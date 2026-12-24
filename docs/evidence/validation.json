@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "source": "Independent D: verification of the original real Docker Compose run and its structured service logs.",
+  "source": "Independent verification of the original real Docker Compose run and its structured service logs.",
   "unit_test_output": "19 passed in 0.33s",
   "checks": [
     {

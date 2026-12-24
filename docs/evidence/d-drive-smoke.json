@@ -1,8 +1,7 @@
 {
   "status": "passed",
   "project": "txintel-d-smoke",
-  "workspace": "D:\\Codex\\transaction-intelligence\\project",
-  "startup": "All six services healthy after Compose startup on D:",
+  "startup": "All six services healthy after Compose startup",
   "snapshot": {
     "versions": {
       "bronze": 2,
