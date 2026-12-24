@@ -2,7 +2,9 @@
 
 A local payment analytics platform built with Apache Kafka, PySpark Structured Streaming, and Delta Lake. It publishes deterministic payment lifecycles, keeps raw Kafka records for investigation, and serves event-time merchant metrics through Streamlit.
 
-[Watch the 48-second demo](docs/evidence/demo.webm) · [See the customer dashboard](docs/evidence/paying-customers-dashboard.png) · [Read the benchmark](docs/silver-sustained-load.md)
+[![USD payment outcomes rise from 2,564 to 2,859 after a new Kafka publication](docs/evidence/demo-preview.gif)](docs/evidence/demo.webm)
+
+The preview shows the USD dashboard before and after a 916-event publication across three currencies. [Full 48-second recording](docs/evidence/demo.webm) · [Benchmark results](docs/silver-sustained-load.md) · [Run the demo](docs/demo.md)
 
 ## Results on a local Docker stack
 
@@ -49,12 +51,14 @@ See the [architecture](docs/architecture.md), [contract and metric definitions](
 
 See the [matched sustained-load comparison](docs/silver-sustained-load.md) for the current pipeline’s Silver optimization and replay evidence.
 
-## Demo
+## Dashboards
 
-The [demo guide](docs/demo.md) shows how to publish a nine-record fixture, verify distinct paying customers with SQL, and replay the input.
+### Merchant performance and distinct paying customers
 
-- [Business dashboard](docs/evidence/business-dashboard.png)
-- [Distinct paying customers dashboard](docs/evidence/paying-customers-dashboard.png)
-- [Data quality view](docs/evidence/data-quality.png)
-- [Grafana pipeline dashboard](docs/evidence/pipeline-dashboard.png)
-- [48-second recorded demo](docs/evidence/demo.webm) showing a real 916-event publication and the dashboard refresh
+![Merchant performance, anomaly alerts, and distinct paying customers for a selected UTC window](docs/evidence/paying-customers-dashboard.png)
+
+[Payment activity](docs/evidence/business-dashboard.png) · [Data quality and rejected records](docs/evidence/data-quality.png)
+
+### Pipeline monitoring
+
+![Grafana dashboard showing query health, throughput, Kafka lag, Spark batch duration, and data quality](docs/evidence/pipeline-dashboard.png)
