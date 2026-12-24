@@ -1,0 +1,30 @@
+groups:
+  - name: transaction-intelligence
+    rules:
+      - alert: PipelineTargetDown
+        expr: up{job=~"producer|streaming"} == 0
+        for: 45s
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Metrics endpoint {{ $labels.job }} is unreachable'
+      - alert: BronzeOffsetBacklog
+        expr: txintel_kafka_offset_lag > 20000
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Kafka source lag exceeds 20,000 offsets'
+      - alert: QuarantineOrLateRecords
+        expr: sum(clamp_min(delta(txintel_quality_records{disposition=~"QUARANTINED|LATE"}[10m]), 0)) > 10
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: 'More than 10 invalid or late records in 10 minutes'
+      - alert: GoldWatermarkDrops
+        expr: increase(txintel_gold_watermark_drops_total[10m]) > 0
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Spark dropped Silver-admitted inputs from the Gold watermark'

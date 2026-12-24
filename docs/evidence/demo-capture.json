@@ -1,0 +1,25 @@
+{
+  "dashboardUrl": "http://127.0.0.1:8511",
+  "grafanaUrl": "http://127.0.0.1:3011/d/txintel-pipeline?from=now-30m&to=now&theme=light&refresh=off&kiosk",
+  "observedBefore": "Last Gold update \u00b7 2026-12-23 15:48:46 UTC",
+  "observedAfter": "Last Gold update \u00b7 2026-12-23 15:50:15 UTC",
+  "publication": {
+    "duration_seconds": 0.6958210099983262,
+    "events_committed": 916,
+    "events_per_second": 1316.430499852546,
+    "resume_at": 0,
+    "run_id": "recorded-demo",
+    "transactions": 420
+  },
+  "browserErrors": [],
+  "verified_gold": {
+    "selected_rows": 916,
+    "selected_dispositions": {
+      "ACCEPTED": 916
+    },
+    "gold_matches_batch": true,
+    "quality_matches_silver": true
+  },
+  "video_bytes": 3643955,
+  "video_duration_seconds": 48.04
+}

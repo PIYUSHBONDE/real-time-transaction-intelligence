@@ -1,0 +1,397 @@
+{
+  "status": "passed",
+  "project": "txintel-d-smoke",
+  "unit_tests": "....................                                                     [100%]\n20 passed in 0.63s",
+  "retained_silver_backfill": {
+    "versions": {
+      "bronze": 2,
+      "silver": 1,
+      "gold_windows": 1,
+      "gold_quality": 1,
+      "gold_paying_customers": 1
+    },
+    "bronze_rows": 7,
+    "silver_rows": 7,
+    "gold_rows": 1,
+    "unique_bronze_positions": true,
+    "unique_silver_positions": true,
+    "unique_accepted_event_ids": true,
+    "unique_accepted_slots": true,
+    "gold_matches_batch": true,
+    "quality_matches_silver": true,
+    "paying_customers_match_batch": true,
+    "paying_customers_by_window": [
+      {
+        "window_start": "2025-01-01T00:00:00+00:00",
+        "merchant_id": "merchant-fixture",
+        "paying_customers": 1
+      }
+    ],
+    "published_to_silver_seconds": {
+      "p50": 17.677,
+      "p95": 17.677,
+      "max": 17.677
+    },
+    "fixture_errors": [],
+    "fixture_observed": {
+      "capture-a": "ACCEPTED",
+      "auth-a-out-of-order": "ACCEPTED",
+      "failed-b": "ACCEPTED",
+      "auth-only": "ACCEPTED",
+      "malformed": "MALFORMED_JSON",
+      "unsupported": "UNSUPPORTED_VERSION",
+      "invalid-amount": "INVALID_SCHEMA"
+    },
+    "lifecycle_fixture_a": "PAYMENT_SUCCEEDED",
+    "selected_rows": 7,
+    "selected_accepted_events": [
+      "00000000-0000-0000-0000-000000000065",
+      "00000000-0000-0000-0000-000000000066",
+      "00000000-0000-0000-0000-000000000067",
+      "00000000-0000-0000-0000-00000000006e"
+    ],
+    "selected_dispositions": {
+      "ACCEPTED": 4,
+      "QUARANTINED": 3
+    },
+    "totals_by_currency": {
+      "USD": {
+        "successes": 1,
+        "failures": 1,
+        "refunds": 0,
+        "gross_minor": 1000,
+        "refund_minor": 0
+      }
+    }
+  },
+  "first_customer_batch": {
+    "versions": {
+      "bronze": 3,
+      "silver": 2,
+      "gold_windows": 2,
+      "gold_quality": 2,
+      "gold_paying_customers": 2
+    },
+    "bronze_rows": 9,
+    "silver_rows": 9,
+    "gold_rows": 3,
+    "unique_bronze_positions": true,
+    "unique_silver_positions": true,
+    "unique_accepted_event_ids": true,
+    "unique_accepted_slots": true,
+    "gold_matches_batch": true,
+    "quality_matches_silver": true,
+    "paying_customers_match_batch": true,
+    "paying_customers_by_window": [
+      {
+        "window_start": "2025-01-01T00:00:00+00:00",
+        "merchant_id": "merchant-fixture",
+        "paying_customers": 1
+      },
+      {
+        "window_start": "2025-01-01T00:09:00+00:00",
+        "merchant_id": "merchant-customer-a",
+        "paying_customers": 1
+      },
+      {
+        "window_start": "2025-01-01T00:09:00+00:00",
+        "merchant_id": "merchant-customer-c",
+        "paying_customers": 0
+      }
+    ],
+    "published_to_silver_seconds": {
+      "p50": 17.677,
+      "p95": 17.677,
+      "max": 17.677
+    },
+    "fixture_errors": [],
+    "fixture_observed": {
+      "paying-alice-usd": "ACCEPTED",
+      "paying-failed-only-merchant": "ACCEPTED",
+      "capture-a": "ACCEPTED",
+      "auth-a-out-of-order": "ACCEPTED",
+      "failed-b": "ACCEPTED",
+      "auth-only": "ACCEPTED",
+      "malformed": "MALFORMED_JSON",
+      "unsupported": "UNSUPPORTED_VERSION",
+      "invalid-amount": "INVALID_SCHEMA"
+    },
+    "lifecycle_fixture_a": "PAYMENT_SUCCEEDED",
+    "selected_rows": 9,
+    "selected_accepted_events": [
+      "00000000-0000-0000-0000-000000000065",
+      "00000000-0000-0000-0000-000000000066",
+      "00000000-0000-0000-0000-000000000067",
+      "00000000-0000-0000-0000-00000000006e",
+      "00000000-0000-0000-0000-0000000000c9",
+      "00000000-0000-0000-0000-0000000000cf"
+    ],
+    "selected_dispositions": {
+      "ACCEPTED": 6,
+      "QUARANTINED": 3
+    },
+    "totals_by_currency": {
+      "EUR": {
+        "successes": 0,
+        "failures": 1,
+        "refunds": 0,
+        "gross_minor": 0,
+        "refund_minor": 0
+      },
+      "USD": {
+        "successes": 2,
+        "failures": 1,
+        "refunds": 0,
+        "gross_minor": 2000,
+        "refund_minor": 0
+      }
+    }
+  },
+  "spark_started_before_fault": 1798087711.9633565,
+  "spark_started_after_fault": 1798087964.8220036,
+  "second_batch_after_post_commit_restart": {
+    "versions": {
+      "bronze": 4,
+      "silver": 3,
+      "gold_windows": 3,
+      "gold_quality": 4,
+      "gold_paying_customers": 4
+    },
+    "bronze_rows": 16,
+    "silver_rows": 16,
+    "gold_rows": 6,
+    "unique_bronze_positions": true,
+    "unique_silver_positions": true,
+    "unique_accepted_event_ids": true,
+    "unique_accepted_slots": true,
+    "gold_matches_batch": true,
+    "quality_matches_silver": true,
+    "paying_customers_match_batch": true,
+    "paying_customers_by_window": [
+      {
+        "window_start": "2025-01-01T00:00:00+00:00",
+        "merchant_id": "merchant-fixture",
+        "paying_customers": 1
+      },
+      {
+        "window_start": "2025-01-01T00:09:00+00:00",
+        "merchant_id": "merchant-customer-a",
+        "paying_customers": 2
+      },
+      {
+        "window_start": "2025-01-01T00:09:00+00:00",
+        "merchant_id": "merchant-customer-b",
+        "paying_customers": 1
+      },
+      {
+        "window_start": "2025-01-01T00:09:00+00:00",
+        "merchant_id": "merchant-customer-c",
+        "paying_customers": 0
+      },
+      {
+        "window_start": "2025-01-01T00:10:00+00:00",
+        "merchant_id": "merchant-customer-a",
+        "paying_customers": 1
+      }
+    ],
+    "published_to_silver_seconds": {
+      "p50": 15.054,
+      "p95": 17.677,
+      "max": 17.677
+    },
+    "fixture_errors": [],
+    "fixture_observed": {
+      "paying-bob-usd": "ACCEPTED",
+      "paying-alice-eur": "ACCEPTED",
+      "paying-alice-refund": "ACCEPTED",
+      "paying-duplicate-capture": "EVENT_DUPLICATE",
+      "paying-failed-customer": "ACCEPTED",
+      "paying-alice-other-merchant": "ACCEPTED",
+      "paying-alice-next-window": "ACCEPTED",
+      "paying-alice-usd": "ACCEPTED",
+      "paying-failed-only-merchant": "ACCEPTED",
+      "capture-a": "ACCEPTED",
+      "auth-a-out-of-order": "ACCEPTED",
+      "failed-b": "ACCEPTED",
+      "auth-only": "ACCEPTED",
+      "malformed": "MALFORMED_JSON",
+      "unsupported": "UNSUPPORTED_VERSION",
+      "invalid-amount": "INVALID_SCHEMA"
+    },
+    "lifecycle_fixture_a": "PAYMENT_SUCCEEDED",
+    "selected_rows": 16,
+    "selected_accepted_events": [
+      "00000000-0000-0000-0000-000000000065",
+      "00000000-0000-0000-0000-000000000066",
+      "00000000-0000-0000-0000-000000000067",
+      "00000000-0000-0000-0000-00000000006e",
+      "00000000-0000-0000-0000-0000000000c9",
+      "00000000-0000-0000-0000-0000000000ca",
+      "00000000-0000-0000-0000-0000000000cb",
+      "00000000-0000-0000-0000-0000000000cc",
+      "00000000-0000-0000-0000-0000000000cd",
+      "00000000-0000-0000-0000-0000000000ce",
+      "00000000-0000-0000-0000-0000000000cf",
+      "00000000-0000-0000-0000-0000000000d0"
+    ],
+    "selected_dispositions": {
+      "ACCEPTED": 12,
+      "DUPLICATE": 1,
+      "QUARANTINED": 3
+    },
+    "totals_by_currency": {
+      "EUR": {
+        "successes": 1,
+        "failures": 1,
+        "refunds": 0,
+        "gross_minor": 1000,
+        "refund_minor": 0
+      },
+      "GBP": {
+        "successes": 1,
+        "failures": 0,
+        "refunds": 0,
+        "gross_minor": 1000,
+        "refund_minor": 0
+      },
+      "USD": {
+        "successes": 4,
+        "failures": 2,
+        "refunds": 1,
+        "gross_minor": 4000,
+        "refund_minor": 1000
+      }
+    }
+  },
+  "customer_query_checkpoint_starts": [
+    {
+      "time": "2026-12-24T04:48:31.962583+00:00",
+      "event": "query_started",
+      "query": "gold_paying_customers",
+      "id": "3143052e-7892-42c1-ab6a-34d3f96f3cd8",
+      "run_id": "45544ea5-f187-42c9-b170-e44f8ac82787"
+    },
+    {
+      "time": "2026-12-24T04:52:44.821121+00:00",
+      "event": "query_started",
+      "query": "gold_paying_customers",
+      "id": "3143052e-7892-42c1-ab6a-34d3f96f3cd8",
+      "run_id": "64dce239-17cd-4ee1-b5be-aa04f7246a54"
+    }
+  ],
+  "committed_fault": {
+    "time": "2026-12-24T04:52:05.666098+00:00",
+    "event": "injected_spark_exit_after_commit",
+    "stage": "gold_paying_customers",
+    "batch_id": 4
+  },
+  "replay": {
+    "versions": {
+      "bronze": 5,
+      "silver": 4,
+      "gold_windows": 3,
+      "gold_quality": 5,
+      "gold_paying_customers": 4
+    },
+    "bronze_rows": 32,
+    "silver_rows": 32,
+    "gold_rows": 6,
+    "unique_bronze_positions": true,
+    "unique_silver_positions": true,
+    "unique_accepted_event_ids": true,
+    "unique_accepted_slots": true,
+    "gold_matches_batch": true,
+    "quality_matches_silver": true,
+    "paying_customers_match_batch": true,
+    "paying_customers_by_window": [
+      {
+        "window_start": "2025-01-01T00:00:00+00:00",
+        "merchant_id": "merchant-fixture",
+        "paying_customers": 1
+      },
+      {
+        "window_start": "2025-01-01T00:09:00+00:00",
+        "merchant_id": "merchant-customer-a",
+        "paying_customers": 2
+      },
+      {
+        "window_start": "2025-01-01T00:09:00+00:00",
+        "merchant_id": "merchant-customer-b",
+        "paying_customers": 1
+      },
+      {
+        "window_start": "2025-01-01T00:09:00+00:00",
+        "merchant_id": "merchant-customer-c",
+        "paying_customers": 0
+      },
+      {
+        "window_start": "2025-01-01T00:10:00+00:00",
+        "merchant_id": "merchant-customer-a",
+        "paying_customers": 1
+      }
+    ],
+    "published_to_silver_seconds": {
+      "p50": 15.03,
+      "p95": 15.03,
+      "max": 15.03
+    },
+    "fixture_errors": [],
+    "fixture_observed": {
+      "paying-bob-usd": "ACCEPTED",
+      "paying-alice-eur": "ACCEPTED",
+      "paying-alice-refund": "ACCEPTED",
+      "paying-duplicate-capture": "EVENT_DUPLICATE",
+      "paying-failed-customer": "ACCEPTED",
+      "paying-alice-other-merchant": "ACCEPTED",
+      "paying-alice-next-window": "ACCEPTED",
+      "paying-alice-usd": "ACCEPTED",
+      "paying-failed-only-merchant": "ACCEPTED",
+      "capture-a": "ACCEPTED",
+      "auth-a-out-of-order": "ACCEPTED",
+      "failed-b": "ACCEPTED",
+      "auth-only": "ACCEPTED",
+      "malformed": "MALFORMED_JSON",
+      "unsupported": "UNSUPPORTED_VERSION",
+      "invalid-amount": "INVALID_SCHEMA"
+    },
+    "lifecycle_fixture_a": "PAYMENT_SUCCEEDED",
+    "selected_rows": 16,
+    "selected_accepted_events": [],
+    "selected_dispositions": {
+      "QUARANTINED": 3,
+      "DUPLICATE": 13
+    },
+    "totals_by_currency": {
+      "EUR": {
+        "successes": 1,
+        "failures": 1,
+        "refunds": 0,
+        "gross_minor": 1000,
+        "refund_minor": 0
+      },
+      "GBP": {
+        "successes": 1,
+        "failures": 0,
+        "refunds": 0,
+        "gross_minor": 1000,
+        "refund_minor": 0
+      },
+      "USD": {
+        "successes": 4,
+        "failures": 2,
+        "refunds": 1,
+        "gross_minor": 4000,
+        "refund_minor": 1000
+      }
+    }
+  },
+  "live_dashboard_status": "<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+  "live_demo": {
+    "url": "http://127.0.0.1:8511",
+    "paying_customers_match_batch": true,
+    "merchant_windows": 55,
+    "existing_bronze_rows": 9731,
+    "browser_verified": true,
+    "screenshot": "paying-customers-dashboard.png"
+  }
+}

@@ -1,0 +1,377 @@
+{
+  "uid": "txintel-pipeline",
+  "title": "Transaction Pipeline",
+  "schemaVersion": 41,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Query and endpoint health",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "txintel-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "txintel-prometheus"
+          },
+          "expr": "up",
+          "legendFormat": "{{job}}",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "txintel-prometheus"
+          },
+          "expr": "txintel_query_running",
+          "legendFormat": "{{query}}",
+          "refId": "B"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Event throughput",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "txintel-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "txintel-prometheus"
+          },
+          "expr": "sum(rate(txintel_published_events_total[1m]))",
+          "legendFormat": "Kafka committed",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "txintel-prometheus"
+          },
+          "expr": "txintel_query_rows_per_second",
+          "legendFormat": "{{query}}",
+          "refId": "B"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Kafka source offset lag",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "txintel-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "txintel-prometheus"
+          },
+          "expr": "txintel_kafka_offset_lag",
+          "legendFormat": "Source backlog",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Micro-batch duration",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "txintel-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "txintel-prometheus"
+          },
+          "expr": "txintel_batch_duration_seconds",
+          "legendFormat": "{{query}}",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Publish to Silver latency",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "txintel-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "txintel-prometheus"
+          },
+          "expr": "txintel_silver_batch_max_latency_seconds",
+          "legendFormat": "Largest delay in last Silver commit",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Data quality totals",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "txintel-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "txintel-prometheus"
+          },
+          "expr": "txintel_quality_records",
+          "legendFormat": "{{disposition}} \u00b7 {{reason}}",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Producer retries and failures",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "txintel-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "txintel-prometheus"
+          },
+          "expr": "sum by(operation) (increase(txintel_producer_retries_total[5m]))",
+          "legendFormat": "{{operation}} retries",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "txintel-prometheus"
+          },
+          "expr": "increase(txintel_producer_failures_total[5m])",
+          "legendFormat": "Failed requests",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "txintel-prometheus"
+          },
+          "expr": "increase(txintel_producer_aborts_total[5m])",
+          "legendFormat": "Aborts",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Streaming state",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "txintel-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "txintel-prometheus"
+          },
+          "expr": "txintel_state_rows",
+          "legendFormat": "{{query}}",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Driver and producer restarts",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "txintel-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "txintel-prometheus"
+          },
+          "expr": "changes(txintel_spark_started_timestamp_seconds[15m])",
+          "legendFormat": "Spark",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "txintel-prometheus"
+          },
+          "expr": "changes(txintel_producer_started_timestamp_seconds[15m])",
+          "legendFormat": "Producer",
+          "refId": "B"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Gold watermark drops",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "txintel-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "txintel-prometheus"
+          },
+          "expr": "increase(txintel_gold_watermark_drops_total[10m])",
+          "legendFormat": "Dropped rows",
+          "refId": "A"
+        }
+      ]
+    }
+  ]
+}

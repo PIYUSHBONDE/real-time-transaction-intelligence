@@ -1,0 +1,78 @@
+{
+  "status": "passed",
+  "project": "txintel-d-smoke",
+  "workspace": "D:\\Codex\\transaction-intelligence\\project",
+  "startup": "All six services healthy after Compose startup on D:",
+  "snapshot": {
+    "versions": {
+      "bronze": 2,
+      "silver": 1,
+      "gold_windows": 1,
+      "gold_quality": 1
+    },
+    "bronze_rows": 7,
+    "silver_rows": 7,
+    "gold_rows": 1,
+    "unique_bronze_positions": true,
+    "unique_silver_positions": true,
+    "unique_accepted_event_ids": true,
+    "unique_accepted_slots": true,
+    "gold_matches_batch": true,
+    "quality_matches_silver": true,
+    "published_to_silver_seconds": {
+      "p50": 17.677,
+      "p95": 17.677,
+      "max": 17.677
+    },
+    "fixture_errors": [],
+    "fixture_observed": {
+      "capture-a": "ACCEPTED",
+      "auth-a-out-of-order": "ACCEPTED",
+      "failed-b": "ACCEPTED",
+      "auth-only": "ACCEPTED",
+      "malformed": "MALFORMED_JSON",
+      "unsupported": "UNSUPPORTED_VERSION",
+      "invalid-amount": "INVALID_SCHEMA"
+    },
+    "lifecycle_fixture_a": "PAYMENT_SUCCEEDED",
+    "selected_rows": 7,
+    "selected_accepted_events": [
+      "00000000-0000-0000-0000-000000000065",
+      "00000000-0000-0000-0000-000000000066",
+      "00000000-0000-0000-0000-000000000067",
+      "00000000-0000-0000-0000-00000000006e"
+    ],
+    "selected_dispositions": {
+      "ACCEPTED": 4,
+      "QUARANTINED": 3
+    },
+    "totals_by_currency": {
+      "USD": {
+        "successes": 1,
+        "failures": 1,
+        "refunds": 0,
+        "gross_minor": 1000,
+        "refund_minor": 0
+      }
+    }
+  },
+  "windows_loopback_health": {
+    "8522": "<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+    "3022": "<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"
+  },
+  "inside_container_health": {
+    "dashboard": {
+      "exit_code": 0,
+      "result": "HTTP 200"
+    },
+    "grafana": {
+      "exit_code": 0,
+      "result": "{\n  \"database\": \"ok\",\n  \"version\": \"12.3.6\",\n  \"commit\": \"3b85eb0d9490f36d682e4fe55684f7da7b8b99b6\"\n}"
+    },
+    "prometheus": {
+      "exit_code": 0,
+      "result": "Checking /etc/prometheus/alerts.yml\n  SUCCESS: 4 rules found"
+    }
+  },
+  "smoke_stack_stopped": true
+}

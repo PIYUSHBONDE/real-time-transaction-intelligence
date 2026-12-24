@@ -1,0 +1,3999 @@
+{
+  "status": "passed",
+  "hardware": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "engine": "29.4.0",
+    "docker_cpus": 16,
+    "docker_memory_bytes": 7193104384,
+    "processor": "AMD Ryzen 7 5800H"
+  },
+  "settings": {
+    "trigger_seconds": 3,
+    "max_offsets": 7000,
+    "local_threads": 4,
+    "driver_heap": "2g",
+    "rate": 1400,
+    "batch_transactions": 500,
+    "simulated_clock_rate": 1200
+  },
+  "runs": {
+    "baseline": [
+      {
+        "name": "10k",
+        "seed": 8101,
+        "transactions": 4500,
+        "start_utc": "2025-01-03T00:00:00Z",
+        "ledger_rows_before": 0,
+        "producer": {
+          "duration_seconds": 6.379433942987816,
+          "events_committed": 9997,
+          "events_per_second": 1567.0669356155904,
+          "resume_at": 0,
+          "run_id": "sustained-10k",
+          "transactions": 4500
+        },
+        "end_to_end_seconds": 48.5,
+        "pipeline_events_per_second": 206.124,
+        "query_timings": {
+          "bronze": {
+            "count": 3,
+            "median_seconds": 3.149,
+            "p95_seconds": 3.722
+          },
+          "silver": {
+            "count": 2,
+            "median_seconds": 12.588000000000001,
+            "p95_seconds": 13.693
+          },
+          "gold_windows": {
+            "count": 2,
+            "median_seconds": 6.539,
+            "p95_seconds": 6.708
+          },
+          "gold_quality": {
+            "count": 2,
+            "median_seconds": 5.5445,
+            "p95_seconds": 6.299
+          },
+          "gold_paying_customers": {
+            "count": 2,
+            "median_seconds": 6.5649999999999995,
+            "p95_seconds": 6.568
+          }
+        },
+        "silver_batches": [
+          {
+            "time": "2026-12-24T05:55:44.408342+00:00",
+            "event": "silver_commit",
+            "batch_id": 1,
+            "rows": 5556,
+            "admission_frontier": "2025-01-03 00:00:31.487000",
+            "lookup_seconds": 5.696585130004678,
+            "frontier_seconds": 1.054012941007386,
+            "resolve_and_sink_seconds": 3.918518785998458,
+            "ledger_rows_before": 0,
+            "microbatch_seconds": 11.483
+          },
+          {
+            "time": "2026-12-24T05:55:58.036796+00:00",
+            "event": "silver_commit",
+            "batch_id": 2,
+            "rows": 4441,
+            "admission_frontier": "2025-01-03 00:00:33.491000",
+            "lookup_seconds": 4.953702541999519,
+            "frontier_seconds": 1.2910910629871069,
+            "resolve_and_sink_seconds": 6.587592413998209,
+            "ledger_rows_before": 5556,
+            "microbatch_seconds": 13.693
+          }
+        ],
+        "sink_operations": [
+          {
+            "timestamp": 1798091753373,
+            "operation": "MERGE",
+            "operationParameters": {
+              "notMatchedBySourcePredicates": "[]",
+              "matchedPredicates": "[]",
+              "predicate": "[\"(source_id#3141 = source_id#2819)\"]",
+              "notMatchedPredicates": "[{\"actionType\":\"insert\"}]"
+            },
+            "readVersion": 1,
+            "isolationLevel": "Serializable",
+            "isBlindAppend": false,
+            "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+            "operationMetrics": {
+              "executionTimeMs": "1852",
+              "materializeSourceTimeMs": "7",
+              "numOutputRows": "4441",
+              "numSourceRows": "4441",
+              "numTargetBytesAdded": "763284",
+              "numTargetBytesRemoved": "0",
+              "numTargetChangeFilesAdded": "0",
+              "numTargetDeletionVectorsAdded": "0",
+              "numTargetDeletionVectorsRemoved": "0",
+              "numTargetDeletionVectorsUpdated": "0",
+              "numTargetFilesAdded": "4",
+              "numTargetFilesRemoved": "0",
+              "numTargetRowsCopied": "0",
+              "numTargetRowsDeleted": "0",
+              "numTargetRowsInserted": "4441",
+              "numTargetRowsMatchedDeleted": "0",
+              "numTargetRowsMatchedUpdated": "0",
+              "numTargetRowsNotMatchedBySourceDeleted": "0",
+              "numTargetRowsNotMatchedBySourceUpdated": "0",
+              "numTargetRowsUpdated": "0",
+              "rewriteTimeMs": "1839",
+              "scanTimeMs": "0"
+            },
+            "txnId": "30a2e44b-c4bc-416f-916a-b765021c749a",
+            "version": 2
+          },
+          {
+            "timestamp": 1798091742376,
+            "operation": "MERGE",
+            "operationParameters": {
+              "notMatchedBySourcePredicates": "[]",
+              "notMatchedPredicates": "[{\"actionType\":\"insert\"}]",
+              "predicate": "[\"(source_id#3141 = source_id#2819)\"]",
+              "matchedPredicates": "[]"
+            },
+            "readVersion": 0,
+            "isolationLevel": "Serializable",
+            "isBlindAppend": false,
+            "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+            "txnId": "69f96ac0-9cab-4679-8921-7ba99a705845",
+            "operationMetrics": {
+              "executionTimeMs": "1687",
+              "materializeSourceTimeMs": "9",
+              "numOutputRows": "5556",
+              "numSourceRows": "5556",
+              "numTargetBytesAdded": "944201",
+              "numTargetBytesRemoved": "0",
+              "numTargetChangeFilesAdded": "0",
+              "numTargetDeletionVectorsAdded": "0",
+              "numTargetDeletionVectorsRemoved": "0",
+              "numTargetDeletionVectorsUpdated": "0",
+              "numTargetFilesAdded": "4",
+              "numTargetFilesRemoved": "0",
+              "numTargetRowsCopied": "0",
+              "numTargetRowsDeleted": "0",
+              "numTargetRowsInserted": "5556",
+              "numTargetRowsMatchedDeleted": "0",
+              "numTargetRowsMatchedUpdated": "0",
+              "numTargetRowsNotMatchedBySourceDeleted": "0",
+              "numTargetRowsNotMatchedBySourceUpdated": "0",
+              "numTargetRowsUpdated": "0",
+              "rewriteTimeMs": "1664",
+              "scanTimeMs": "0"
+            },
+            "version": 1
+          }
+        ],
+        "resources": [
+          {
+            "epoch": 1798091725.4903371,
+            "containers": {
+              "spark": {
+                "memory_bytes": 1627480064,
+                "cpu_percent": null
+              },
+              "producer": {
+                "memory_bytes": 28135424,
+                "cpu_percent": null
+              },
+              "kafka": {
+                "memory_bytes": 332533760,
+                "cpu_percent": null
+              }
+            }
+          },
+          {
+            "epoch": 1798091727.8519547,
+            "containers": {
+              "spark": {
+                "memory_bytes": 1617571840,
+                "cpu_percent": 7.78
+              },
+              "producer": {
+                "memory_bytes": 56623104,
+                "cpu_percent": 45.49
+              },
+              "kafka": {
+                "memory_bytes": 398430208,
+                "cpu_percent": 57.16
+              }
+            }
+          },
+          {
+            "epoch": 1798091730.239201,
+            "containers": {
+              "spark": {
+                "memory_bytes": 1615003648,
+                "cpu_percent": 99.33
+              },
+              "producer": {
+                "memory_bytes": 56610816,
+                "cpu_percent": 11.85
+              },
+              "kafka": {
+                "memory_bytes": 497070080,
+                "cpu_percent": 202.94
+              }
+            }
+          },
+          {
+            "epoch": 1798091732.7504566,
+            "containers": {
+              "spark": {
+                "memory_bytes": 1660923904,
+                "cpu_percent": 339.73
+              },
+              "producer": {
+                "memory_bytes": 55980032,
+                "cpu_percent": 12.57
+              },
+              "kafka": {
+                "memory_bytes": 431460352,
+                "cpu_percent": 116.39
+              }
+            }
+          },
+          {
+            "epoch": 1798091735.0817637,
+            "containers": {
+              "spark": {
+                "memory_bytes": 1679044608,
+                "cpu_percent": 767.79
+              },
+              "producer": {
+                "memory_bytes": 32362496,
+                "cpu_percent": 2.69
+              },
+              "kafka": {
+                "memory_bytes": 432873472,
+                "cpu_percent": 11.0
+              }
+            }
+          },
+          {
+            "epoch": 1798091737.6055245,
+            "containers": {
+              "spark": {
+                "memory_bytes": 1815396352,
+                "cpu_percent": 553.57
+              },
+              "producer": {
+                "memory_bytes": 33300480,
+                "cpu_percent": 27.07
+              },
+              "kafka": {
+                "memory_bytes": 418971648,
+                "cpu_percent": 6.54
+              }
+            }
+          },
+          {
+            "epoch": 1798091740.0763993,
+            "containers": {
+              "spark": {
+                "memory_bytes": 2086072320,
+                "cpu_percent": 641.06
+              },
+              "producer": {
+                "memory_bytes": 32600064,
+                "cpu_percent": 0.02
+              },
+              "kafka": {
+                "memory_bytes": 419336192,
+                "cpu_percent": 5.92
+              }
+            }
+          },
+          {
+            "epoch": 1798091742.5286102,
+            "containers": {
+              "spark": {
+                "memory_bytes": 2109857792,
+                "cpu_percent": 497.85
+              },
+              "producer": {
+                "memory_bytes": 32350208,
+                "cpu_percent": 0.02
+              },
+              "kafka": {
+                "memory_bytes": 454311936,
+                "cpu_percent": 68.12
+              }
+            }
+          },
+          {
+            "epoch": 1798091745.0278647,
+            "containers": {
+              "spark": {
+                "memory_bytes": 2026688512,
+                "cpu_percent": 493.88
+              },
+              "producer": {
+                "memory_bytes": 32321536,
+                "cpu_percent": 0.02
+              },
+              "kafka": {
+                "memory_bytes": 421904384,
+                "cpu_percent": 183.36
+              }
+            }
+          },
+          {
+            "epoch": 1798091747.672975,
+            "containers": {
+              "spark": {
+                "memory_bytes": 2306592768,
+                "cpu_percent": 810.64
+              },
+              "producer": {
+                "memory_bytes": 33513472,
+                "cpu_percent": 31.71
+              },
+              "kafka": {
+                "memory_bytes": 419860480,
+                "cpu_percent": 5.98
+              }
+            }
+          },
+          {
+            "epoch": 1798091750.2254145,
+            "containers": {
+              "spark": {
+                "memory_bytes": 2319831040,
+                "cpu_percent": 839.5
+              },
+              "producer": {
+                "memory_bytes": 33226752,
+                "cpu_percent": 0.02
+              },
+              "kafka": {
+                "memory_bytes": 421130240,
+                "cpu_percent": 4.99
+              }
+            }
+          },
+          {
+            "epoch": 1798091752.840104,
+            "containers": {
+              "spark": {
+                "memory_bytes": 2327896064,
+                "cpu_percent": 786.19
+              },
+              "producer": {
+                "memory_bytes": 32821248,
+                "cpu_percent": 0.02
+              },
+              "kafka": {
+                "memory_bytes": 422899712,
+                "cpu_percent": 6.93
+              }
+            }
+          },
+          {
+            "epoch": 1798091755.3785214,
+            "containers": {
+              "spark": {
+                "memory_bytes": 2330923008,
+                "cpu_percent": 624.58
+              },
+              "producer": {
+                "memory_bytes": 32550912,
+                "cpu_percent": 0.02
+              },
+              "kafka": {
+                "memory_bytes": 425193472,
+                "cpu_percent": 14.86
+              }
+            }
+          },
+          {
+            "epoch": 1798091757.9770572,
+            "containers": {
+              "spark": {
+                "memory_bytes": 2330271744,
+                "cpu_percent": 772.47
+              },
+              "producer": {
+                "memory_bytes": 43765760,
+                "cpu_percent": 22.24
+              },
+              "kafka": {
+                "memory_bytes": 478265344,
+                "cpu_percent": 182.98
+              }
+            }
+          },
+          {
+            "epoch": 1798091760.6456742,
+            "containers": {
+              "spark": {
+                "memory_bytes": 2336198656,
+                "cpu_percent": 636.96
+              },
+              "producer": {
+                "memory_bytes": 33525760,
+                "cpu_percent": 18.92
+              },
+              "kafka": {
+                "memory_bytes": 421625856,
+                "cpu_percent": 152.77
+              }
+            }
+          },
+          {
+            "epoch": 1798091763.2298708,
+            "containers": {
+              "spark": {
+                "memory_bytes": 2339004416,
+                "cpu_percent": 163.91
+              },
+              "producer": {
+                "memory_bytes": 33038336,
+                "cpu_percent": 0.02
+              },
+              "kafka": {
+                "memory_bytes": 421261312,
+                "cpu_percent": 3.74
+              }
+            }
+          },
+          {
+            "epoch": 1798091765.7944121,
+            "containers": {
+              "spark": {
+                "memory_bytes": 2331557888,
+                "cpu_percent": 3.73
+              },
+              "producer": {
+                "memory_bytes": 32522240,
+                "cpu_percent": 0.01
+              },
+              "kafka": {
+                "memory_bytes": 422424576,
+                "cpu_percent": 4.13
+              }
+            }
+          },
+          {
+            "epoch": 1798091768.256858,
+            "containers": {
+              "spark": {
+                "memory_bytes": 2331328512,
+                "cpu_percent": 22.32
+              },
+              "producer": {
+                "memory_bytes": 32321536,
+                "cpu_percent": 0.01
+              },
+              "kafka": {
+                "memory_bytes": 422424576,
+                "cpu_percent": 3.13
+              }
+            }
+          },
+          {
+            "epoch": 1798091770.6374257,
+            "containers": {
+              "spark": {
+                "memory_bytes": 2330996736,
+                "cpu_percent": 2.86
+              },
+              "producer": {
+                "memory_bytes": 33865728,
+                "cpu_percent": 19.67
+              },
+              "kafka": {
+                "memory_bytes": 423432192,
+                "cpu_percent": 3.08
+              }
+            }
+          },
+          {
+            "epoch": 1798091773.0071127,
+            "containers": {
+              "spark": {
+                "memory_bytes": 2331357184,
+                "cpu_percent": 4.7
+              },
+              "producer": {
+                "memory_bytes": 33775616,
+                "cpu_percent": 0.01
+              },
+              "kafka": {
+                "memory_bytes": 497876992,
+                "cpu_percent": 155.45
+              }
+            }
+          }
+        ],
+        "snapshot": {
+          "versions": {
+            "bronze": 4,
+            "silver": 2,
+            "gold_windows": 2,
+            "gold_quality": 2,
+            "gold_paying_customers": 2
+          },
+          "bronze_rows": 9997,
+          "silver_rows": 9997,
+          "gold_rows": 24,
+          "unique_bronze_positions": true,
+          "unique_silver_positions": true,
+          "unique_accepted_event_ids": true,
+          "unique_accepted_slots": true,
+          "gold_matches_batch": true,
+          "quality_matches_silver": true,
+          "paying_customers_match_batch": true,
+          "published_to_silver_seconds": {
+            "p50": 12.827,
+            "p95": 20.868,
+            "max": 20.868
+          },
+          "fixture_errors": [],
+          "fixture_observed": {},
+          "lifecycle_fixture_a": null,
+          "selected_rows": 9997,
+          "selected_dispositions": {
+            "ACCEPTED": 9997
+          },
+          "totals_by_currency": {
+            "EUR": {
+              "successes": 821,
+              "failures": 71,
+              "refunds": 71,
+              "gross_minor": 4205506,
+              "refund_minor": 362855
+            },
+            "GBP": {
+              "successes": 428,
+              "failures": 33,
+              "refunds": 39,
+              "gross_minor": 2019553,
+              "refund_minor": 199440
+            },
+            "USD": {
+              "successes": 2921,
+              "failures": 226,
+              "refunds": 271,
+              "gross_minor": 14509127,
+              "refund_minor": 1314205
+            }
+          },
+          "ledger_parity_sha256": "be4051bcda9483ad924bbe02eae51c38cbf66e0a7b2a90280274e67aa7f66a00"
+        }
+      },
+      {
+        "name": "100k",
+        "seed": 8102,
+        "transactions": 45000,
+        "start_utc": "2025-01-03T00:05:00Z",
+        "ledger_rows_before": 9997,
+        "producer": {
+          "duration_seconds": 70.67464465300145,
+          "events_committed": 100025,
+          "events_per_second": 1415.2883327691707,
+          "resume_at": 0,
+          "run_id": "sustained-100k",
+          "transactions": 45000
+        },
+        "end_to_end_seconds": 127.328,
+        "pipeline_events_per_second": 785.57,
+        "query_timings": {
+          "bronze": {
+            "count": 20,
+            "median_seconds": 3.1205,
+            "p95_seconds": 5.762
+          },
+          "silver": {
+            "count": 7,
+            "median_seconds": 11.83,
+            "p95_seconds": 16.472
+          },
+          "gold_windows": {
+            "count": 7,
+            "median_seconds": 6.812,
+            "p95_seconds": 8.568
+          },
+          "gold_quality": {
+            "count": 7,
+            "median_seconds": 6.788,
+            "p95_seconds": 8.961
+          },
+          "gold_paying_customers": {
+            "count": 7,
+            "median_seconds": 6.238,
+            "p95_seconds": 8.286
+          }
+        },
+        "silver_batches": [
+          {
+            "time": "2026-12-24T05:56:30.668035+00:00",
+            "event": "silver_commit",
+            "batch_id": 3,
+            "rows": 3327,
+            "admission_frontier": "2025-01-03 00:05:30.803000",
+            "lookup_seconds": 2.4508501240052283,
+            "frontier_seconds": 0.7921586599986767,
+            "resolve_and_sink_seconds": 5.819765106003615,
+            "ledger_rows_before": 9997,
+            "microbatch_seconds": 9.805
+          },
+          {
+            "time": "2026-12-24T05:56:41.091396+00:00",
+            "event": "silver_commit",
+            "batch_id": 4,
+            "rows": 12285,
+            "admission_frontier": "2025-01-03 00:05:35",
+            "lookup_seconds": 5.1417242259922205,
+            "frontier_seconds": 0.7228662179986713,
+            "resolve_and_sink_seconds": 3.667122514001676,
+            "ledger_rows_before": 13324,
+            "microbatch_seconds": 10.378
+          },
+          {
+            "time": "2026-12-24T05:56:57.490015+00:00",
+            "event": "silver_commit",
+            "batch_id": 5,
+            "rows": 16968,
+            "admission_frontier": "2025-01-03 00:05:41.886000",
+            "lookup_seconds": 5.510646566996002,
+            "frontier_seconds": 1.6770259930053726,
+            "resolve_and_sink_seconds": 8.263109507999616,
+            "ledger_rows_before": 25609,
+            "microbatch_seconds": 16.472
+          },
+          {
+            "time": "2026-12-24T05:57:09.389828+00:00",
+            "event": "silver_commit",
+            "batch_id": 6,
+            "rows": 18029,
+            "admission_frontier": "2025-01-03 00:05:48.423000",
+            "lookup_seconds": 5.342362284005503,
+            "frontier_seconds": 1.0572698350006249,
+            "resolve_and_sink_seconds": 4.616874961997382,
+            "ledger_rows_before": 42577,
+            "microbatch_seconds": 11.83
+          },
+          {
+            "time": "2026-12-24T05:57:22.368078+00:00",
+            "event": "silver_commit",
+            "batch_id": 7,
+            "rows": 20514,
+            "admission_frontier": "2025-01-03 00:05:56.025000",
+            "lookup_seconds": 5.427266696002334,
+            "frontier_seconds": 1.6516632030106848,
+            "resolve_and_sink_seconds": 5.161163344004308,
+            "ledger_rows_before": 60606,
+            "microbatch_seconds": 12.97
+          },
+          {
+            "time": "2026-12-24T05:57:34.201098+00:00",
+            "event": "silver_commit",
+            "batch_id": 8,
+            "rows": 14754,
+            "admission_frontier": "2025-01-03 00:06:01.672000",
+            "lookup_seconds": 5.787125781003851,
+            "frontier_seconds": 0.9293993529863656,
+            "resolve_and_sink_seconds": 4.525923324006726,
+            "ledger_rows_before": 81120,
+            "microbatch_seconds": 11.842
+          },
+          {
+            "time": "2026-12-24T05:57:45.178717+00:00",
+            "event": "silver_commit",
+            "batch_id": 9,
+            "rows": 14148,
+            "admission_frontier": "2025-01-03 00:06:07.064000",
+            "lookup_seconds": 5.760227545004454,
+            "frontier_seconds": 1.0652683150110533,
+            "resolve_and_sink_seconds": 3.5353599960071733,
+            "ledger_rows_before": 95874,
+            "microbatch_seconds": 10.948
+          }
+        ],
+        "sink_operations": [
+          {
+            "timestamp": 1798091863214,
+            "operation": "MERGE",
+            "operationParameters": {
+              "notMatchedPredicates": "[{\"actionType\":\"insert\"}]",
+              "matchedPredicates": "[]",
+              "predicate": "[\"(source_id#3141 = source_id#2819)\"]",
+              "notMatchedBySourcePredicates": "[]"
+            },
+            "readVersion": 8,
+            "isolationLevel": "Serializable",
+            "isBlindAppend": false,
+            "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+            "txnId": "0c45f025-194b-4c7d-bf50-bc10f2d9a97c",
+            "operationMetrics": {
+              "executionTimeMs": "1541",
+              "materializeSourceTimeMs": "5",
+              "numOutputRows": "14148",
+              "numSourceRows": "14148",
+              "numTargetBytesAdded": "2341708",
+              "numTargetBytesRemoved": "0",
+              "numTargetChangeFilesAdded": "0",
+              "numTargetDeletionVectorsAdded": "0",
+              "numTargetDeletionVectorsRemoved": "0",
+              "numTargetDeletionVectorsUpdated": "0",
+              "numTargetFilesAdded": "4",
+              "numTargetFilesRemoved": "0",
+              "numTargetRowsCopied": "0",
+              "numTargetRowsDeleted": "0",
+              "numTargetRowsInserted": "14148",
+              "numTargetRowsMatchedDeleted": "0",
+              "numTargetRowsMatchedUpdated": "0",
+              "numTargetRowsNotMatchedBySourceDeleted": "0",
+              "numTargetRowsNotMatchedBySourceUpdated": "0",
+              "numTargetRowsUpdated": "0",
+              "rewriteTimeMs": "1531",
+              "scanTimeMs": "0"
+            },
+            "version": 9
+          },
+          {
+            "timestamp": 1798091851492,
+            "operation": "MERGE",
+            "operationParameters": {
+              "matchedPredicates": "[]",
+              "predicate": "[\"(source_id#3141 = source_id#2819)\"]",
+              "notMatchedBySourcePredicates": "[]",
+              "notMatchedPredicates": "[{\"actionType\":\"insert\"}]"
+            },
+            "readVersion": 7,
+            "isolationLevel": "Serializable",
+            "isBlindAppend": false,
+            "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+            "operationMetrics": {
+              "executionTimeMs": "1787",
+              "materializeSourceTimeMs": "5",
+              "numOutputRows": "14754",
+              "numSourceRows": "14754",
+              "numTargetBytesAdded": "2438416",
+              "numTargetBytesRemoved": "0",
+              "numTargetChangeFilesAdded": "0",
+              "numTargetDeletionVectorsAdded": "0",
+              "numTargetDeletionVectorsRemoved": "0",
+              "numTargetDeletionVectorsUpdated": "0",
+              "numTargetFilesAdded": "4",
+              "numTargetFilesRemoved": "0",
+              "numTargetRowsCopied": "0",
+              "numTargetRowsDeleted": "0",
+              "numTargetRowsInserted": "14754",
+              "numTargetRowsMatchedDeleted": "0",
+              "numTargetRowsMatchedUpdated": "0",
+              "numTargetRowsNotMatchedBySourceDeleted": "0",
+              "numTargetRowsNotMatchedBySourceUpdated": "0",
+              "numTargetRowsUpdated": "0",
+              "rewriteTimeMs": "1778",
+              "scanTimeMs": "0"
+            },
+            "txnId": "71b0ebae-5844-4bbd-b528-6bb040c5c019",
+            "version": 8
+          },
+          {
+            "timestamp": 1798091839188,
+            "operation": "MERGE",
+            "operationParameters": {
+              "predicate": "[\"(source_id#3141 = source_id#2819)\"]",
+              "matchedPredicates": "[]",
+              "notMatchedBySourcePredicates": "[]",
+              "notMatchedPredicates": "[{\"actionType\":\"insert\"}]"
+            },
+            "readVersion": 6,
+            "isolationLevel": "Serializable",
+            "isBlindAppend": false,
+            "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+            "txnId": "423719d2-b732-4adc-80c0-a6f9c4ac8071",
+            "operationMetrics": {
+              "executionTimeMs": "1938",
+              "materializeSourceTimeMs": "5",
+              "numOutputRows": "20514",
+              "numSourceRows": "20514",
+              "numTargetBytesAdded": "3380806",
+              "numTargetBytesRemoved": "0",
+              "numTargetChangeFilesAdded": "0",
+              "numTargetDeletionVectorsAdded": "0",
+              "numTargetDeletionVectorsRemoved": "0",
+              "numTargetDeletionVectorsUpdated": "0",
+              "numTargetFilesAdded": "4",
+              "numTargetFilesRemoved": "0",
+              "numTargetRowsCopied": "0",
+              "numTargetRowsDeleted": "0",
+              "numTargetRowsInserted": "20514",
+              "numTargetRowsMatchedDeleted": "0",
+              "numTargetRowsMatchedUpdated": "0",
+              "numTargetRowsNotMatchedBySourceDeleted": "0",
+              "numTargetRowsNotMatchedBySourceUpdated": "0",
+              "numTargetRowsUpdated": "0",
+              "rewriteTimeMs": "1927",
+              "scanTimeMs": "0"
+            },
+            "version": 7
+          },
+          {
+            "timestamp": 1798091826886,
+            "operation": "MERGE",
+            "operationParameters": {
+              "matchedPredicates": "[]",
+              "predicate": "[\"(source_id#3141 = source_id#2819)\"]",
+              "notMatchedPredicates": "[{\"actionType\":\"insert\"}]",
+              "notMatchedBySourcePredicates": "[]"
+            },
+            "readVersion": 5,
+            "isolationLevel": "Serializable",
+            "isBlindAppend": false,
+            "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+            "operationMetrics": {
+              "executionTimeMs": "2051",
+              "materializeSourceTimeMs": "6",
+              "numOutputRows": "18029",
+              "numSourceRows": "18029",
+              "numTargetBytesAdded": "2964908",
+              "numTargetBytesRemoved": "0",
+              "numTargetChangeFilesAdded": "0",
+              "numTargetDeletionVectorsAdded": "0",
+              "numTargetDeletionVectorsRemoved": "0",
+              "numTargetDeletionVectorsUpdated": "0",
+              "numTargetFilesAdded": "4",
+              "numTargetFilesRemoved": "0",
+              "numTargetRowsCopied": "0",
+              "numTargetRowsDeleted": "0",
+              "numTargetRowsInserted": "18029",
+              "numTargetRowsMatchedDeleted": "0",
+              "numTargetRowsMatchedUpdated": "0",
+              "numTargetRowsNotMatchedBySourceDeleted": "0",
+              "numTargetRowsNotMatchedBySourceUpdated": "0",
+              "numTargetRowsUpdated": "0",
+              "rewriteTimeMs": "2037",
+              "scanTimeMs": "0"
+            },
+            "txnId": "267c9253-3891-4577-aa84-04cd973487d7",
+            "version": 6
+          },
+          {
+            "timestamp": 1798091813092,
+            "operation": "MERGE",
+            "operationParameters": {
+              "notMatchedBySourcePredicates": "[]",
+              "predicate": "[\"(source_id#3141 = source_id#2819)\"]",
+              "matchedPredicates": "[]",
+              "notMatchedPredicates": "[{\"actionType\":\"insert\"}]"
+            },
+            "readVersion": 4,
+            "isolationLevel": "Serializable",
+            "isBlindAppend": false,
+            "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+            "txnId": "5cb368b2-1576-4442-b5aa-3c2b8a9a6c1b",
+            "operationMetrics": {
+              "executionTimeMs": "3805",
+              "materializeSourceTimeMs": "15",
+              "numOutputRows": "16968",
+              "numSourceRows": "16968",
+              "numTargetBytesAdded": "2808386",
+              "numTargetBytesRemoved": "0",
+              "numTargetChangeFilesAdded": "0",
+              "numTargetDeletionVectorsAdded": "0",
+              "numTargetDeletionVectorsRemoved": "0",
+              "numTargetDeletionVectorsUpdated": "0",
+              "numTargetFilesAdded": "4",
+              "numTargetFilesRemoved": "0",
+              "numTargetRowsCopied": "0",
+              "numTargetRowsDeleted": "0",
+              "numTargetRowsInserted": "16968",
+              "numTargetRowsMatchedDeleted": "0",
+              "numTargetRowsMatchedUpdated": "0",
+              "numTargetRowsNotMatchedBySourceDeleted": "0",
+              "numTargetRowsNotMatchedBySourceUpdated": "0",
+              "numTargetRowsUpdated": "0",
+              "rewriteTimeMs": "3782",
+              "scanTimeMs": "0"
+            },
+            "version": 5
+          },
+          {
+            "timestamp": 1798091799147,
+            "operation": "MERGE",
+            "operationParameters": {
+              "notMatchedPredicates": "[{\"actionType\":\"insert\"}]",
+              "predicate": "[\"(source_id#3141 = source_id#2819)\"]",
+              "matchedPredicates": "[]",
+              "notMatchedBySourcePredicates": "[]"
+            },
+            "readVersion": 3,
+            "isolationLevel": "Serializable",
+            "isBlindAppend": false,
+            "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+            "txnId": "327028e3-f32c-4c78-9cc1-420065bd959a",
+            "operationMetrics": {
+              "executionTimeMs": "1689",
+              "materializeSourceTimeMs": "5",
+              "numOutputRows": "12285",
+              "numSourceRows": "12285",
+              "numTargetBytesAdded": "2043469",
+              "numTargetBytesRemoved": "0",
+              "numTargetChangeFilesAdded": "0",
+              "numTargetDeletionVectorsAdded": "0",
+              "numTargetDeletionVectorsRemoved": "0",
+              "numTargetDeletionVectorsUpdated": "0",
+              "numTargetFilesAdded": "4",
+              "numTargetFilesRemoved": "0",
+              "numTargetRowsCopied": "0",
+              "numTargetRowsDeleted": "0",
+              "numTargetRowsInserted": "12285",
+              "numTargetRowsMatchedDeleted": "0",
+              "numTargetRowsMatchedUpdated": "0",
+              "numTargetRowsNotMatchedBySourceDeleted": "0",
+              "numTargetRowsNotMatchedBySourceUpdated": "0",
+              "numTargetRowsUpdated": "0",
+              "rewriteTimeMs": "1678",
+              "scanTimeMs": "0"
+            },
+            "version": 4
+          },
+          {
+            "timestamp": 1798091786536,
+            "operation": "MERGE",
+            "operationParameters": {
+              "notMatchedBySourcePredicates": "[]",
+              "matchedPredicates": "[]",
+              "notMatchedPredicates": "[{\"actionType\":\"insert\"}]",
+              "predicate": "[\"(source_id#3141 = source_id#2819)\"]"
+            },
+            "readVersion": 2,
+            "isolationLevel": "Serializable",
+            "isBlindAppend": false,
+            "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+            "txnId": "7ae2a479-891d-41c7-9877-2f655bb88c61",
+            "operationMetrics": {
+              "executionTimeMs": "1634",
+              "materializeSourceTimeMs": "6",
+              "numOutputRows": "3327",
+              "numSourceRows": "3327",
+              "numTargetBytesAdded": "580536",
+              "numTargetBytesRemoved": "0",
+              "numTargetChangeFilesAdded": "0",
+              "numTargetDeletionVectorsAdded": "0",
+              "numTargetDeletionVectorsRemoved": "0",
+              "numTargetDeletionVectorsUpdated": "0",
+              "numTargetFilesAdded": "4",
+              "numTargetFilesRemoved": "0",
+              "numTargetRowsCopied": "0",
+              "numTargetRowsDeleted": "0",
+              "numTargetRowsInserted": "3327",
+              "numTargetRowsMatchedDeleted": "0",
+              "numTargetRowsMatchedUpdated": "0",
+              "numTargetRowsNotMatchedBySourceDeleted": "0",
+              "numTargetRowsNotMatchedBySourceUpdated": "0",
+              "numTargetRowsUpdated": "0",
+              "rewriteTimeMs": "1621",
+              "scanTimeMs": "0"
+            },
+            "version": 3
+          }
+        ],
+        "resources": [
+          {
+            "epoch": 1798091774.6456163,
+            "containers": {
+              "spark": {
+                "memory_bytes": 2330935296,
+                "cpu_percent": null
+              },
+              "producer": {
+                "memory_bytes": 33710080,
+                "cpu_percent": null
+              },
+              "kafka": {
+                "memory_bytes": 426221568,
+                "cpu_percent": null
+              }
+            }
+          },
+          {
+            "epoch": 1798091777.008674,
+            "containers": {
+              "spark": {
+                "memory_bytes": 2331156480,
+                "cpu_percent": 2.23
+              },
+              "producer": {
+                "memory_bytes": 59203584,
+                "cpu_percent": 43.75
+              },
+              "kafka": {
+                "memory_bytes": 427896832,
+                "cpu_percent": 15.35
+              }
+            }
+          },
+          {
+            "epoch": 1798091779.3639424,
+            "containers": {
+              "spark": {
+                "memory_bytes": 2143883264,
+                "cpu_percent": 256.65
+              },
+              "producer": {
+                "memory_bytes": 58363904,
+                "cpu_percent": 11.99
+              },
+              "kafka": {
+                "memory_bytes": 430473216,
+                "cpu_percent": 15.88
+              }
+            }
+          },
+          {
+            "epoch": 1798091781.7965417,
+            "containers": {
+              "spark": {
+                "memory_bytes": 2163462144,
+                "cpu_percent": 391.01
+              },
+              "producer": {
+                "memory_bytes": 59834368,
+                "cpu_percent": 37.22
+              },
+              "kafka": {
+                "memory_bytes": 470323200,
+                "cpu_percent": 32.44
+              }
+            }
+          },
+          {
+            "epoch": 1798091784.2763977,
+            "containers": {
+              "spark": {
+                "memory_bytes": 2170126336,
+                "cpu_percent": 528.65
+              },
+              "producer": {
+                "memory_bytes": 59719680,
+                "cpu_percent": 16.68
+              },
+              "kafka": {
+                "memory_bytes": 474701824,
+                "cpu_percent": 25.09
+              }
+            }
+          },
+          {
+            "epoch": 1798091786.7948177,
+            "containers": {
+              "spark": {
+                "memory_bytes": 2178527232,
+                "cpu_percent": 533.06
+              },
+              "producer": {
+                "memory_bytes": 59867136,
+                "cpu_percent": 17.3
+              },
+              "kafka": {
+                "memory_bytes": 550105088,
+                "cpu_percent": 223.14
+              }
+            }
+          },
+          {
+            "epoch": 1798091789.3606477,
+            "containers": {
+              "spark": {
+                "memory_bytes": 2199879680,
+                "cpu_percent": 746.81
+              },
+              "producer": {
+                "memory_bytes": 58691584,
+                "cpu_percent": 14.74
+              },
+              "kafka": {
+                "memory_bytes": 474550272,
+                "cpu_percent": 63.54
+              }
+            }
+          },
+          {
+            "epoch": 1798091792.3669963,
+            "containers": {
+              "spark": {
+                "memory_bytes": 2574790656,
+                "cpu_percent": 894.61
+              },
+              "producer": {
+                "memory_bytes": 58761216,
+                "cpu_percent": 56.3
+              },
+              "kafka": {
+                "memory_bytes": 476282880,
+                "cpu_percent": 25.84
+              }
+            }
+          },
+          {
+            "epoch": 1798091795.0898645,
+            "containers": {
+              "spark": {
+                "memory_bytes": 2586075136,
+                "cpu_percent": 843.99
+              },
+              "producer": {
+                "memory_bytes": 59453440,
+                "cpu_percent": 13.58
+              },
+              "kafka": {
+                "memory_bytes": 478613504,
+                "cpu_percent": 18.93
+              }
+            }
+          },
+          {
+            "epoch": 1798091797.5700865,
+            "containers": {
+              "spark": {
+                "memory_bytes": 2585624576,
+                "cpu_percent": 576.29
+              },
+              "producer": {
+                "memory_bytes": 59400192,
+                "cpu_percent": 11.95
+              },
+              "kafka": {
+                "memory_bytes": 481525760,
+                "cpu_percent": 22.22
+              }
+            }
+          },
+          {
+            "epoch": 1798091799.9961493,
+            "containers": {
+              "spark": {
+                "memory_bytes": 2590846976,
+                "cpu_percent": 582.3
+              },
+              "producer": {
+                "memory_bytes": 59092992,
+                "cpu_percent": 14.08
+              },
+              "kafka": {
+                "memory_bytes": 541241344,
+                "cpu_percent": 115.15
+              }
+            }
+          },
+          {
+            "epoch": 1798091802.5216618,
+            "containers": {
+              "spark": {
+                "memory_bytes": 2598961152,
+                "cpu_percent": 577.54
+              },
+              "producer": {
+                "memory_bytes": 69017600,
+                "cpu_percent": 37.17
+              },
+              "kafka": {
+                "memory_bytes": 489230336,
+                "cpu_percent": 174.68
+              }
+            }
+          },
+          {
+            "epoch": 1798091805.062087,
+            "containers": {
+              "spark": {
+                "memory_bytes": 2842931200,
+                "cpu_percent": 826.07
+              },
+              "producer": {
+                "memory_bytes": 60665856,
+                "cpu_percent": 28.5
+              },
+              "kafka": {
+                "memory_bytes": 459894784,
+                "cpu_percent": 11.97
+              }
+            }
+          },
+          {
+            "epoch": 1798091807.6922164,
+            "containers": {
+              "spark": {
+                "memory_bytes": 2955292672,
+                "cpu_percent": 733.55
+              },
+              "producer": {
+                "memory_bytes": 60784640,
+                "cpu_percent": 15.38
+              },
+              "kafka": {
+                "memory_bytes": 441446400,
+                "cpu_percent": 22.08
+              }
+            }
+          },
+          {
+            "epoch": 1798091810.3908737,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3030470656,
+                "cpu_percent": 763.34
+              },
+              "producer": {
+                "memory_bytes": 62967808,
+                "cpu_percent": 25.66
+              },
+              "kafka": {
+                "memory_bytes": 446402560,
+                "cpu_percent": 88.27
+              }
+            }
+          },
+          {
+            "epoch": 1798091813.0933352,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3044503552,
+                "cpu_percent": 656.12
+              },
+              "producer": {
+                "memory_bytes": 62164992,
+                "cpu_percent": 16.53
+              },
+              "kafka": {
+                "memory_bytes": 439963648,
+                "cpu_percent": 65.63
+              }
+            }
+          },
+          {
+            "epoch": 1798091815.697285,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3151032320,
+                "cpu_percent": 576.14
+              },
+              "producer": {
+                "memory_bytes": 63885312,
+                "cpu_percent": 41.94
+              },
+              "kafka": {
+                "memory_bytes": 477868032,
+                "cpu_percent": 191.26
+              }
+            }
+          },
+          {
+            "epoch": 1798091818.2296243,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3212476416,
+                "cpu_percent": 707.39
+              },
+              "producer": {
+                "memory_bytes": 63614976,
+                "cpu_percent": 16.31
+              },
+              "kafka": {
+                "memory_bytes": 416559104,
+                "cpu_percent": 107.98
+              }
+            }
+          },
+          {
+            "epoch": 1798091820.77845,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3263180800,
+                "cpu_percent": 909.48
+              },
+              "producer": {
+                "memory_bytes": 63475712,
+                "cpu_percent": 21.04
+              },
+              "kafka": {
+                "memory_bytes": 412266496,
+                "cpu_percent": 31.13
+              }
+            }
+          },
+          {
+            "epoch": 1798091823.317635,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3258535936,
+                "cpu_percent": 578.17
+              },
+              "producer": {
+                "memory_bytes": 62599168,
+                "cpu_percent": 14.22
+              },
+              "kafka": {
+                "memory_bytes": 412454912,
+                "cpu_percent": 13.13
+              }
+            }
+          },
+          {
+            "epoch": 1798091825.8121455,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3212107776,
+                "cpu_percent": 458.95
+              },
+              "producer": {
+                "memory_bytes": 63119360,
+                "cpu_percent": 44.59
+              },
+              "kafka": {
+                "memory_bytes": 409944064,
+                "cpu_percent": 12.71
+              }
+            }
+          },
+          {
+            "epoch": 1798091828.3040981,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3213942784,
+                "cpu_percent": 376.01
+              },
+              "producer": {
+                "memory_bytes": 67379200,
+                "cpu_percent": 13.26
+              },
+              "kafka": {
+                "memory_bytes": 413630464,
+                "cpu_percent": 29.32
+              }
+            }
+          },
+          {
+            "epoch": 1798091830.7021058,
+            "containers": {
+              "spark": {
+                "memory_bytes": 2991058944,
+                "cpu_percent": 686.0
+              },
+              "producer": {
+                "memory_bytes": 67117056,
+                "cpu_percent": 16.45
+              },
+              "kafka": {
+                "memory_bytes": 484323328,
+                "cpu_percent": 223.62
+              }
+            }
+          },
+          {
+            "epoch": 1798091833.267641,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3037806592,
+                "cpu_percent": 796.83
+              },
+              "producer": {
+                "memory_bytes": 66469888,
+                "cpu_percent": 18.05
+              },
+              "kafka": {
+                "memory_bytes": 410451968,
+                "cpu_percent": 72.41
+              }
+            }
+          },
+          {
+            "epoch": 1798091835.75889,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3048439808,
+                "cpu_percent": 729.76
+              },
+              "producer": {
+                "memory_bytes": 75988992,
+                "cpu_percent": 32.45
+              },
+              "kafka": {
+                "memory_bytes": 409673728,
+                "cpu_percent": 16.27
+              }
+            }
+          },
+          {
+            "epoch": 1798091838.3633132,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3047665664,
+                "cpu_percent": 694.26
+              },
+              "producer": {
+                "memory_bytes": 67379200,
+                "cpu_percent": 39.51
+              },
+              "kafka": {
+                "memory_bytes": 414031872,
+                "cpu_percent": 13.43
+              }
+            }
+          },
+          {
+            "epoch": 1798091840.8657844,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3050192896,
+                "cpu_percent": 559.9
+              },
+              "producer": {
+                "memory_bytes": 67198976,
+                "cpu_percent": 15.26
+              },
+              "kafka": {
+                "memory_bytes": 410783744,
+                "cpu_percent": 12.92
+              }
+            }
+          },
+          {
+            "epoch": 1798091843.4276533,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3041198080,
+                "cpu_percent": 655.6
+              },
+              "producer": {
+                "memory_bytes": 66371584,
+                "cpu_percent": 14.32
+              },
+              "kafka": {
+                "memory_bytes": 436903936,
+                "cpu_percent": 62.66
+              }
+            }
+          },
+          {
+            "epoch": 1798091845.8929505,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3052351488,
+                "cpu_percent": 846.8
+              },
+              "producer": {
+                "memory_bytes": 65847296,
+                "cpu_percent": 16.53
+              },
+              "kafka": {
+                "memory_bytes": 488869888,
+                "cpu_percent": 225.21
+              }
+            }
+          },
+          {
+            "epoch": 1798091848.392915,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3051167744,
+                "cpu_percent": 719.31
+              },
+              "producer": {
+                "memory_bytes": 43442176,
+                "cpu_percent": 37.62
+              },
+              "kafka": {
+                "memory_bytes": 412319744,
+                "cpu_percent": 30.53
+              }
+            }
+          },
+          {
+            "epoch": 1798091850.9009366,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3064889344,
+                "cpu_percent": 459.81
+              },
+              "producer": {
+                "memory_bytes": 43216896,
+                "cpu_percent": 0.02
+              },
+              "kafka": {
+                "memory_bytes": 412160000,
+                "cpu_percent": 4.41
+              }
+            }
+          },
+          {
+            "epoch": 1798091853.3812132,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3066982400,
+                "cpu_percent": 398.75
+              },
+              "producer": {
+                "memory_bytes": 43208704,
+                "cpu_percent": 0.02
+              },
+              "kafka": {
+                "memory_bytes": 413122560,
+                "cpu_percent": 4.36
+              }
+            }
+          },
+          {
+            "epoch": 1798091855.9931684,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3065159680,
+                "cpu_percent": 539.12
+              },
+              "producer": {
+                "memory_bytes": 42954752,
+                "cpu_percent": 0.02
+              },
+              "kafka": {
+                "memory_bytes": 411840512,
+                "cpu_percent": 2.79
+              }
+            }
+          },
+          {
+            "epoch": 1798091858.4706776,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3086299136,
+                "cpu_percent": 847.13
+              },
+              "producer": {
+                "memory_bytes": 56229888,
+                "cpu_percent": 25.65
+              },
+              "kafka": {
+                "memory_bytes": 445329408,
+                "cpu_percent": 84.13
+              }
+            }
+          },
+          {
+            "epoch": 1798091861.1224728,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3068764160,
+                "cpu_percent": 444.45
+              },
+              "producer": {
+                "memory_bytes": 43892736,
+                "cpu_percent": 10.49
+              },
+              "kafka": {
+                "memory_bytes": 492081152,
+                "cpu_percent": 160.18
+              }
+            }
+          },
+          {
+            "epoch": 1798091863.5232947,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3077754880,
+                "cpu_percent": 348.93
+              },
+              "producer": {
+                "memory_bytes": 43622400,
+                "cpu_percent": 0.01
+              },
+              "kafka": {
+                "memory_bytes": 412106752,
+                "cpu_percent": 3.57
+              }
+            }
+          },
+          {
+            "epoch": 1798091865.8688664,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3072905216,
+                "cpu_percent": 454.91
+              },
+              "producer": {
+                "memory_bytes": 43368448,
+                "cpu_percent": 0.02
+              },
+              "kafka": {
+                "memory_bytes": 411836416,
+                "cpu_percent": 2.8
+              }
+            }
+          },
+          {
+            "epoch": 1798091868.370912,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3076956160,
+                "cpu_percent": 492.59
+              },
+              "producer": {
+                "memory_bytes": 42942464,
+                "cpu_percent": 0.02
+              },
+              "kafka": {
+                "memory_bytes": 411873280,
+                "cpu_percent": 4.03
+              }
+            }
+          },
+          {
+            "epoch": 1798091870.908415,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3073236992,
+                "cpu_percent": 359.43
+              },
+              "producer": {
+                "memory_bytes": 44388352,
+                "cpu_percent": 27.87
+              },
+              "kafka": {
+                "memory_bytes": 411197440,
+                "cpu_percent": 2.37
+              }
+            }
+          },
+          {
+            "epoch": 1798091873.250067,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3062882304,
+                "cpu_percent": 2.03
+              },
+              "producer": {
+                "memory_bytes": 44371968,
+                "cpu_percent": 0.03
+              },
+              "kafka": {
+                "memory_bytes": 478076928,
+                "cpu_percent": 144.67
+              }
+            }
+          },
+          {
+            "epoch": 1798091875.7082193,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3062894592,
+                "cpu_percent": 2.58
+              },
+              "producer": {
+                "memory_bytes": 43892736,
+                "cpu_percent": 0.02
+              },
+              "kafka": {
+                "memory_bytes": 413872128,
+                "cpu_percent": 58.56
+              }
+            }
+          },
+          {
+            "epoch": 1798091878.1479506,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3062611968,
+                "cpu_percent": 3.73
+              },
+              "producer": {
+                "memory_bytes": 43655168,
+                "cpu_percent": 0.02
+              },
+              "kafka": {
+                "memory_bytes": 413233152,
+                "cpu_percent": 2.88
+              }
+            }
+          },
+          {
+            "epoch": 1798091880.631192,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3072319488,
+                "cpu_percent": 19.07
+              },
+              "producer": {
+                "memory_bytes": 53854208,
+                "cpu_percent": 12.47
+              },
+              "kafka": {
+                "memory_bytes": 411041792,
+                "cpu_percent": 2.05
+              }
+            }
+          },
+          {
+            "epoch": 1798091884.036498,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3062030336,
+                "cpu_percent": 10.39
+              },
+              "producer": {
+                "memory_bytes": 44179456,
+                "cpu_percent": 9.89
+              },
+              "kafka": {
+                "memory_bytes": 412119040,
+                "cpu_percent": 2.35
+              }
+            }
+          },
+          {
+            "epoch": 1798091886.4343095,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3062652928,
+                "cpu_percent": 3.63
+              },
+              "producer": {
+                "memory_bytes": 43646976,
+                "cpu_percent": 0.02
+              },
+              "kafka": {
+                "memory_bytes": 479154176,
+                "cpu_percent": 128.81
+              }
+            }
+          },
+          {
+            "epoch": 1798091889.8635848,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3062652928,
+                "cpu_percent": 1.83
+              },
+              "producer": {
+                "memory_bytes": 43642880,
+                "cpu_percent": 0.02
+              },
+              "kafka": {
+                "memory_bytes": 412344320,
+                "cpu_percent": 36.07
+              }
+            }
+          },
+          {
+            "epoch": 1798091893.385425,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3062358016,
+                "cpu_percent": 17.91
+              },
+              "producer": {
+                "memory_bytes": 44347392,
+                "cpu_percent": 14.49
+              },
+              "kafka": {
+                "memory_bytes": 413343744,
+                "cpu_percent": 3.44
+              }
+            }
+          },
+          {
+            "epoch": 1798091895.9157722,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3061514240,
+                "cpu_percent": 2.38
+              },
+              "producer": {
+                "memory_bytes": 43659264,
+                "cpu_percent": 0.03
+              },
+              "kafka": {
+                "memory_bytes": 413487104,
+                "cpu_percent": 1.69
+              }
+            }
+          },
+          {
+            "epoch": 1798091899.0036852,
+            "containers": {
+              "spark": {
+                "memory_bytes": 3060793344,
+                "cpu_percent": 2.53
+              },
+              "producer": {
+                "memory_bytes": 43085824,
+                "cpu_percent": 0.02
+              },
+              "kafka": {
+                "memory_bytes": 463724544,
+                "cpu_percent": 65.93
+              }
+            }
+          }
+        ],
+        "snapshot": {
+          "versions": {
+            "bronze": 24,
+            "silver": 9,
+            "gold_windows": 9,
+            "gold_quality": 9,
+            "gold_paying_customers": 9
+          },
+          "bronze_rows": 110022,
+          "silver_rows": 110022,
+          "gold_rows": 63,
+          "unique_bronze_positions": true,
+          "unique_silver_positions": true,
+          "unique_accepted_event_ids": true,
+          "unique_accepted_slots": true,
+          "gold_matches_batch": true,
+          "quality_matches_silver": true,
+          "paying_customers_match_batch": true,
+          "published_to_silver_seconds": {
+            "p50": 17.654,
+            "p95": 24.388,
+            "max": 25.958
+          },
+          "fixture_errors": [],
+          "fixture_observed": {},
+          "lifecycle_fixture_a": null,
+          "selected_rows": 100025,
+          "selected_dispositions": {
+            "ACCEPTED": 100025
+          },
+          "totals_by_currency": {
+            "EUR": {
+              "successes": 9183,
+              "failures": 793,
+              "refunds": 833,
+              "gross_minor": 45358773,
+              "refund_minor": 4088529
+            },
+            "GBP": {
+              "successes": 4593,
+              "failures": 341,
+              "refunds": 406,
+              "gross_minor": 22323304,
+              "refund_minor": 2019264
+            },
+            "USD": {
+              "successes": 31901,
+              "failures": 2689,
+              "refunds": 2871,
+              "gross_minor": 158561211,
+              "refund_minor": 14117704
+            }
+          },
+          "ledger_parity_sha256": "962c3a91c9023f2a91d6e346e637307c059bda5725a644eeab1f5de80d471e3c"
+        }
+      }
+    ],
+    "optimized": [
+      {
+        "name": "10k",
+        "seed": 8101,
+        "transactions": 4500,
+        "start_utc": "2025-01-03T00:00:00Z",
+        "ledger_rows_before": 0,
+        "producer": {
+          "duration_seconds": 6.399410963000264,
+          "events_committed": 9997,
+          "events_per_second": 1562.1750279518012,
+          "resume_at": 0,
+          "run_id": "sustained-10k",
+          "transactions": 4500
+        },
+        "end_to_end_seconds": 44.953,
+        "pipeline_events_per_second": 222.388,
+        "query_timings": {
+          "bronze": {
+            "count": 2,
+            "median_seconds": 2.5205,
+            "p95_seconds": 2.648
+          },
+          "silver": {
+            "count": 2,
+            "median_seconds": 11.6645,
+            "p95_seconds": 13.036
+          },
+          "gold_windows": {
+            "count": 2,
+            "median_seconds": 5.8759999999999994,
+            "p95_seconds": 6.042
+          },
+          "gold_quality": {
+            "count": 2,
+            "median_seconds": 5.2684999999999995,
+            "p95_seconds": 5.844
+          },
+          "gold_paying_customers": {
+            "count": 2,
+            "median_seconds": 5.508,
+            "p95_seconds": 5.837
+          }
+        },
+        "silver_batches": [
+          {
+            "time": "2026-12-24T06:00:15.928328+00:00",
+            "event": "silver_commit",
+            "batch_id": 1,
+            "rows": 6673,
+            "admission_frontier": "2025-01-03 00:00:32.186000",
+            "lookup_seconds": 5.210480216002907,
+            "frontier_seconds": 1.0113977330038324,
+            "resolve_and_sink_seconds": 5.991452923000907,
+            "ledger_rows_before": 0,
+            "microbatch_seconds": 13.036
+          },
+          {
+            "time": "2026-12-24T06:00:26.246141+00:00",
+            "event": "silver_commit",
+            "batch_id": 2,
+            "rows": 3324,
+            "admission_frontier": "2025-01-03 00:00:33.491000",
+            "lookup_seconds": 3.439163078001002,
+            "frontier_seconds": 0.951173037989065,
+            "resolve_and_sink_seconds": 5.199859419008135,
+            "ledger_rows_before": 6673,
+            "microbatch_seconds": 10.293
+          }
+        ],
+        "sink_operations": [
+          {
+            "timestamp": 1798092022288,
+            "operation": "WRITE",
+            "operationParameters": {
+              "mode": "Append",
+              "partitionBy": "[]"
+            },
+            "readVersion": 1,
+            "isolationLevel": "Serializable",
+            "isBlindAppend": true,
+            "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+            "operationMetrics": {
+              "numFiles": "4",
+              "numOutputBytes": "582692",
+              "numOutputRows": "3324"
+            },
+            "txnId": "ba02ec8e-2afc-4ad7-822c-8ed540b7b229",
+            "version": 2
+          },
+          {
+            "timestamp": 1798092011471,
+            "operation": "WRITE",
+            "operationParameters": {
+              "mode": "Append",
+              "partitionBy": "[]"
+            },
+            "readVersion": 0,
+            "isolationLevel": "Serializable",
+            "isBlindAppend": true,
+            "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+            "operationMetrics": {
+              "numFiles": "4",
+              "numOutputBytes": "1128559",
+              "numOutputRows": "6673"
+            },
+            "txnId": "acfda3e8-431e-4fd6-b05a-34b4f2efa584",
+            "version": 1
+          }
+        ],
+        "resources": [
+          {
+            "epoch": 1798091994.383383,
+            "containers": {
+              "producer": {
+                "memory_bytes": 23384064,
+                "cpu_percent": null
+              },
+              "spark": {
+                "memory_bytes": 1447038976,
+                "cpu_percent": null
+              },
+              "kafka": {
+                "memory_bytes": 316907520,
+                "cpu_percent": null
+              }
+            }
+          },
+          {
+            "epoch": 1798091996.83779,
+            "containers": {
+              "producer": {
+                "memory_bytes": 52502528,
+                "cpu_percent": 69.58
+              },
+              "spark": {
+                "memory_bytes": 1435115520,
+                "cpu_percent": 3.03
+              },
+              "kafka": {
+                "memory_bytes": 327970816,
+                "cpu_percent": 219.05
+              }
+            }
+          },
+          {
+            "epoch": 1798091999.1947694,
+            "containers": {
+              "producer": {
+                "memory_bytes": 53530624,
+                "cpu_percent": 14.61
+              },
+              "spark": {
+                "memory_bytes": 1434673152,
+                "cpu_percent": 1.46
+              },
+              "kafka": {
+                "memory_bytes": 375795712,
+                "cpu_percent": 30.09
+              }
+            }
+          },
+          {
+            "epoch": 1798092001.4946823,
+            "containers": {
+              "producer": {
+                "memory_bytes": 52105216,
+                "cpu_percent": 14.11
+              },
+              "spark": {
+                "memory_bytes": 1489125376,
+                "cpu_percent": 486.49
+              },
+              "kafka": {
+                "memory_bytes": 407371776,
+                "cpu_percent": 66.52
+              }
+            }
+          },
+          {
+            "epoch": 1798092004.0737998,
+            "containers": {
+              "producer": {
+                "memory_bytes": 28999680,
+                "cpu_percent": 5.4
+              },
+              "spark": {
+                "memory_bytes": 1505648640,
+                "cpu_percent": 569.28
+              },
+              "kafka": {
+                "memory_bytes": 404430848,
+                "cpu_percent": 13.0
+              }
+            }
+          },
+          {
+            "epoch": 1798092006.6419072,
+            "containers": {
+              "producer": {
+                "memory_bytes": 30400512,
+                "cpu_percent": 19.23
+              },
+              "spark": {
+                "memory_bytes": 1703354368,
+                "cpu_percent": 445.54
+              },
+              "kafka": {
+                "memory_bytes": 404684800,
+                "cpu_percent": 7.7
+              }
+            }
+          },
+          {
+            "epoch": 1798092009.0675676,
+            "containers": {
+              "producer": {
+                "memory_bytes": 29986816,
+                "cpu_percent": 0.02
+              },
+              "spark": {
+                "memory_bytes": 2009214976,
+                "cpu_percent": 633.0
+              },
+              "kafka": {
+                "memory_bytes": 465858560,
+                "cpu_percent": 176.47
+              }
+            }
+          },
+          {
+            "epoch": 1798092011.5392272,
+            "containers": {
+              "producer": {
+                "memory_bytes": 29696000,
+                "cpu_percent": 0.02
+              },
+              "spark": {
+                "memory_bytes": 2083246080,
+                "cpu_percent": 538.4
+              },
+              "kafka": {
+                "memory_bytes": 402276352,
+                "cpu_percent": 74.49
+              }
+            }
+          },
+          {
+            "epoch": 1798092014.014315,
+            "containers": {
+              "producer": {
+                "memory_bytes": 29188096,
+                "cpu_percent": 0.02
+              },
+              "spark": {
+                "memory_bytes": 2114514944,
+                "cpu_percent": 893.8
+              },
+              "kafka": {
+                "memory_bytes": 398954496,
+                "cpu_percent": 4.93
+              }
+            }
+          },
+          {
+            "epoch": 1798092016.6101315,
+            "containers": {
+              "producer": {
+                "memory_bytes": 30765056,
+                "cpu_percent": 1.94
+              },
+              "spark": {
+                "memory_bytes": 2112073728,
+                "cpu_percent": 940.65
+              },
+              "kafka": {
+                "memory_bytes": 399941632,
+                "cpu_percent": 5.37
+              }
+            }
+          },
+          {
+            "epoch": 1798092019.209066,
+            "containers": {
+              "producer": {
+                "memory_bytes": 29786112,
+                "cpu_percent": 32.52
+              },
+              "spark": {
+                "memory_bytes": 2135986176,
+                "cpu_percent": 834.37
+              },
+              "kafka": {
+                "memory_bytes": 400945152,
+                "cpu_percent": 5.96
+              }
+            }
+          },
+          {
+            "epoch": 1798092021.7582436,
+            "containers": {
+              "producer": {
+                "memory_bytes": 29523968,
+                "cpu_percent": 0.02
+              },
+              "spark": {
+                "memory_bytes": 2129600512,
+                "cpu_percent": 542.47
+              },
+              "kafka": {
+                "memory_bytes": 433385472,
+                "cpu_percent": 70.56
+              }
+            }
+          },
+          {
+            "epoch": 1798092024.3187938,
+            "containers": {
+              "producer": {
+                "memory_bytes": 28930048,
+                "cpu_percent": 0.02
+              },
+              "spark": {
+                "memory_bytes": 2139607040,
+                "cpu_percent": 435.34
+              },
+              "kafka": {
+                "memory_bytes": 402743296,
+                "cpu_percent": 184.49
+              }
+            }
+          },
+          {
+            "epoch": 1798092026.8724794,
+            "containers": {
+              "producer": {
+                "memory_bytes": 28930048,
+                "cpu_percent": 0.02
+              },
+              "spark": {
+                "memory_bytes": 2406887424,
+                "cpu_percent": 627.33
+              },
+              "kafka": {
+                "memory_bytes": 403054592,
+                "cpu_percent": 3.45
+              }
+            }
+          },
+          {
+            "epoch": 1798092029.3077633,
+            "containers": {
+              "producer": {
+                "memory_bytes": 30646272,
+                "cpu_percent": 28.82
+              },
+              "spark": {
+                "memory_bytes": 2750746624,
+                "cpu_percent": 638.33
+              },
+              "kafka": {
+                "memory_bytes": 401641472,
+                "cpu_percent": 4.14
+              }
+            }
+          },
+          {
+            "epoch": 1798092031.9516656,
+            "containers": {
+              "producer": {
+                "memory_bytes": 30228480,
+                "cpu_percent": 0.02
+              },
+              "spark": {
+                "memory_bytes": 2748112896,
+                "cpu_percent": 233.82
+              },
+              "kafka": {
+                "memory_bytes": 403505152,
+                "cpu_percent": 3.99
+              }
+            }
+          },
+          {
+            "epoch": 1798092034.3600953,
+            "containers": {
+              "producer": {
+                "memory_bytes": 29425664,
+                "cpu_percent": 0.02
+              },
+              "spark": {
+                "memory_bytes": 2747392000,
+                "cpu_percent": 11.12
+              },
+              "kafka": {
+                "memory_bytes": 402989056,
+                "cpu_percent": 3.24
+              }
+            }
+          },
+          {
+            "epoch": 1798092036.7588851,
+            "containers": {
+              "producer": {
+                "memory_bytes": 28930048,
+                "cpu_percent": 0.01
+              },
+              "spark": {
+                "memory_bytes": 2741342208,
+                "cpu_percent": 28.06
+              },
+              "kafka": {
+                "memory_bytes": 474157056,
+                "cpu_percent": 165.56
+              }
+            }
+          },
+          {
+            "epoch": 1798092039.2812984,
+            "containers": {
+              "producer": {
+                "memory_bytes": 38785024,
+                "cpu_percent": 8.24
+              },
+              "spark": {
+                "memory_bytes": 2741063680,
+                "cpu_percent": 2.51
+              },
+              "kafka": {
+                "memory_bytes": 403083264,
+                "cpu_percent": 33.79
+              }
+            }
+          }
+        ],
+        "snapshot": {
+          "versions": {
+            "bronze": 3,
+            "silver": 2,
+            "gold_windows": 2,
+            "gold_quality": 2,
+            "gold_paying_customers": 2
+          },
+          "bronze_rows": 9997,
+          "silver_rows": 9997,
+          "gold_rows": 24,
+          "unique_bronze_positions": true,
+          "unique_silver_positions": true,
+          "unique_accepted_event_ids": true,
+          "unique_accepted_slots": true,
+          "gold_matches_batch": true,
+          "quality_matches_silver": true,
+          "paying_customers_match_batch": true,
+          "published_to_silver_seconds": {
+            "p50": 12.821,
+            "p95": 20.557,
+            "max": 20.557
+          },
+          "fixture_errors": [],
+          "fixture_observed": {},
+          "lifecycle_fixture_a": null,
+          "selected_rows": 9997,
+          "selected_dispositions": {
+            "ACCEPTED": 9997
+          },
+          "totals_by_currency": {
+            "EUR": {
+              "successes": 821,
+              "failures": 71,
+              "refunds": 71,
+              "gross_minor": 4205506,
+              "refund_minor": 362855
+            },
+            "GBP": {
+              "successes": 428,
+              "failures": 33,
+              "refunds": 39,
+              "gross_minor": 2019553,
+              "refund_minor": 199440
+            },
+            "USD": {
+              "successes": 2921,
+              "failures": 226,
+              "refunds": 271,
+              "gross_minor": 14509127,
+              "refund_minor": 1314205
+            }
+          },
+          "ledger_parity_sha256": "be4051bcda9483ad924bbe02eae51c38cbf66e0a7b2a90280274e67aa7f66a00"
+        }
+      },
+      {
+        "name": "100k",
+        "seed": 8102,
+        "transactions": 45000,
+        "start_utc": "2025-01-03T00:05:00Z",
+        "ledger_rows_before": 9997,
+        "producer": {
+          "duration_seconds": 70.67442034601117,
+          "events_committed": 100025,
+          "events_per_second": 1415.2928246215938,
+          "resume_at": 0,
+          "run_id": "sustained-100k",
+          "transactions": 45000
+        },
+        "end_to_end_seconds": 128.531,
+        "pipeline_events_per_second": 778.217,
+        "query_timings": {
+          "bronze": {
+            "count": 21,
+            "median_seconds": 2.814,
+            "p95_seconds": 7.382
+          },
+          "silver": {
+            "count": 8,
+            "median_seconds": 11.4465,
+            "p95_seconds": 12.833
+          },
+          "gold_windows": {
+            "count": 8,
+            "median_seconds": 6.463,
+            "p95_seconds": 7.906
+          },
+          "gold_quality": {
+            "count": 8,
+            "median_seconds": 6.9085,
+            "p95_seconds": 9.067
+          },
+          "gold_paying_customers": {
+            "count": 8,
+            "median_seconds": 5.909,
+            "p95_seconds": 7.458
+          }
+        },
+        "silver_batches": [
+          {
+            "time": "2026-12-24T06:00:54.460502+00:00",
+            "event": "silver_commit",
+            "batch_id": 3,
+            "rows": 5553,
+            "admission_frontier": "2025-01-03 00:05:31.208000",
+            "lookup_seconds": 2.6112748799932888,
+            "frontier_seconds": 0.643631644998095,
+            "resolve_and_sink_seconds": 2.747821145996568,
+            "ledger_rows_before": 9997,
+            "microbatch_seconds": 6.566
+          },
+          {
+            "time": "2026-12-24T06:01:05.690512+00:00",
+            "event": "silver_commit",
+            "batch_id": 4,
+            "rows": 7829,
+            "admission_frontier": "2025-01-03 00:05:34.481000",
+            "lookup_seconds": 4.0488402509945445,
+            "frontier_seconds": 1.9128813439892838,
+            "resolve_and_sink_seconds": 4.624182417988777,
+            "ledger_rows_before": 15550,
+            "microbatch_seconds": 11.254
+          },
+          {
+            "time": "2026-12-24T06:01:17.496612+00:00",
+            "event": "silver_commit",
+            "batch_id": 5,
+            "rows": 14419,
+            "admission_frontier": "2025-01-03 00:05:40.011000",
+            "lookup_seconds": 4.7422299350000685,
+            "frontier_seconds": 1.0219896859925939,
+            "resolve_and_sink_seconds": 5.224021104993881,
+            "ledger_rows_before": 23379,
+            "microbatch_seconds": 11.797
+          },
+          {
+            "time": "2026-12-24T06:01:30.338242+00:00",
+            "event": "silver_commit",
+            "batch_id": 6,
+            "rows": 17792,
+            "admission_frontier": "2025-01-03 00:05:46.652000",
+            "lookup_seconds": 5.926600277991383,
+            "frontier_seconds": 1.078397228004178,
+            "resolve_and_sink_seconds": 4.973174180006026,
+            "ledger_rows_before": 37798,
+            "microbatch_seconds": 12.833
+          },
+          {
+            "time": "2026-12-24T06:01:41.856203+00:00",
+            "event": "silver_commit",
+            "batch_id": 7,
+            "rows": 18869,
+            "admission_frontier": "2025-01-03 00:05:54.063000",
+            "lookup_seconds": 5.968919424994965,
+            "frontier_seconds": 0.7109255380055401,
+            "resolve_and_sink_seconds": 4.185155194005347,
+            "ledger_rows_before": 55590,
+            "microbatch_seconds": 11.545
+          },
+          {
+            "time": "2026-12-24T06:01:52.856876+00:00",
+            "event": "silver_commit",
+            "batch_id": 8,
+            "rows": 16669,
+            "admission_frontier": "2025-01-03 00:05:59.882000",
+            "lookup_seconds": 5.328826779004885,
+            "frontier_seconds": 0.8083233310026117,
+            "resolve_and_sink_seconds": 4.205127581008128,
+            "ledger_rows_before": 74459,
+            "microbatch_seconds": 10.955
+          },
+          {
+            "time": "2026-12-24T06:02:04.710169+00:00",
+            "event": "silver_commit",
+            "batch_id": 9,
+            "rows": 13960,
+            "admission_frontier": "2025-01-03 00:06:05.286000",
+            "lookup_seconds": 5.175109004994738,
+            "frontier_seconds": 1.658069995988626,
+            "resolve_and_sink_seconds": 4.383850689991959,
+            "ledger_rows_before": 91128,
+            "microbatch_seconds": 11.849
+          },
+          {
+            "time": "2026-12-24T06:02:16.054541+00:00",
+            "event": "silver_commit",
+            "batch_id": 10,
+            "rows": 4934,
+            "admission_frontier": "2025-01-03 00:06:07.064000",
+            "lookup_seconds": 3.5276993599982234,
+            "frontier_seconds": 1.0693028350069653,
+            "resolve_and_sink_seconds": 6.273805676988559,
+            "ledger_rows_before": 105088,
+            "microbatch_seconds": 11.348
+          }
+        ],
+        "sink_operations": [
+          {
+            "timestamp": 1798092130624,
+            "operation": "WRITE",
+            "operationParameters": {
+              "mode": "Append",
+              "partitionBy": "[]"
+            },
+            "readVersion": 9,
+            "isolationLevel": "Serializable",
+            "isBlindAppend": true,
+            "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+            "operationMetrics": {
+              "numFiles": "4",
+              "numOutputBytes": "843211",
+              "numOutputRows": "4934"
+            },
+            "txnId": "d952204a-557b-4dd2-85e0-44f28efeeee4",
+            "version": 10
+          },
+          {
+            "timestamp": 1798092121518,
+            "operation": "WRITE",
+            "operationParameters": {
+              "partitionBy": "[]",
+              "mode": "Append"
+            },
+            "readVersion": 8,
+            "isolationLevel": "Serializable",
+            "isBlindAppend": true,
+            "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+            "operationMetrics": {
+              "numFiles": "4",
+              "numOutputBytes": "2312901",
+              "numOutputRows": "13960"
+            },
+            "txnId": "009c9596-16ce-40b7-99d9-0812f024880f",
+            "version": 9
+          },
+          {
+            "timestamp": 1798092110094,
+            "operation": "WRITE",
+            "operationParameters": {
+              "partitionBy": "[]",
+              "mode": "Append"
+            },
+            "readVersion": 7,
+            "isolationLevel": "Serializable",
+            "isBlindAppend": true,
+            "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+            "txnId": "2702d9f8-3664-4149-a5b4-0e5fec0573bf",
+            "operationMetrics": {
+              "numFiles": "4",
+              "numOutputBytes": "2753050",
+              "numOutputRows": "16669"
+            },
+            "version": 8
+          },
+          {
+            "timestamp": 1798092098790,
+            "operation": "WRITE",
+            "operationParameters": {
+              "partitionBy": "[]",
+              "mode": "Append"
+            },
+            "readVersion": 6,
+            "isolationLevel": "Serializable",
+            "isBlindAppend": true,
+            "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+            "operationMetrics": {
+              "numFiles": "4",
+              "numOutputBytes": "3109586",
+              "numOutputRows": "18869"
+            },
+            "txnId": "a5f4cdd9-9430-4a35-8176-afb50120cd78",
+            "version": 7
+          },
+          {
+            "timestamp": 1798092086468,
+            "operation": "WRITE",
+            "operationParameters": {
+              "mode": "Append",
+              "partitionBy": "[]"
+            },
+            "readVersion": 5,
+            "isolationLevel": "Serializable",
+            "isBlindAppend": true,
+            "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+            "txnId": "1850393e-008b-45a8-8988-4f8638f5b218",
+            "operationMetrics": {
+              "numFiles": "4",
+              "numOutputBytes": "2927979",
+              "numOutputRows": "17792"
+            },
+            "version": 6
+          },
+          {
+            "timestamp": 1798092073718,
+            "operation": "WRITE",
+            "operationParameters": {
+              "partitionBy": "[]",
+              "mode": "Append"
+            },
+            "readVersion": 4,
+            "isolationLevel": "Serializable",
+            "isBlindAppend": true,
+            "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+            "txnId": "b60226f5-aa11-4288-ad8e-d63ca1970734",
+            "operationMetrics": {
+              "numFiles": "4",
+              "numOutputBytes": "2398097",
+              "numOutputRows": "14419"
+            },
+            "version": 5
+          },
+          {
+            "timestamp": 1798092062336,
+            "operation": "WRITE",
+            "operationParameters": {
+              "mode": "Append",
+              "partitionBy": "[]"
+            },
+            "readVersion": 3,
+            "isolationLevel": "Serializable",
+            "isBlindAppend": true,
+            "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+            "operationMetrics": {
+              "numFiles": "4",
+              "numOutputBytes": "1313782",
+              "numOutputRows": "7829"
+            },
+            "txnId": "3553bb65-9119-4a0d-abd7-cfb7c1e1705b",
+            "version": 4
+          },
+          {
+            "timestamp": 1798092052693,
+            "operation": "WRITE",
+            "operationParameters": {
+              "mode": "Append",
+              "partitionBy": "[]"
+            },
+            "readVersion": 2,
+            "isolationLevel": "Serializable",
+            "isBlindAppend": true,
+            "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+            "operationMetrics": {
+              "numFiles": "4",
+              "numOutputBytes": "939713",
+              "numOutputRows": "5553"
+            },
+            "txnId": "35514e07-849c-4d3c-bbe9-955d4378714a",
+            "version": 3
+          }
+        ],
+        "resources": [
+          {
+            "epoch": 1798092040.3238163,
+            "containers": {
+              "producer": {
+                "memory_bytes": 29552640,
+                "cpu_percent": null
+              },
+              "spark": {
+                "memory_bytes": 2741063680,
+                "cpu_percent": null
+              },
+              "kafka": {
+                "memory_bytes": 403525632,
+                "cpu_percent": null
+              }
+            }
+          },
+          {
+            "epoch": 1798092042.6833198,
+            "containers": {
+              "producer": {
+                "memory_bytes": 55681024,
+                "cpu_percent": 43.15
+              },
+              "spark": {
+                "memory_bytes": 2740957184,
+                "cpu_percent": 4.94
+              },
+              "kafka": {
+                "memory_bytes": 407834624,
+                "cpu_percent": 10.9
+              }
+            }
+          },
+          {
+            "epoch": 1798092045.0126219,
+            "containers": {
+              "producer": {
+                "memory_bytes": 54829056,
+                "cpu_percent": 8.87
+              },
+              "spark": {
+                "memory_bytes": 2741403648,
+                "cpu_percent": 34.37
+              },
+              "kafka": {
+                "memory_bytes": 408879104,
+                "cpu_percent": 12.27
+              }
+            }
+          },
+          {
+            "epoch": 1798092047.422909,
+            "containers": {
+              "producer": {
+                "memory_bytes": 54931456,
+                "cpu_percent": 13.45
+              },
+              "spark": {
+                "memory_bytes": 2750533632,
+                "cpu_percent": 260.04
+              },
+              "kafka": {
+                "memory_bytes": 435539968,
+                "cpu_percent": 17.16
+              }
+            }
+          },
+          {
+            "epoch": 1798092049.8203645,
+            "containers": {
+              "producer": {
+                "memory_bytes": 55377920,
+                "cpu_percent": 11.84
+              },
+              "spark": {
+                "memory_bytes": 2744254464,
+                "cpu_percent": 404.59
+              },
+              "kafka": {
+                "memory_bytes": 495542272,
+                "cpu_percent": 169.74
+              }
+            }
+          },
+          {
+            "epoch": 1798092052.2989197,
+            "containers": {
+              "producer": {
+                "memory_bytes": 56492032,
+                "cpu_percent": 39.23
+              },
+              "spark": {
+                "memory_bytes": 2750455808,
+                "cpu_percent": 418.42
+              },
+              "kafka": {
+                "memory_bytes": 441737216,
+                "cpu_percent": 98.84
+              }
+            }
+          },
+          {
+            "epoch": 1798092054.7513485,
+            "containers": {
+              "producer": {
+                "memory_bytes": 56000512,
+                "cpu_percent": 15.08
+              },
+              "spark": {
+                "memory_bytes": 2749190144,
+                "cpu_percent": 463.26
+              },
+              "kafka": {
+                "memory_bytes": 442712064,
+                "cpu_percent": 11.4
+              }
+            }
+          },
+          {
+            "epoch": 1798092057.252848,
+            "containers": {
+              "producer": {
+                "memory_bytes": 55857152,
+                "cpu_percent": 17.48
+              },
+              "spark": {
+                "memory_bytes": 2818379776,
+                "cpu_percent": 813.87
+              },
+              "kafka": {
+                "memory_bytes": 445464576,
+                "cpu_percent": 17.24
+              }
+            }
+          },
+          {
+            "epoch": 1798092059.812474,
+            "containers": {
+              "producer": {
+                "memory_bytes": 56258560,
+                "cpu_percent": 19.44
+              },
+              "spark": {
+                "memory_bytes": 2912534528,
+                "cpu_percent": 843.72
+              },
+              "kafka": {
+                "memory_bytes": 440025088,
+                "cpu_percent": 24.84
+              }
+            }
+          },
+          {
+            "epoch": 1798092062.5240936,
+            "containers": {
+              "producer": {
+                "memory_bytes": 56471552,
+                "cpu_percent": 46.66
+              },
+              "spark": {
+                "memory_bytes": 2911567872,
+                "cpu_percent": 467.66
+              },
+              "kafka": {
+                "memory_bytes": 444858368,
+                "cpu_percent": 56.18
+              }
+            }
+          },
+          {
+            "epoch": 1798092064.981427,
+            "containers": {
+              "producer": {
+                "memory_bytes": 58257408,
+                "cpu_percent": 23.22
+              },
+              "spark": {
+                "memory_bytes": 3042918400,
+                "cpu_percent": 757.05
+              },
+              "kafka": {
+                "memory_bytes": 484446208,
+                "cpu_percent": 233.1
+              }
+            }
+          },
+          {
+            "epoch": 1798092067.5831773,
+            "containers": {
+              "producer": {
+                "memory_bytes": 58122240,
+                "cpu_percent": 17.92
+              },
+              "spark": {
+                "memory_bytes": 3198324736,
+                "cpu_percent": 785.31
+              },
+              "kafka": {
+                "memory_bytes": 398970880,
+                "cpu_percent": 122.64
+              }
+            }
+          },
+          {
+            "epoch": 1798092070.170601,
+            "containers": {
+              "producer": {
+                "memory_bytes": 58482688,
+                "cpu_percent": 13.81
+              },
+              "spark": {
+                "memory_bytes": 3244466176,
+                "cpu_percent": 799.63
+              },
+              "kafka": {
+                "memory_bytes": 381288448,
+                "cpu_percent": 13.56
+              }
+            }
+          },
+          {
+            "epoch": 1798092072.6946316,
+            "containers": {
+              "producer": {
+                "memory_bytes": 73646080,
+                "cpu_percent": 37.77
+              },
+              "spark": {
+                "memory_bytes": 3246825472,
+                "cpu_percent": 544.47
+              },
+              "kafka": {
+                "memory_bytes": 382951424,
+                "cpu_percent": 14.01
+              }
+            }
+          },
+          {
+            "epoch": 1798092075.1504781,
+            "containers": {
+              "producer": {
+                "memory_bytes": 58867712,
+                "cpu_percent": 18.59
+              },
+              "spark": {
+                "memory_bytes": 3244404736,
+                "cpu_percent": 547.52
+              },
+              "kafka": {
+                "memory_bytes": 378548224,
+                "cpu_percent": 21.7
+              }
+            }
+          },
+          {
+            "epoch": 1798092077.7337825,
+            "containers": {
+              "producer": {
+                "memory_bytes": 58404864,
+                "cpu_percent": 22.21
+              },
+              "spark": {
+                "memory_bytes": 3290185728,
+                "cpu_percent": 738.55
+              },
+              "kafka": {
+                "memory_bytes": 388415488,
+                "cpu_percent": 68.73
+              }
+            }
+          },
+          {
+            "epoch": 1798092080.3385417,
+            "containers": {
+              "producer": {
+                "memory_bytes": 61628416,
+                "cpu_percent": 19.62
+              },
+              "spark": {
+                "memory_bytes": 3324944384,
+                "cpu_percent": 744.14
+              },
+              "kafka": {
+                "memory_bytes": 442847232,
+                "cpu_percent": 213.44
+              }
+            }
+          },
+          {
+            "epoch": 1798092082.973969,
+            "containers": {
+              "producer": {
+                "memory_bytes": 63512576,
+                "cpu_percent": 18.84
+              },
+              "spark": {
+                "memory_bytes": 3330400256,
+                "cpu_percent": 787.26
+              },
+              "kafka": {
+                "memory_bytes": 377876480,
+                "cpu_percent": 89.12
+              }
+            }
+          },
+          {
+            "epoch": 1798092085.490219,
+            "containers": {
+              "producer": {
+                "memory_bytes": 63918080,
+                "cpu_percent": 40.0
+              },
+              "spark": {
+                "memory_bytes": 3075551232,
+                "cpu_percent": 556.55
+              },
+              "kafka": {
+                "memory_bytes": 385966080,
+                "cpu_percent": 25.97
+              }
+            }
+          },
+          {
+            "epoch": 1798092087.8850288,
+            "containers": {
+              "producer": {
+                "memory_bytes": 63672320,
+                "cpu_percent": 11.63
+              },
+              "spark": {
+                "memory_bytes": 3087802368,
+                "cpu_percent": 607.79
+              },
+              "kafka": {
+                "memory_bytes": 385941504,
+                "cpu_percent": 9.54
+              }
+            }
+          },
+          {
+            "epoch": 1798092090.3791177,
+            "containers": {
+              "producer": {
+                "memory_bytes": 63819776,
+                "cpu_percent": 21.56
+              },
+              "spark": {
+                "memory_bytes": 3094462464,
+                "cpu_percent": 747.77
+              },
+              "kafka": {
+                "memory_bytes": 379834368,
+                "cpu_percent": 15.2
+              }
+            }
+          },
+          {
+            "epoch": 1798092092.9652753,
+            "containers": {
+              "producer": {
+                "memory_bytes": 63741952,
+                "cpu_percent": 17.46
+              },
+              "spark": {
+                "memory_bytes": 3126640640,
+                "cpu_percent": 788.0
+              },
+              "kafka": {
+                "memory_bytes": 382275584,
+                "cpu_percent": 35.48
+              }
+            }
+          },
+          {
+            "epoch": 1798092095.557501,
+            "containers": {
+              "producer": {
+                "memory_bytes": 64888832,
+                "cpu_percent": 42.62
+              },
+              "spark": {
+                "memory_bytes": 3167846400,
+                "cpu_percent": 651.72
+              },
+              "kafka": {
+                "memory_bytes": 456777728,
+                "cpu_percent": 195.87
+              }
+            }
+          },
+          {
+            "epoch": 1798092098.0184429,
+            "containers": {
+              "producer": {
+                "memory_bytes": 65257472,
+                "cpu_percent": 12.04
+              },
+              "spark": {
+                "memory_bytes": 3177492480,
+                "cpu_percent": 384.59
+              },
+              "kafka": {
+                "memory_bytes": 381460480,
+                "cpu_percent": 37.61
+              }
+            }
+          },
+          {
+            "epoch": 1798092100.4232762,
+            "containers": {
+              "producer": {
+                "memory_bytes": 65011712,
+                "cpu_percent": 13.6
+              },
+              "spark": {
+                "memory_bytes": 3173515264,
+                "cpu_percent": 590.79
+              },
+              "kafka": {
+                "memory_bytes": 379166720,
+                "cpu_percent": 9.25
+              }
+            }
+          },
+          {
+            "epoch": 1798092102.9298282,
+            "containers": {
+              "producer": {
+                "memory_bytes": 63844352,
+                "cpu_percent": 15.92
+              },
+              "spark": {
+                "memory_bytes": 3198029824,
+                "cpu_percent": 778.74
+              },
+              "kafka": {
+                "memory_bytes": 381456384,
+                "cpu_percent": 13.8
+              }
+            }
+          },
+          {
+            "epoch": 1798092105.524562,
+            "containers": {
+              "producer": {
+                "memory_bytes": 74670080,
+                "cpu_percent": 34.38
+              },
+              "spark": {
+                "memory_bytes": 3239137280,
+                "cpu_percent": 760.19
+              },
+              "kafka": {
+                "memory_bytes": 381480960,
+                "cpu_percent": 11.64
+              }
+            }
+          },
+          {
+            "epoch": 1798092108.0959868,
+            "containers": {
+              "producer": {
+                "memory_bytes": 65409024,
+                "cpu_percent": 28.25
+              },
+              "spark": {
+                "memory_bytes": 3234795520,
+                "cpu_percent": 491.59
+              },
+              "kafka": {
+                "memory_bytes": 432697344,
+                "cpu_percent": 95.59
+              }
+            }
+          },
+          {
+            "epoch": 1798092110.5495799,
+            "containers": {
+              "producer": {
+                "memory_bytes": 64876544,
+                "cpu_percent": 15.28
+              },
+              "spark": {
+                "memory_bytes": 3236728832,
+                "cpu_percent": 462.18
+              },
+              "kafka": {
+                "memory_bytes": 388640768,
+                "cpu_percent": 158.55
+              }
+            }
+          },
+          {
+            "epoch": 1798092112.9723208,
+            "containers": {
+              "producer": {
+                "memory_bytes": 41816064,
+                "cpu_percent": 11.01
+              },
+              "spark": {
+                "memory_bytes": 3239874560,
+                "cpu_percent": 711.84
+              },
+              "kafka": {
+                "memory_bytes": 388263936,
+                "cpu_percent": 25.91
+              }
+            }
+          },
+          {
+            "epoch": 1798092115.4681797,
+            "containers": {
+              "producer": {
+                "memory_bytes": 41373696,
+                "cpu_percent": 0.06
+              },
+              "spark": {
+                "memory_bytes": 3375689728,
+                "cpu_percent": 955.81
+              },
+              "kafka": {
+                "memory_bytes": 381136896,
+                "cpu_percent": 6.88
+              }
+            }
+          },
+          {
+            "epoch": 1798092118.2792883,
+            "containers": {
+              "producer": {
+                "memory_bytes": 41586688,
+                "cpu_percent": 31.1
+              },
+              "spark": {
+                "memory_bytes": 3366072320,
+                "cpu_percent": 734.35
+              },
+              "kafka": {
+                "memory_bytes": 379686912,
+                "cpu_percent": 2.45
+              }
+            }
+          },
+          {
+            "epoch": 1798092120.8479805,
+            "containers": {
+              "producer": {
+                "memory_bytes": 40939520,
+                "cpu_percent": 0.02
+              },
+              "spark": {
+                "memory_bytes": 3367641088,
+                "cpu_percent": 443.24
+              },
+              "kafka": {
+                "memory_bytes": 382713856,
+                "cpu_percent": 22.68
+              }
+            }
+          },
+          {
+            "epoch": 1798092123.3565428,
+            "containers": {
+              "producer": {
+                "memory_bytes": 40337408,
+                "cpu_percent": 0.02
+              },
+              "spark": {
+                "memory_bytes": 3375677440,
+                "cpu_percent": 334.28
+              },
+              "kafka": {
+                "memory_bytes": 457461760,
+                "cpu_percent": 184.11
+              }
+            }
+          },
+          {
+            "epoch": 1798092125.876068,
+            "containers": {
+              "producer": {
+                "memory_bytes": 40337408,
+                "cpu_percent": 0.02
+              },
+              "spark": {
+                "memory_bytes": 3375222784,
+                "cpu_percent": 560.49
+              },
+              "kafka": {
+                "memory_bytes": 378961920,
+                "cpu_percent": 27.1
+              }
+            }
+          },
+          {
+            "epoch": 1798092128.4213264,
+            "containers": {
+              "producer": {
+                "memory_bytes": 42057728,
+                "cpu_percent": 30.28
+              },
+              "spark": {
+                "memory_bytes": 3384958976,
+                "cpu_percent": 737.92
+              },
+              "kafka": {
+                "memory_bytes": 378191872,
+                "cpu_percent": 2.98
+              }
+            }
+          },
+          {
+            "epoch": 1798092130.9217758,
+            "containers": {
+              "producer": {
+                "memory_bytes": 41799680,
+                "cpu_percent": 0.01
+              },
+              "spark": {
+                "memory_bytes": 3189485568,
+                "cpu_percent": 407.16
+              },
+              "kafka": {
+                "memory_bytes": 378363904,
+                "cpu_percent": 2.52
+              }
+            }
+          },
+          {
+            "epoch": 1798092133.2728496,
+            "containers": {
+              "producer": {
+                "memory_bytes": 41291776,
+                "cpu_percent": 0.02
+              },
+              "spark": {
+                "memory_bytes": 3191906304,
+                "cpu_percent": 471.08
+              },
+              "kafka": {
+                "memory_bytes": 379150336,
+                "cpu_percent": 2.59
+              }
+            }
+          },
+          {
+            "epoch": 1798092135.7849813,
+            "containers": {
+              "producer": {
+                "memory_bytes": 40374272,
+                "cpu_percent": 0.03
+              },
+              "spark": {
+                "memory_bytes": 3269341184,
+                "cpu_percent": 557.32
+              },
+              "kafka": {
+                "memory_bytes": 412299264,
+                "cpu_percent": 79.8
+              }
+            }
+          },
+          {
+            "epoch": 1798092138.3802502,
+            "containers": {
+              "producer": {
+                "memory_bytes": 40337408,
+                "cpu_percent": 0.02
+              },
+              "spark": {
+                "memory_bytes": 3282870272,
+                "cpu_percent": 462.65
+              },
+              "kafka": {
+                "memory_bytes": 459751424,
+                "cpu_percent": 168.94
+              }
+            }
+          },
+          {
+            "epoch": 1798092140.9260705,
+            "containers": {
+              "producer": {
+                "memory_bytes": 42315776,
+                "cpu_percent": 27.08
+              },
+              "spark": {
+                "memory_bytes": 3269951488,
+                "cpu_percent": 323.92
+              },
+              "kafka": {
+                "memory_bytes": 378830848,
+                "cpu_percent": 3.72
+              }
+            }
+          },
+          {
+            "epoch": 1798092143.2677765,
+            "containers": {
+              "producer": {
+                "memory_bytes": 42065920,
+                "cpu_percent": 0.02
+              },
+              "spark": {
+                "memory_bytes": 3269726208,
+                "cpu_percent": 1.83
+              },
+              "kafka": {
+                "memory_bytes": 378830848,
+                "cpu_percent": 1.9
+              }
+            }
+          },
+          {
+            "epoch": 1798092145.9133415,
+            "containers": {
+              "producer": {
+                "memory_bytes": 41373696,
+                "cpu_percent": 0.01
+              },
+              "spark": {
+                "memory_bytes": 3268689920,
+                "cpu_percent": 3.51
+              },
+              "kafka": {
+                "memory_bytes": 379334656,
+                "cpu_percent": 2.74
+              }
+            }
+          },
+          {
+            "epoch": 1798092148.462429,
+            "containers": {
+              "producer": {
+                "memory_bytes": 41168896,
+                "cpu_percent": 0.04
+              },
+              "spark": {
+                "memory_bytes": 3268722688,
+                "cpu_percent": 2.71
+              },
+              "kafka": {
+                "memory_bytes": 378503168,
+                "cpu_percent": 1.8
+              }
+            }
+          },
+          {
+            "epoch": 1798092151.0056267,
+            "containers": {
+              "producer": {
+                "memory_bytes": 41889792,
+                "cpu_percent": 20.02
+              },
+              "spark": {
+                "memory_bytes": 3268943872,
+                "cpu_percent": 21.15
+              },
+              "kafka": {
+                "memory_bytes": 458887168,
+                "cpu_percent": 155.57
+              }
+            }
+          },
+          {
+            "epoch": 1798092154.3560965,
+            "containers": {
+              "producer": {
+                "memory_bytes": 41639936,
+                "cpu_percent": 0.01
+              },
+              "spark": {
+                "memory_bytes": 3268308992,
+                "cpu_percent": 1.84
+              },
+              "kafka": {
+                "memory_bytes": 379002880,
+                "cpu_percent": 11.24
+              }
+            }
+          },
+          {
+            "epoch": 1798092157.9274127,
+            "containers": {
+              "producer": {
+                "memory_bytes": 41095168,
+                "cpu_percent": 0.02
+              },
+              "spark": {
+                "memory_bytes": 3268505600,
+                "cpu_percent": 1.86
+              },
+              "kafka": {
+                "memory_bytes": 379133952,
+                "cpu_percent": 1.95
+              }
+            }
+          },
+          {
+            "epoch": 1798092161.3976603,
+            "containers": {
+              "producer": {
+                "memory_bytes": 41697280,
+                "cpu_percent": 13.88
+              },
+              "spark": {
+                "memory_bytes": 3268681728,
+                "cpu_percent": 17.26
+              },
+              "kafka": {
+                "memory_bytes": 380592128,
+                "cpu_percent": 3.54
+              }
+            }
+          },
+          {
+            "epoch": 1798092163.8846748,
+            "containers": {
+              "producer": {
+                "memory_bytes": 41521152,
+                "cpu_percent": 0.02
+              },
+              "spark": {
+                "memory_bytes": 3267948544,
+                "cpu_percent": 3.03
+              },
+              "kafka": {
+                "memory_bytes": 458080256,
+                "cpu_percent": 148.02
+              }
+            }
+          },
+          {
+            "epoch": 1798092166.8740094,
+            "containers": {
+              "producer": {
+                "memory_bytes": 40644608,
+                "cpu_percent": 0.02
+              },
+              "spark": {
+                "memory_bytes": 3267760128,
+                "cpu_percent": 17.8
+              },
+              "kafka": {
+                "memory_bytes": 380403712,
+                "cpu_percent": 19.97
+              }
+            }
+          }
+        ],
+        "snapshot": {
+          "versions": {
+            "bronze": 24,
+            "silver": 10,
+            "gold_windows": 10,
+            "gold_quality": 10,
+            "gold_paying_customers": 10
+          },
+          "bronze_rows": 110022,
+          "silver_rows": 110022,
+          "gold_rows": 63,
+          "unique_bronze_positions": true,
+          "unique_silver_positions": true,
+          "unique_accepted_event_ids": true,
+          "unique_accepted_slots": true,
+          "gold_matches_batch": true,
+          "quality_matches_silver": true,
+          "paying_customers_match_batch": true,
+          "published_to_silver_seconds": {
+            "p50": 16.225,
+            "p95": 22.511,
+            "max": 24.098
+          },
+          "fixture_errors": [],
+          "fixture_observed": {},
+          "lifecycle_fixture_a": null,
+          "selected_rows": 100025,
+          "selected_dispositions": {
+            "ACCEPTED": 100025
+          },
+          "totals_by_currency": {
+            "EUR": {
+              "successes": 9183,
+              "failures": 793,
+              "refunds": 833,
+              "gross_minor": 45358773,
+              "refund_minor": 4088529
+            },
+            "GBP": {
+              "successes": 4593,
+              "failures": 341,
+              "refunds": 406,
+              "gross_minor": 22323304,
+              "refund_minor": 2019264
+            },
+            "USD": {
+              "successes": 31901,
+              "failures": 2689,
+              "refunds": 2871,
+              "gross_minor": 158561211,
+              "refund_minor": 14117704
+            }
+          },
+          "ledger_parity_sha256": "962c3a91c9023f2a91d6e346e637307c059bda5725a644eeab1f5de80d471e3c"
+        }
+      }
+    ]
+  },
+  "recovery_and_replay": {
+    "fault": {
+      "time": "2026-12-24T06:03:02.312857+00:00",
+      "event": "injected_spark_exit_after_commit",
+      "stage": "silver",
+      "batch_id": 11
+    },
+    "checkpoint_runs": [
+      {
+        "time": "2026-12-24T05:59:41.489030+00:00",
+        "event": "query_started",
+        "query": "silver",
+        "id": "d17f6060-2da7-4dbe-a27d-21e82bd8ed34",
+        "run_id": "217012dd-24d3-4f79-bbac-b5aa5d41ffe1"
+      },
+      {
+        "time": "2026-12-24T06:03:37.141105+00:00",
+        "event": "query_started",
+        "query": "silver",
+        "id": "d17f6060-2da7-4dbe-a27d-21e82bd8ed34",
+        "run_id": "afa28511-a1e0-45c3-b24a-6ace64e31943"
+      }
+    ],
+    "fault_input_rows": 103,
+    "replayed_rows": 40,
+    "after_fault": {
+      "QUARANTINED": 8,
+      "ACCEPTED": 84,
+      "DUPLICATE": 8,
+      "LATE": 3
+    },
+    "final": {
+      "versions": {
+        "bronze": 26,
+        "silver": 12,
+        "gold_windows": 11,
+        "gold_quality": 12,
+        "gold_paying_customers": 11
+      },
+      "bronze_rows": 110165,
+      "silver_rows": 110165,
+      "gold_rows": 80,
+      "unique_bronze_positions": true,
+      "unique_silver_positions": true,
+      "unique_accepted_event_ids": true,
+      "unique_accepted_slots": true,
+      "gold_matches_batch": true,
+      "quality_matches_silver": true,
+      "paying_customers_match_batch": true,
+      "published_to_silver_seconds": {
+        "p50": 13.408,
+        "p95": 13.409,
+        "max": 13.409
+      },
+      "fixture_errors": [],
+      "fixture_observed": {},
+      "lifecycle_fixture_a": null,
+      "selected_rows": 40,
+      "selected_dispositions": {
+        "DUPLICATE": 40
+      },
+      "totals_by_currency": {
+        "EUR": {
+          "successes": 9191,
+          "failures": 793,
+          "refunds": 833,
+          "gross_minor": 45391918,
+          "refund_minor": 4088529
+        },
+        "GBP": {
+          "successes": 4602,
+          "failures": 341,
+          "refunds": 406,
+          "gross_minor": 22371901,
+          "refund_minor": 2019264
+        },
+        "USD": {
+          "successes": 31923,
+          "failures": 2690,
+          "refunds": 2873,
+          "gross_minor": 158657713,
+          "refund_minor": 14120739
+        }
+      },
+      "ledger_parity_sha256": "23f6b561be9b73e8ef479b8e2d5d7cde93468be8ee86e59cdeed8e66011e0621",
+      "ledger_write_history": [
+        {
+          "timestamp": 1798092311482,
+          "operation": "WRITE",
+          "operationParameters": {
+            "mode": "Append",
+            "partitionBy": "[]"
+          },
+          "readVersion": 11,
+          "isolationLevel": "Serializable",
+          "isBlindAppend": true,
+          "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+          "operationMetrics": {
+            "numFiles": "4",
+            "numOutputBytes": "42027",
+            "numOutputRows": "40"
+          },
+          "txnId": "b6b9aa88-9750-484f-83fc-bdc9e6138789",
+          "version": 12
+        },
+        {
+          "timestamp": 1798092180502,
+          "operation": "WRITE",
+          "operationParameters": {
+            "mode": "Append",
+            "partitionBy": "[]"
+          },
+          "readVersion": 10,
+          "isolationLevel": "Serializable",
+          "isBlindAppend": true,
+          "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+          "txnId": "a87bea61-ae2a-4d28-91ad-cf11fddf3f86",
+          "operationMetrics": {
+            "numFiles": "4",
+            "numOutputBytes": "51994",
+            "numOutputRows": "103"
+          },
+          "version": 11
+        },
+        {
+          "timestamp": 1798092130624,
+          "operation": "WRITE",
+          "operationParameters": {
+            "mode": "Append",
+            "partitionBy": "[]"
+          },
+          "readVersion": 9,
+          "isolationLevel": "Serializable",
+          "isBlindAppend": true,
+          "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+          "operationMetrics": {
+            "numFiles": "4",
+            "numOutputBytes": "843211",
+            "numOutputRows": "4934"
+          },
+          "txnId": "d952204a-557b-4dd2-85e0-44f28efeeee4",
+          "version": 10
+        },
+        {
+          "timestamp": 1798092121518,
+          "operation": "WRITE",
+          "operationParameters": {
+            "partitionBy": "[]",
+            "mode": "Append"
+          },
+          "readVersion": 8,
+          "isolationLevel": "Serializable",
+          "isBlindAppend": true,
+          "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+          "operationMetrics": {
+            "numFiles": "4",
+            "numOutputBytes": "2312901",
+            "numOutputRows": "13960"
+          },
+          "txnId": "009c9596-16ce-40b7-99d9-0812f024880f",
+          "version": 9
+        },
+        {
+          "timestamp": 1798092110094,
+          "operation": "WRITE",
+          "operationParameters": {
+            "mode": "Append",
+            "partitionBy": "[]"
+          },
+          "readVersion": 7,
+          "isolationLevel": "Serializable",
+          "isBlindAppend": true,
+          "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+          "txnId": "2702d9f8-3664-4149-a5b4-0e5fec0573bf",
+          "operationMetrics": {
+            "numFiles": "4",
+            "numOutputBytes": "2753050",
+            "numOutputRows": "16669"
+          },
+          "version": 8
+        },
+        {
+          "timestamp": 1798092098790,
+          "operation": "WRITE",
+          "operationParameters": {
+            "partitionBy": "[]",
+            "mode": "Append"
+          },
+          "readVersion": 6,
+          "isolationLevel": "Serializable",
+          "isBlindAppend": true,
+          "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+          "operationMetrics": {
+            "numFiles": "4",
+            "numOutputBytes": "3109586",
+            "numOutputRows": "18869"
+          },
+          "txnId": "a5f4cdd9-9430-4a35-8176-afb50120cd78",
+          "version": 7
+        },
+        {
+          "timestamp": 1798092086468,
+          "operation": "WRITE",
+          "operationParameters": {
+            "mode": "Append",
+            "partitionBy": "[]"
+          },
+          "readVersion": 5,
+          "isolationLevel": "Serializable",
+          "isBlindAppend": true,
+          "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+          "txnId": "1850393e-008b-45a8-8988-4f8638f5b218",
+          "operationMetrics": {
+            "numFiles": "4",
+            "numOutputBytes": "2927979",
+            "numOutputRows": "17792"
+          },
+          "version": 6
+        },
+        {
+          "timestamp": 1798092073718,
+          "operation": "WRITE",
+          "operationParameters": {
+            "mode": "Append",
+            "partitionBy": "[]"
+          },
+          "readVersion": 4,
+          "isolationLevel": "Serializable",
+          "isBlindAppend": true,
+          "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+          "operationMetrics": {
+            "numFiles": "4",
+            "numOutputBytes": "2398097",
+            "numOutputRows": "14419"
+          },
+          "txnId": "b60226f5-aa11-4288-ad8e-d63ca1970734",
+          "version": 5
+        },
+        {
+          "timestamp": 1798092062336,
+          "operation": "WRITE",
+          "operationParameters": {
+            "mode": "Append",
+            "partitionBy": "[]"
+          },
+          "readVersion": 3,
+          "isolationLevel": "Serializable",
+          "isBlindAppend": true,
+          "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+          "txnId": "3553bb65-9119-4a0d-abd7-cfb7c1e1705b",
+          "operationMetrics": {
+            "numFiles": "4",
+            "numOutputBytes": "1313782",
+            "numOutputRows": "7829"
+          },
+          "version": 4
+        },
+        {
+          "timestamp": 1798092052693,
+          "operation": "WRITE",
+          "operationParameters": {
+            "mode": "Append",
+            "partitionBy": "[]"
+          },
+          "readVersion": 2,
+          "isolationLevel": "Serializable",
+          "isBlindAppend": true,
+          "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+          "txnId": "35514e07-849c-4d3c-bbe9-955d4378714a",
+          "operationMetrics": {
+            "numFiles": "4",
+            "numOutputBytes": "939713",
+            "numOutputRows": "5553"
+          },
+          "version": 3
+        },
+        {
+          "timestamp": 1798092022288,
+          "operation": "WRITE",
+          "operationParameters": {
+            "mode": "Append",
+            "partitionBy": "[]"
+          },
+          "readVersion": 1,
+          "isolationLevel": "Serializable",
+          "isBlindAppend": true,
+          "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+          "operationMetrics": {
+            "numFiles": "4",
+            "numOutputBytes": "582692",
+            "numOutputRows": "3324"
+          },
+          "txnId": "ba02ec8e-2afc-4ad7-822c-8ed540b7b229",
+          "version": 2
+        },
+        {
+          "timestamp": 1798092011471,
+          "operation": "WRITE",
+          "operationParameters": {
+            "partitionBy": "[]",
+            "mode": "Append"
+          },
+          "readVersion": 0,
+          "isolationLevel": "Serializable",
+          "isBlindAppend": true,
+          "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+          "txnId": "acfda3e8-431e-4fd6-b05a-34b4f2efa584",
+          "operationMetrics": {
+            "numFiles": "4",
+            "numOutputBytes": "1128559",
+            "numOutputRows": "6673"
+          },
+          "version": 1
+        },
+        {
+          "timestamp": 1798091971356,
+          "operation": "WRITE",
+          "operationParameters": {
+            "partitionBy": "[]",
+            "mode": "Ignore"
+          },
+          "isolationLevel": "Serializable",
+          "isBlindAppend": true,
+          "engineInfo": "Apache-Spark/3.5.7 Delta-Lake/3.3.2",
+          "txnId": "772b74a5-eafd-49ed-a11c-f215dd77ba73",
+          "operationMetrics": {
+            "numFiles": "1",
+            "numOutputBytes": "2727",
+            "numOutputRows": "0"
+          },
+          "version": 0
+        }
+      ]
+    }
+  },
+  "comparison": [
+    {
+      "baseline": {
+        "events": 9997,
+        "pipeline_eps": 206.124,
+        "producer_eps": 1567.0669356155904,
+        "wall_s": 48.5,
+        "latency_p95": 20.868,
+        "silver_p95": 13.693,
+        "silver_total": 25.176000000000002,
+        "lookups_p95": 5.696585130004678,
+        "resolve_sink_p95": 6.587592413998209,
+        "frontier_p95": 1.2910910629871069,
+        "spark_mib": 2230.6484375,
+        "spark_cpu": 839.5,
+        "kafka_mib": 474.8125,
+        "producer_mib": 54.0,
+        "start_history": 0,
+        "last_history": 5556,
+        "sink_scan_ms": 0,
+        "min_microbatch_rows": 4441,
+        "max_microbatch_rows": 5556,
+        "silver_batch_count": 2
+      },
+      "optimized": {
+        "events": 9997,
+        "pipeline_eps": 222.388,
+        "producer_eps": 1562.1750279518012,
+        "wall_s": 44.953,
+        "latency_p95": 20.557,
+        "silver_p95": 13.036,
+        "silver_total": 23.329,
+        "lookups_p95": 5.210480216002907,
+        "resolve_sink_p95": 5.991452923000907,
+        "frontier_p95": 1.0113977330038324,
+        "spark_mib": 2623.31640625,
+        "spark_cpu": 940.65,
+        "kafka_mib": 452.19140625,
+        "producer_mib": 51.05078125,
+        "start_history": 0,
+        "last_history": 6673,
+        "sink_scan_ms": 0,
+        "min_microbatch_rows": 3324,
+        "max_microbatch_rows": 6673,
+        "silver_batch_count": 2
+      }
+    },
+    {
+      "baseline": {
+        "events": 100025,
+        "pipeline_eps": 785.57,
+        "producer_eps": 1415.2883327691707,
+        "wall_s": 127.328,
+        "latency_p95": 24.388,
+        "silver_p95": 16.472,
+        "silver_total": 84.245,
+        "lookups_p95": 5.787125781003851,
+        "resolve_sink_p95": 8.263109507999616,
+        "frontier_p95": 1.6770259930053726,
+        "spark_mib": 3112.01171875,
+        "spark_cpu": 909.48,
+        "kafka_mib": 524.62109375,
+        "producer_mib": 72.46875,
+        "start_history": 9997,
+        "last_history": 95874,
+        "sink_scan_ms": 0,
+        "min_microbatch_rows": 3327,
+        "max_microbatch_rows": 20514,
+        "silver_batch_count": 7
+      },
+      "optimized": {
+        "events": 100025,
+        "pipeline_eps": 778.217,
+        "producer_eps": 1415.2928246215938,
+        "wall_s": 128.531,
+        "latency_p95": 22.511,
+        "silver_p95": 12.833,
+        "silver_total": 88.147,
+        "lookups_p95": 5.968919424994965,
+        "resolve_sink_p95": 6.273805676988559,
+        "frontier_p95": 1.9128813439892838,
+        "spark_mib": 3228.1484375,
+        "spark_cpu": 955.81,
+        "kafka_mib": 472.5859375,
+        "producer_mib": 71.2109375,
+        "start_history": 9997,
+        "last_history": 105088,
+        "sink_scan_ms": 0,
+        "min_microbatch_rows": 4934,
+        "max_microbatch_rows": 18869,
+        "silver_batch_count": 8
+      }
+    }
+  ],
+  "current_unit_tests": "20 passed"
+}

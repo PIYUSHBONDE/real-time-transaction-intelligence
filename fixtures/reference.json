@@ -1,0 +1,443 @@
+{
+  "initial": [
+    {
+      "case": "capture-a",
+      "key": "00000000-0000-0000-0000-000000000001",
+      "payload": {
+        "event_id": "00000000-0000-0000-0000-000000000065",
+        "transaction_id": "00000000-0000-0000-0000-000000000001",
+        "customer_id": "customer-fixture",
+        "merchant_id": "merchant-fixture",
+        "event_type": "PAYMENT_SUCCEEDED",
+        "event_ts": "2025-01-01T00:00:25.000Z",
+        "amount_minor": 1000,
+        "currency": "USD",
+        "schema_version": 1,
+        "status": null
+      },
+      "expected": "ACCEPTED"
+    },
+    {
+      "case": "auth-a-out-of-order",
+      "key": "00000000-0000-0000-0000-000000000001",
+      "payload": {
+        "event_id": "00000000-0000-0000-0000-000000000066",
+        "transaction_id": "00000000-0000-0000-0000-000000000001",
+        "customer_id": "customer-fixture",
+        "merchant_id": "merchant-fixture",
+        "event_type": "AUTHORIZED",
+        "event_ts": "2025-01-01T00:00:10.000Z",
+        "amount_minor": 1000,
+        "currency": "USD",
+        "schema_version": 1,
+        "status": null
+      },
+      "expected": "ACCEPTED"
+    },
+    {
+      "case": "failed-b",
+      "key": "00000000-0000-0000-0000-000000000002",
+      "payload": {
+        "event_id": "00000000-0000-0000-0000-000000000067",
+        "transaction_id": "00000000-0000-0000-0000-000000000002",
+        "customer_id": "customer-fixture",
+        "merchant_id": "merchant-fixture",
+        "event_type": "PAYMENT_FAILED",
+        "event_ts": "2025-01-01T00:00:39.000Z",
+        "amount_minor": 2540,
+        "currency": "USD",
+        "schema_version": 1,
+        "status": null
+      },
+      "expected": "ACCEPTED"
+    },
+    {
+      "case": "malformed",
+      "key": "00000000-0000-0000-0000-000000000008",
+      "raw": "{\"broken\":",
+      "expected": "MALFORMED_JSON"
+    },
+    {
+      "case": "unsupported",
+      "key": "00000000-0000-0000-0000-000000000008",
+      "payload": {
+        "event_id": "00000000-0000-0000-0000-0000000000a0",
+        "transaction_id": "00000000-0000-0000-0000-000000000008",
+        "customer_id": "customer-fixture",
+        "merchant_id": "merchant-fixture",
+        "event_type": "AUTHORIZED",
+        "event_ts": "2025-01-01T00:00:36.000Z",
+        "amount_minor": 100,
+        "currency": "USD",
+        "schema_version": 2,
+        "status": null
+      },
+      "expected": "UNSUPPORTED_VERSION"
+    },
+    {
+      "case": "invalid-amount",
+      "key": "00000000-0000-0000-0000-000000000008",
+      "payload": {
+        "event_id": "00000000-0000-0000-0000-0000000000a1",
+        "transaction_id": "00000000-0000-0000-0000-000000000008",
+        "customer_id": "customer-fixture",
+        "merchant_id": "merchant-fixture",
+        "event_type": "AUTHORIZED",
+        "event_ts": "2025-01-01T00:00:37.000Z",
+        "amount_minor": -100,
+        "currency": "USD",
+        "schema_version": 1,
+        "status": null
+      },
+      "expected": "INVALID_SCHEMA"
+    },
+    {
+      "case": "auth-only",
+      "key": "00000000-0000-0000-0000-000000000006",
+      "payload": {
+        "event_id": "00000000-0000-0000-0000-00000000006e",
+        "transaction_id": "00000000-0000-0000-0000-000000000006",
+        "customer_id": "customer-fixture",
+        "merchant_id": "merchant-fixture",
+        "event_type": "AUTHORIZED",
+        "event_ts": "2025-01-01T00:00:38.000Z",
+        "amount_minor": 2200,
+        "currency": "USD",
+        "schema_version": 1,
+        "status": null
+      },
+      "expected": "ACCEPTED"
+    }
+  ],
+  "advance": [
+    {
+      "case": "advance-frontier",
+      "key": "00000000-0000-0000-0000-000000000003",
+      "payload": {
+        "event_id": "00000000-0000-0000-0000-000000000068",
+        "transaction_id": "00000000-0000-0000-0000-000000000003",
+        "customer_id": "customer-fixture",
+        "merchant_id": "merchant-fixture",
+        "event_type": "PAYMENT_SUCCEEDED",
+        "event_ts": "2025-01-01T00:02:10.000Z",
+        "amount_minor": 3300,
+        "currency": "USD",
+        "schema_version": 1,
+        "status": null
+      },
+      "expected": "ACCEPTED"
+    },
+    {
+      "case": "refund-a",
+      "key": "00000000-0000-0000-0000-000000000001",
+      "payload": {
+        "event_id": "00000000-0000-0000-0000-000000000069",
+        "transaction_id": "00000000-0000-0000-0000-000000000001",
+        "customer_id": "customer-fixture",
+        "merchant_id": "merchant-fixture",
+        "event_type": "REFUNDED",
+        "event_ts": "2025-01-01T00:00:55.000Z",
+        "amount_minor": 1000,
+        "currency": "USD",
+        "schema_version": 1,
+        "status": null
+      },
+      "expected": "ACCEPTED"
+    },
+    {
+      "case": "late-cross-window",
+      "key": "00000000-0000-0000-0000-000000000004",
+      "payload": {
+        "event_id": "00000000-0000-0000-0000-00000000006a",
+        "transaction_id": "00000000-0000-0000-0000-000000000004",
+        "customer_id": "customer-fixture",
+        "merchant_id": "merchant-fixture",
+        "event_type": "PAYMENT_SUCCEEDED",
+        "event_ts": "2025-01-01T00:00:05.000Z",
+        "amount_minor": 500,
+        "currency": "USD",
+        "schema_version": 1,
+        "status": null
+      },
+      "expected": "TOO_LATE"
+    },
+    {
+      "case": "within-lateness",
+      "key": "00000000-0000-0000-0000-000000000005",
+      "payload": {
+        "event_id": "00000000-0000-0000-0000-00000000006b",
+        "transaction_id": "00000000-0000-0000-0000-000000000005",
+        "customer_id": "customer-fixture",
+        "merchant_id": "merchant-fixture",
+        "event_type": "PAYMENT_SUCCEEDED",
+        "event_ts": "2025-01-01T00:00:48.000Z",
+        "amount_minor": 2600,
+        "currency": "USD",
+        "schema_version": 1,
+        "status": null
+      },
+      "expected": "ACCEPTED"
+    },
+    {
+      "case": "frontier-boundary",
+      "key": "00000000-0000-0000-0000-000000000007",
+      "payload": {
+        "event_id": "00000000-0000-0000-0000-00000000006f",
+        "transaction_id": "00000000-0000-0000-0000-000000000007",
+        "customer_id": "customer-fixture",
+        "merchant_id": "merchant-fixture",
+        "event_type": "PAYMENT_SUCCEEDED",
+        "event_ts": "2025-01-01T00:00:10.000Z",
+        "amount_minor": 1500,
+        "currency": "USD",
+        "schema_version": 1,
+        "status": null
+      },
+      "expected": "TOO_LATE"
+    },
+    {
+      "case": "duplicate-a",
+      "key": "00000000-0000-0000-0000-000000000001",
+      "payload": {
+        "event_id": "00000000-0000-0000-0000-000000000065",
+        "transaction_id": "00000000-0000-0000-0000-000000000001",
+        "customer_id": "customer-fixture",
+        "merchant_id": "merchant-fixture",
+        "event_type": "PAYMENT_SUCCEEDED",
+        "event_ts": "2025-01-01T00:00:25.000Z",
+        "amount_minor": 1000,
+        "currency": "USD",
+        "schema_version": 1,
+        "status": null
+      },
+      "expected": "EVENT_DUPLICATE"
+    },
+    {
+      "case": "contradictory-outcome",
+      "key": "00000000-0000-0000-0000-000000000002",
+      "payload": {
+        "event_id": "00000000-0000-0000-0000-00000000006c",
+        "transaction_id": "00000000-0000-0000-0000-000000000002",
+        "customer_id": "customer-fixture",
+        "merchant_id": "merchant-fixture",
+        "event_type": "PAYMENT_SUCCEEDED",
+        "event_ts": "2025-01-01T00:00:50.000Z",
+        "amount_minor": 2540,
+        "currency": "USD",
+        "schema_version": 1,
+        "status": null
+      },
+      "expected": "LIFECYCLE_CONFLICT"
+    },
+    {
+      "case": "changed-event-id",
+      "key": "00000000-0000-0000-0000-000000000001",
+      "payload": {
+        "event_id": "00000000-0000-0000-0000-000000000065",
+        "transaction_id": "00000000-0000-0000-0000-000000000001",
+        "customer_id": "customer-fixture",
+        "merchant_id": "merchant-fixture",
+        "event_type": "PAYMENT_SUCCEEDED",
+        "event_ts": "2025-01-01T00:00:51.000Z",
+        "amount_minor": 1010,
+        "currency": "USD",
+        "schema_version": 1,
+        "status": null
+      },
+      "expected": "EVENT_ID_CONFLICT"
+    }
+  ],
+  "fault": [
+    {
+      "case": "status-after-refund",
+      "key": "00000000-0000-0000-0000-000000000001",
+      "payload": {
+        "event_id": "00000000-0000-0000-0000-00000000006d",
+        "transaction_id": "00000000-0000-0000-0000-000000000001",
+        "customer_id": "customer-fixture",
+        "merchant_id": "merchant-fixture",
+        "event_type": "STATUS_CHANGED",
+        "event_ts": "2025-01-01T00:00:45.000Z",
+        "amount_minor": 1000,
+        "currency": "USD",
+        "schema_version": 1,
+        "status": "PENDING_REVIEW"
+      },
+      "expected": "ACCEPTED"
+    },
+    {
+      "case": "commit-before-exit",
+      "key": "00000000-0000-0000-0000-000000000009",
+      "payload": {
+        "event_id": "00000000-0000-0000-0000-000000000070",
+        "transaction_id": "00000000-0000-0000-0000-000000000009",
+        "customer_id": "customer-fixture",
+        "merchant_id": "merchant-fixture",
+        "event_type": "PAYMENT_SUCCEEDED",
+        "event_ts": "2025-01-01T00:02:33.000Z",
+        "amount_minor": 7200,
+        "currency": "USD",
+        "schema_version": 1,
+        "status": null
+      },
+      "expected": "ACCEPTED"
+    }
+  ],
+  "customers_seed": [
+    {
+      "case": "paying-alice-usd",
+      "key": "00000000-0000-0000-0000-0000000000c9",
+      "payload": {
+        "event_id": "00000000-0000-0000-0000-0000000000c9",
+        "transaction_id": "00000000-0000-0000-0000-0000000000c9",
+        "customer_id": "alice",
+        "merchant_id": "merchant-customer-a",
+        "event_type": "PAYMENT_SUCCEEDED",
+        "event_ts": "2025-01-01T00:09:07.000Z",
+        "amount_minor": 1000,
+        "currency": "USD",
+        "schema_version": 1,
+        "status": null
+      },
+      "expected": "ACCEPTED"
+    },
+    {
+      "case": "paying-failed-only-merchant",
+      "key": "00000000-0000-0000-0000-0000000000cf",
+      "payload": {
+        "event_id": "00000000-0000-0000-0000-0000000000cf",
+        "transaction_id": "00000000-0000-0000-0000-0000000000cf",
+        "customer_id": "diya",
+        "merchant_id": "merchant-customer-c",
+        "event_type": "PAYMENT_FAILED",
+        "event_ts": "2025-01-01T00:09:47.000Z",
+        "amount_minor": 1000,
+        "currency": "EUR",
+        "schema_version": 1,
+        "status": null
+      },
+      "expected": "ACCEPTED"
+    }
+  ],
+  "customers": [
+    {
+      "case": "paying-alice-eur",
+      "key": "00000000-0000-0000-0000-0000000000ca",
+      "payload": {
+        "event_id": "00000000-0000-0000-0000-0000000000ca",
+        "transaction_id": "00000000-0000-0000-0000-0000000000ca",
+        "customer_id": "alice",
+        "merchant_id": "merchant-customer-a",
+        "event_type": "PAYMENT_SUCCEEDED",
+        "event_ts": "2025-01-01T00:09:13.000Z",
+        "amount_minor": 1000,
+        "currency": "EUR",
+        "schema_version": 1,
+        "status": null
+      },
+      "expected": "ACCEPTED"
+    },
+    {
+      "case": "paying-bob-usd",
+      "key": "00000000-0000-0000-0000-0000000000cb",
+      "payload": {
+        "event_id": "00000000-0000-0000-0000-0000000000cb",
+        "transaction_id": "00000000-0000-0000-0000-0000000000cb",
+        "customer_id": "bob",
+        "merchant_id": "merchant-customer-a",
+        "event_type": "PAYMENT_SUCCEEDED",
+        "event_ts": "2025-01-01T00:09:21.000Z",
+        "amount_minor": 1000,
+        "currency": "USD",
+        "schema_version": 1,
+        "status": null
+      },
+      "expected": "ACCEPTED"
+    },
+    {
+      "case": "paying-failed-customer",
+      "key": "00000000-0000-0000-0000-0000000000cc",
+      "payload": {
+        "event_id": "00000000-0000-0000-0000-0000000000cc",
+        "transaction_id": "00000000-0000-0000-0000-0000000000cc",
+        "customer_id": "chandra",
+        "merchant_id": "merchant-customer-a",
+        "event_type": "PAYMENT_FAILED",
+        "event_ts": "2025-01-01T00:09:25.000Z",
+        "amount_minor": 1000,
+        "currency": "USD",
+        "schema_version": 1,
+        "status": null
+      },
+      "expected": "ACCEPTED"
+    },
+    {
+      "case": "paying-alice-refund",
+      "key": "00000000-0000-0000-0000-0000000000c9",
+      "payload": {
+        "event_id": "00000000-0000-0000-0000-0000000000cd",
+        "transaction_id": "00000000-0000-0000-0000-0000000000c9",
+        "customer_id": "alice",
+        "merchant_id": "merchant-customer-a",
+        "event_type": "REFUNDED",
+        "event_ts": "2025-01-01T00:09:36.000Z",
+        "amount_minor": 1000,
+        "currency": "USD",
+        "schema_version": 1,
+        "status": null
+      },
+      "expected": "ACCEPTED"
+    },
+    {
+      "case": "paying-alice-other-merchant",
+      "key": "00000000-0000-0000-0000-0000000000ce",
+      "payload": {
+        "event_id": "00000000-0000-0000-0000-0000000000ce",
+        "transaction_id": "00000000-0000-0000-0000-0000000000ce",
+        "customer_id": "alice",
+        "merchant_id": "merchant-customer-b",
+        "event_type": "PAYMENT_SUCCEEDED",
+        "event_ts": "2025-01-01T00:09:41.000Z",
+        "amount_minor": 1000,
+        "currency": "GBP",
+        "schema_version": 1,
+        "status": null
+      },
+      "expected": "ACCEPTED"
+    },
+    {
+      "case": "paying-duplicate-capture",
+      "key": "00000000-0000-0000-0000-0000000000c9",
+      "payload": {
+        "event_id": "00000000-0000-0000-0000-0000000000c9",
+        "transaction_id": "00000000-0000-0000-0000-0000000000c9",
+        "customer_id": "alice",
+        "merchant_id": "merchant-customer-a",
+        "event_type": "PAYMENT_SUCCEEDED",
+        "event_ts": "2025-01-01T00:09:07.000Z",
+        "amount_minor": 1000,
+        "currency": "USD",
+        "schema_version": 1,
+        "status": null
+      },
+      "expected": "EVENT_DUPLICATE"
+    },
+    {
+      "case": "paying-alice-next-window",
+      "key": "00000000-0000-0000-0000-0000000000d0",
+      "payload": {
+        "event_id": "00000000-0000-0000-0000-0000000000d0",
+        "transaction_id": "00000000-0000-0000-0000-0000000000d0",
+        "customer_id": "alice",
+        "merchant_id": "merchant-customer-a",
+        "event_type": "PAYMENT_SUCCEEDED",
+        "event_ts": "2025-01-01T00:10:02.000Z",
+        "amount_minor": 1000,
+        "currency": "USD",
+        "schema_version": 1,
+        "status": null
+      },
+      "expected": "ACCEPTED"
+    }
+  ]
+}

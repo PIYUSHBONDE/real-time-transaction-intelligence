@@ -1,0 +1,150 @@
+name: transaction-intelligence
+
+x-runtime: &runtime
+  KAFKA_BOOTSTRAP: kafka:29092
+  TRANSACTIONS_TOPIC: ${TRANSACTIONS_TOPIC:-transactions.v1}
+  PROGRESS_TOPIC: ${PROGRESS_TOPIC:-publication-progress.v1}
+  DATA_ROOT: /data
+
+services:
+  kafka:
+    image: apache/kafka:3.9.2
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:29093
+      KAFKA_LISTENERS: PLAINTEXT://:29092,CONTROLLER://:29093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_OFFSETS_TOPIC_NUM_PARTITIONS: 3
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_TRANSACTION_STATE_LOG_NUM_PARTITIONS: 3
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: 'false'
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx512m
+    volumes:
+      - kafka:/var/lib/kafka/data
+    healthcheck:
+      test: [CMD, /opt/kafka/bin/kafka-broker-api-versions.sh, --bootstrap-server, 'kafka:29092']
+      interval: 10s
+      timeout: 8s
+      retries: 15
+      start_period: 15s
+
+  topics:
+    image: apache/kafka:3.9.2
+    depends_on:
+      kafka:
+        condition: service_healthy
+    environment:
+      <<: *runtime
+      KAFKA_PARTITIONS: ${KAFKA_PARTITIONS:-3}
+    entrypoint: [/bin/bash, /ops/create-topics.sh]
+    volumes:
+      - ./ops/create-topics.sh:/ops/create-topics.sh:ro
+
+  producer:
+    image: transaction-intelligence-producer:local
+    build:
+      context: .
+      target: producer
+    depends_on:
+      topics:
+        condition: service_completed_successfully
+    environment:
+      <<: *runtime
+      METRICS_PORT: 9100
+      ENABLE_PRODUCER_FAULTS: ${ENABLE_PRODUCER_FAULTS:-0}
+    command: [python, -m, txintel.producer, serve]
+    restart: on-failure
+    healthcheck:
+      test: [CMD, python, -m, txintel.health, '9100']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  spark:
+    image: transaction-intelligence-spark:local
+    build:
+      context: .
+      target: spark
+    depends_on:
+      topics:
+        condition: service_completed_successfully
+    environment:
+      <<: *runtime
+      METRICS_PORT: 9101
+      SPARK_MASTER: ${SPARK_MASTER:-local[4]}
+      SPARK_DRIVER_MEMORY: ${SPARK_DRIVER_MEMORY:-2g}
+      SHUFFLE_PARTITIONS: ${SHUFFLE_PARTITIONS:-4}
+      TRIGGER_SECONDS: ${TRIGGER_SECONDS:-3}
+      MAX_OFFSETS_PER_TRIGGER: ${MAX_OFFSETS_PER_TRIGGER:-20000}
+      LATENESS_SECONDS: ${LATENESS_SECONDS:-120}
+      WINDOW_SECONDS: ${WINDOW_SECONDS:-60}
+    command: [sh, -c, 'exec spark-submit --master "$$SPARK_MASTER" --driver-memory "$$SPARK_DRIVER_MEMORY" --jars "$$(echo /opt/txintel/ivy/jars/*.jar | tr " " ",")" /app/txintel/streaming.py']
+    volumes:
+      - delta:/data
+    restart: on-failure
+    healthcheck:
+      test: [CMD, python, -m, txintel.health, '9101']
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 30s
+
+  dashboard:
+    image: transaction-intelligence-dashboard:local
+    build:
+      context: .
+      target: dashboard
+    environment: *runtime
+    ports:
+      - '127.0.0.1:${DASHBOARD_PORT:-8501}:8501'
+    volumes:
+      - delta:/data:ro
+    healthcheck:
+      test: [CMD, python, -m, txintel.health, '8501', /_stcore/health]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  prometheus:
+    image: prom/prometheus:v3.7.3
+    volumes:
+      - ./ops/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./ops/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus:/prometheus
+    healthcheck:
+      test: [CMD, wget, -qO-, 'http://127.0.0.1:9090/-/ready']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  grafana:
+    image: grafana/grafana:12.3.6
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: 'true'
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: 'true'
+      GF_SECURITY_DISABLE_INITIAL_ADMIN_CREATION: 'true'
+      GF_USERS_ALLOW_SIGN_UP: 'false'
+    volumes:
+      - ./ops/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./ops/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - '127.0.0.1:${GRAFANA_PORT:-3000}:3000'
+    healthcheck:
+      test: [CMD, wget, -qO-, 'http://127.0.0.1:3000/api/health']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  kafka:
+  delta:
+  prometheus:

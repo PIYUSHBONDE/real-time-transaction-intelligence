@@ -1,0 +1,2970 @@
+{
+  "system": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD Ryzen 7 5800H with Radeon Graphics",
+    "engine": "29.4.0",
+    "docker_cpus": 16,
+    "docker_memory_bytes": 7193104384,
+    "stats_source": "Linux cgroup v2 usage_usec and memory.current sampled from the Docker Desktop VM"
+  },
+  "topic": "Topic: transactions.v1\tTopicId: SsrqwxjoQZ2ohA93eBCmYQ\tPartitionCount: 3\tReplicationFactor: 1",
+  "software": {
+    "kafka": "apache/kafka:3.9.2",
+    "spark": "transaction-intelligence-spark:local",
+    "producer": "transaction-intelligence-producer:local",
+    "dashboard": "transaction-intelligence-dashboard:local",
+    "prometheus": "prom/prometheus:v3.7.3",
+    "grafana": "grafana/grafana:12.3.6"
+  },
+  "spark_settings": {
+    "SPARK_MASTER": "local[4]",
+    "SPARK_DRIVER_MEMORY": "2g",
+    "SHUFFLE_PARTITIONS": "4",
+    "TRIGGER_SECONDS": "3",
+    "MAX_OFFSETS_PER_TRIGGER": "20000",
+    "LATENESS_SECONDS": "120",
+    "WINDOW_SECONDS": "60"
+  },
+  "spark_version": "3.5.7",
+  "delta_version": "3.3.2",
+  "results": [
+    {
+      "name": "small",
+      "run_id": "bench-small-7100",
+      "scenario": "normal",
+      "seed": 7100,
+      "transactions": 250,
+      "batch_transactions": 250,
+      "event_start": "2025-01-02T00:00:00+00:00",
+      "producer": {
+        "duration_seconds": 1.2125928989989916,
+        "events_committed": 556,
+        "events_per_second": 458.5215701485502,
+        "resume_at": 0,
+        "run_id": "bench-small-7100",
+        "transactions": 250
+      },
+      "publish_start_to_gold_visible_seconds": 25.407,
+      "publish_return_to_gold_visible_seconds": 22.516,
+      "pipeline_events_per_second": 21.884,
+      "published_to_silver_seconds": {
+        "max": 11.598,
+        "p50": 11.598,
+        "p95": 11.598
+      },
+      "dispositions": {
+        "ACCEPTED": 556
+      },
+      "max_sampled_offset_lag": 0.0,
+      "query_timings": {
+        "bronze": {
+          "batches": 1,
+          "median_batch_seconds": 3.601,
+          "max_batch_seconds": 3.601,
+          "source_rows": 556,
+          "max_reported_rows_per_second": 154.4015551235768
+        },
+        "silver": {
+          "batches": 1,
+          "median_batch_seconds": 8.787,
+          "max_batch_seconds": 8.787,
+          "source_rows": 556,
+          "max_reported_rows_per_second": 63.275293046546025
+        },
+        "gold_windows": {
+          "batches": 1,
+          "median_batch_seconds": 4.467,
+          "max_batch_seconds": 4.467,
+          "source_rows": 556,
+          "max_reported_rows_per_second": 124.46832325945826
+        },
+        "gold_quality": {
+          "batches": 1,
+          "median_batch_seconds": 4.763,
+          "max_batch_seconds": 4.763,
+          "source_rows": 556,
+          "max_reported_rows_per_second": 116.73315137518371
+        }
+      },
+      "resource_samples": [
+        {
+          "epoch": 1798040831.837328,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "0.00%",
+              "MemUsage": "461.83MiB / 6.70GiB",
+              "MemPerc": "6.73%",
+              "memory_bytes": 484261888
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "0.00%",
+              "MemUsage": "1071.32MiB / 6.70GiB",
+              "MemPerc": "15.62%",
+              "memory_bytes": 1123356672
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "0.00%",
+              "MemUsage": "38.18MiB / 6.70GiB",
+              "MemPerc": "0.56%",
+              "memory_bytes": 40038400
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040834.0908306,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "159.80%",
+              "MemUsage": "428.62MiB / 6.70GiB",
+              "MemPerc": "6.25%",
+              "memory_bytes": 449445888
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "22.47%",
+              "MemUsage": "1070.38MiB / 6.70GiB",
+              "MemPerc": "15.60%",
+              "memory_bytes": 1122369536
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "46.62%",
+              "MemUsage": "52.68MiB / 6.70GiB",
+              "MemPerc": "0.77%",
+              "memory_bytes": 55234560
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040836.1227896,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "7.94%",
+              "MemUsage": "429.51MiB / 6.70GiB",
+              "MemPerc": "6.26%",
+              "memory_bytes": 450375680
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "219.37%",
+              "MemUsage": "1103.19MiB / 6.70GiB",
+              "MemPerc": "16.08%",
+              "memory_bytes": 1156780032
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "0.20%",
+              "MemUsage": "33.64MiB / 6.70GiB",
+              "MemPerc": "0.49%",
+              "memory_bytes": 35274752
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040838.426729,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "6.27%",
+              "MemUsage": "427.43MiB / 6.70GiB",
+              "MemPerc": "6.23%",
+              "memory_bytes": 448188416
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "472.53%",
+              "MemUsage": "1120.50MiB / 6.70GiB",
+              "MemPerc": "16.33%",
+              "memory_bytes": 1174933504
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "26.76%",
+              "MemUsage": "33.57MiB / 6.70GiB",
+              "MemPerc": "0.49%",
+              "memory_bytes": 35196928
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040840.623135,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "1.74%",
+              "MemUsage": "427.88MiB / 6.70GiB",
+              "MemPerc": "6.24%",
+              "memory_bytes": 448667648
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "71.90%",
+              "MemUsage": "1119.53MiB / 6.70GiB",
+              "MemPerc": "16.32%",
+              "memory_bytes": 1173909504
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "0.12%",
+              "MemUsage": "33.80MiB / 6.70GiB",
+              "MemPerc": "0.49%",
+              "memory_bytes": 35446784
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040842.7967396,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "2.12%",
+              "MemUsage": "427.79MiB / 6.70GiB",
+              "MemPerc": "6.24%",
+              "memory_bytes": 448569344
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "514.93%",
+              "MemUsage": "1227.47MiB / 6.70GiB",
+              "MemPerc": "17.89%",
+              "memory_bytes": 1287094272
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "0.02%",
+              "MemUsage": "33.64MiB / 6.70GiB",
+              "MemPerc": "0.49%",
+              "memory_bytes": 35278848
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040845.4345832,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "100.89%",
+              "MemUsage": "468.96MiB / 6.70GiB",
+              "MemPerc": "6.84%",
+              "memory_bytes": 491745280
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "478.51%",
+              "MemUsage": "1341.64MiB / 6.70GiB",
+              "MemPerc": "19.56%",
+              "memory_bytes": 1406816256
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "0.16%",
+              "MemUsage": "33.64MiB / 6.70GiB",
+              "MemPerc": "0.49%",
+              "memory_bytes": 35270656
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040848.0848129,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "154.73%",
+              "MemUsage": "427.55MiB / 6.70GiB",
+              "MemPerc": "6.23%",
+              "memory_bytes": 448323584
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "476.03%",
+              "MemUsage": "1497.29MiB / 6.70GiB",
+              "MemPerc": "21.83%",
+              "memory_bytes": 1570025472
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "6.27%",
+              "MemUsage": "40.59MiB / 6.70GiB",
+              "MemPerc": "0.59%",
+              "memory_bytes": 42561536
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040850.3602512,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "2.41%",
+              "MemUsage": "427.94MiB / 6.70GiB",
+              "MemPerc": "6.24%",
+              "memory_bytes": 448724992
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "443.05%",
+              "MemUsage": "1564.55MiB / 6.70GiB",
+              "MemPerc": "22.81%",
+              "memory_bytes": 1640554496
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "16.80%",
+              "MemUsage": "33.11MiB / 6.70GiB",
+              "MemPerc": "0.48%",
+              "memory_bytes": 34721792
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040852.9249756,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "2.20%",
+              "MemUsage": "427.70MiB / 6.70GiB",
+              "MemPerc": "6.23%",
+              "memory_bytes": 448479232
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "399.32%",
+              "MemUsage": "1870.77MiB / 6.70GiB",
+              "MemPerc": "27.27%",
+              "memory_bytes": 1961648128
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "0.02%",
+              "MemUsage": "32.88MiB / 6.70GiB",
+              "MemPerc": "0.48%",
+              "memory_bytes": 34480128
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040855.3463228,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "1.77%",
+              "MemUsage": "427.21MiB / 6.70GiB",
+              "MemPerc": "6.23%",
+              "memory_bytes": 447959040
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "348.90%",
+              "MemUsage": "1872.48MiB / 6.70GiB",
+              "MemPerc": "27.30%",
+              "memory_bytes": 1963442176
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "0.12%",
+              "MemUsage": "33.12MiB / 6.70GiB",
+              "MemPerc": "0.48%",
+              "memory_bytes": 34734080
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        }
+      ],
+      "spark_progress": [
+        {
+          "time": "2026-12-23T15:47:18.921620+00:00",
+          "event": "spark_progress",
+          "id": "14c453b7-7f9f-44b8-aa05-ff2f96b428e2",
+          "runId": "44a33e27-b4e5-4b52-982d-ca3c440b59cc",
+          "name": "bronze",
+          "timestamp": "2026-12-23T15:47:15.000Z",
+          "batchId": 7,
+          "numInputRows": 556,
+          "inputRowsPerSecond": 185.33333333333334,
+          "processedRowsPerSecond": 154.4015551235768,
+          "durationMs": {
+            "addBatch": 3339,
+            "commitOffsets": 95,
+            "getBatch": 0,
+            "latestOffset": 7,
+            "queryPlanning": 46,
+            "triggerExecution": 3601,
+            "walCommit": 105
+          },
+          "stateOperators": [],
+          "sources": [
+            {
+              "description": "KafkaV2[Subscribe[transactions.v1]]",
+              "startOffset": {
+                "transactions.v1": {
+                  "2": 202,
+                  "1": 199,
+                  "0": 183
+                }
+              },
+              "endOffset": {
+                "transactions.v1": {
+                  "2": 398,
+                  "1": 363,
+                  "0": 382
+                }
+              },
+              "latestOffset": {
+                "transactions.v1": {
+                  "2": 398,
+                  "1": 363,
+                  "0": 382
+                }
+              },
+              "numInputRows": 556,
+              "inputRowsPerSecond": 185.33333333333334,
+              "processedRowsPerSecond": 154.4015551235768,
+              "metrics": {
+                "avgOffsetsBehindLatest": "0.0",
+                "maxOffsetsBehindLatest": "0",
+                "minOffsetsBehindLatest": "0"
+              }
+            }
+          ],
+          "sink": {
+            "description": "DeltaSink[/data/bronze]",
+            "numOutputRows": -1
+          }
+        },
+        {
+          "time": "2026-12-23T15:47:30.023644+00:00",
+          "event": "spark_progress",
+          "id": "0c6faf87-b6bf-46ca-b0d2-8a780926797a",
+          "runId": "e2098be0-0c4a-40b3-b95b-cbd6c98df97f",
+          "name": "silver",
+          "timestamp": "2026-12-23T15:47:21.000Z",
+          "batchId": 7,
+          "numInputRows": 556,
+          "inputRowsPerSecond": 185.33333333333334,
+          "processedRowsPerSecond": 63.275293046546025,
+          "durationMs": {
+            "addBatch": 8572,
+            "commitOffsets": 79,
+            "getBatch": 11,
+            "latestOffset": 13,
+            "queryPlanning": 11,
+            "triggerExecution": 8787,
+            "walCommit": 99
+          },
+          "stateOperators": [],
+          "sources": [
+            {
+              "description": "DeltaSource[file:/data/bronze]",
+              "startOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "b3e44ce1-fa8c-4895-ad56-0a7f5b97975d",
+                "reservoirVersion": 8,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "endOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "b3e44ce1-fa8c-4895-ad56-0a7f5b97975d",
+                "reservoirVersion": 9,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "latestOffset": null,
+              "numInputRows": 556,
+              "inputRowsPerSecond": 185.33333333333334,
+              "processedRowsPerSecond": 63.275293046546025
+            }
+          ],
+          "sink": {
+            "description": "ForeachBatchSink",
+            "numOutputRows": -1
+          }
+        },
+        {
+          "time": "2026-12-23T15:47:34.816668+00:00",
+          "event": "spark_progress",
+          "id": "6b8b977d-73db-4285-87ea-cff123d9e07e",
+          "runId": "7dea482f-363b-4ccd-8d58-2ae856963c1f",
+          "name": "gold_windows",
+          "timestamp": "2026-12-23T15:47:30.000Z",
+          "batchId": 12,
+          "numInputRows": 556,
+          "inputRowsPerSecond": 185.33333333333334,
+          "processedRowsPerSecond": 124.46832325945826,
+          "durationMs": {
+            "addBatch": 4198,
+            "commitOffsets": 97,
+            "getBatch": 7,
+            "latestOffset": 6,
+            "queryPlanning": 47,
+            "triggerExecution": 4467,
+            "walCommit": 110
+          },
+          "eventTime": {
+            "avg": "2025-01-02T00:00:03.394Z",
+            "max": "2025-01-02T00:00:28.899Z",
+            "min": "2025-01-02T00:00:00.645Z",
+            "watermark": "2025-01-01T00:05:12.603Z"
+          },
+          "stateOperators": [
+            {
+              "operatorName": "stateStoreSave",
+              "numRowsTotal": 53,
+              "numRowsUpdated": 23,
+              "allUpdatesTimeMs": 400,
+              "numRowsRemoved": 0,
+              "allRemovalsTimeMs": 4,
+              "commitTimeMs": 382,
+              "memoryUsedBytes": 20544,
+              "numRowsDroppedByWatermark": 0,
+              "numShufflePartitions": 4,
+              "numStateStoreInstances": 4,
+              "customMetrics": {
+                "loadedMapCacheHitCount": 44,
+                "loadedMapCacheMissCount": 4,
+                "stateOnCurrentVersionSizeBytes": 17856
+              }
+            }
+          ],
+          "sources": [
+            {
+              "description": "DeltaSource[file:/data/silver]",
+              "startOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "219acf92-d27c-48e5-bdcb-8e00a192cff8",
+                "reservoirVersion": 7,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "endOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "219acf92-d27c-48e5-bdcb-8e00a192cff8",
+                "reservoirVersion": 8,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "latestOffset": null,
+              "numInputRows": 556,
+              "inputRowsPerSecond": 185.33333333333334,
+              "processedRowsPerSecond": 124.46832325945826
+            }
+          ],
+          "sink": {
+            "description": "ForeachBatchSink",
+            "numOutputRows": -1
+          }
+        },
+        {
+          "time": "2026-12-23T15:47:35.145663+00:00",
+          "event": "spark_progress",
+          "id": "b781eb1d-80a9-4c24-bd24-91b484302c32",
+          "runId": "f97832a5-5be9-496e-a46f-93527bad256e",
+          "name": "gold_quality",
+          "timestamp": "2026-12-23T15:47:30.000Z",
+          "batchId": 7,
+          "numInputRows": 556,
+          "inputRowsPerSecond": 185.39513171057018,
+          "processedRowsPerSecond": 116.73315137518371,
+          "durationMs": {
+            "addBatch": 4535,
+            "commitOffsets": 86,
+            "getBatch": 6,
+            "latestOffset": 7,
+            "queryPlanning": 17,
+            "triggerExecution": 4763,
+            "walCommit": 111
+          },
+          "stateOperators": [
+            {
+              "operatorName": "stateStoreSave",
+              "numRowsTotal": 8,
+              "numRowsUpdated": 1,
+              "allUpdatesTimeMs": 306,
+              "numRowsRemoved": 0,
+              "allRemovalsTimeMs": 0,
+              "commitTimeMs": 484,
+              "memoryUsedBytes": 4000,
+              "numRowsDroppedByWatermark": 0,
+              "numShufflePartitions": 4,
+              "numStateStoreInstances": 4,
+              "customMetrics": {
+                "loadedMapCacheHitCount": 28,
+                "loadedMapCacheMissCount": 4,
+                "stateOnCurrentVersionSizeBytes": 2248
+              }
+            }
+          ],
+          "sources": [
+            {
+              "description": "DeltaSource[file:/data/silver]",
+              "startOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "219acf92-d27c-48e5-bdcb-8e00a192cff8",
+                "reservoirVersion": 7,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "endOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "219acf92-d27c-48e5-bdcb-8e00a192cff8",
+                "reservoirVersion": 8,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "latestOffset": null,
+              "numInputRows": 556,
+              "inputRowsPerSecond": 185.39513171057018,
+              "processedRowsPerSecond": 116.73315137518371
+            }
+          ],
+          "sink": {
+            "description": "ForeachBatchSink",
+            "numOutputRows": -1
+          }
+        },
+        {
+          "time": "2026-12-23T15:47:35.397583+00:00",
+          "event": "spark_progress",
+          "id": "6b8b977d-73db-4285-87ea-cff123d9e07e",
+          "runId": "7dea482f-363b-4ccd-8d58-2ae856963c1f",
+          "name": "gold_windows",
+          "timestamp": "2026-12-23T15:47:34.469Z",
+          "batchId": 13,
+          "numInputRows": 0,
+          "inputRowsPerSecond": 0.0,
+          "processedRowsPerSecond": 0.0,
+          "durationMs": {
+            "addBatch": 461,
+            "commitOffsets": 77,
+            "getBatch": 0,
+            "latestOffset": 4,
+            "queryPlanning": 48,
+            "triggerExecution": 680,
+            "walCommit": 85
+          },
+          "eventTime": {
+            "watermark": "2025-01-01T23:58:28.899Z"
+          },
+          "stateOperators": [
+            {
+              "operatorName": "stateStoreSave",
+              "numRowsTotal": 23,
+              "numRowsUpdated": 0,
+              "allUpdatesTimeMs": 124,
+              "numRowsRemoved": 30,
+              "allRemovalsTimeMs": 95,
+              "commitTimeMs": 294,
+              "memoryUsedBytes": 20768,
+              "numRowsDroppedByWatermark": 0,
+              "numShufflePartitions": 4,
+              "numStateStoreInstances": 4,
+              "customMetrics": {
+                "loadedMapCacheHitCount": 52,
+                "loadedMapCacheMissCount": 4,
+                "stateOnCurrentVersionSizeBytes": 8704
+              }
+            }
+          ],
+          "sources": [
+            {
+              "description": "DeltaSource[file:/data/silver]",
+              "startOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "219acf92-d27c-48e5-bdcb-8e00a192cff8",
+                "reservoirVersion": 8,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "endOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "219acf92-d27c-48e5-bdcb-8e00a192cff8",
+                "reservoirVersion": 8,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "latestOffset": null,
+              "numInputRows": 0,
+              "inputRowsPerSecond": 0.0,
+              "processedRowsPerSecond": 0.0
+            }
+          ],
+          "sink": {
+            "description": "ForeachBatchSink",
+            "numOutputRows": -1
+          }
+        }
+      ],
+      "gold_matches_batch": true
+    },
+    {
+      "name": "baseline",
+      "run_id": "bench-baseline-7101",
+      "scenario": "peak",
+      "seed": 7101,
+      "transactions": 1600,
+      "batch_transactions": 10,
+      "event_start": "2025-01-02T00:05:00+00:00",
+      "producer": {
+        "duration_seconds": 3.771477690002939,
+        "events_committed": 3548,
+        "events_per_second": 940.7453236180313,
+        "resume_at": 0,
+        "run_id": "bench-baseline-7101",
+        "transactions": 1600
+      },
+      "publish_start_to_gold_visible_seconds": 26.359,
+      "publish_return_to_gold_visible_seconds": 21.094,
+      "pipeline_events_per_second": 134.603,
+      "published_to_silver_seconds": {
+        "max": 13.278,
+        "p50": 11.478,
+        "p95": 13.088
+      },
+      "dispositions": {
+        "ACCEPTED": 3548
+      },
+      "max_sampled_offset_lag": 0.0,
+      "query_timings": {
+        "bronze": {
+          "batches": 2,
+          "median_batch_seconds": 2.8795,
+          "max_batch_seconds": 4.118,
+          "source_rows": 3548,
+          "max_reported_rows_per_second": 767.8484701311315
+        },
+        "silver": {
+          "batches": 2,
+          "median_batch_seconds": 7.381,
+          "max_batch_seconds": 9.072,
+          "source_rows": 3548,
+          "max_reported_rows_per_second": 348.5449735449736
+        },
+        "gold_windows": {
+          "batches": 2,
+          "median_batch_seconds": 4.36,
+          "max_batch_seconds": 4.722,
+          "source_rows": 3548,
+          "max_reported_rows_per_second": 790.8954477238619
+        },
+        "gold_quality": {
+          "batches": 2,
+          "median_batch_seconds": 4.5145,
+          "max_batch_seconds": 5.112,
+          "source_rows": 3548,
+          "max_reported_rows_per_second": 807.2504467704877
+        }
+      },
+      "resource_samples": [
+        {
+          "epoch": 1798040859.9322467,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "0.00%",
+              "MemUsage": "503.87MiB / 6.70GiB",
+              "MemPerc": "7.35%",
+              "memory_bytes": 528347136
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "0.00%",
+              "MemUsage": "1871.32MiB / 6.70GiB",
+              "MemPerc": "27.28%",
+              "memory_bytes": 1962217472
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "0.00%",
+              "MemUsage": "42.53MiB / 6.70GiB",
+              "MemPerc": "0.62%",
+              "memory_bytes": 44593152
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040862.1114728,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "106.41%",
+              "MemUsage": "453.31MiB / 6.70GiB",
+              "MemPerc": "6.61%",
+              "memory_bytes": 475332608
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "81.42%",
+              "MemUsage": "1871.74MiB / 6.70GiB",
+              "MemPerc": "27.29%",
+              "memory_bytes": 1962663936
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "41.29%",
+              "MemUsage": "56.43MiB / 6.70GiB",
+              "MemPerc": "0.82%",
+              "memory_bytes": 59166720
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040864.5005577,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "170.59%",
+              "MemUsage": "464.64MiB / 6.70GiB",
+              "MemPerc": "6.77%",
+              "memory_bytes": 487211008
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "190.61%",
+              "MemUsage": "1849.73MiB / 6.70GiB",
+              "MemPerc": "26.96%",
+              "memory_bytes": 1939582976
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "28.71%",
+              "MemUsage": "35.07MiB / 6.70GiB",
+              "MemPerc": "0.51%",
+              "memory_bytes": 36777984
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040866.896931,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "71.04%",
+              "MemUsage": "468.95MiB / 6.70GiB",
+              "MemPerc": "6.84%",
+              "memory_bytes": 491732992
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "430.55%",
+              "MemUsage": "1861.34MiB / 6.70GiB",
+              "MemPerc": "27.13%",
+              "memory_bytes": 1951756288
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "0.01%",
+              "MemUsage": "35.07MiB / 6.70GiB",
+              "MemPerc": "0.51%",
+              "memory_bytes": 36773888
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040869.2559257,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "1.91%",
+              "MemUsage": "455.75MiB / 6.70GiB",
+              "MemPerc": "6.64%",
+              "memory_bytes": 477884416
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "403.83%",
+              "MemUsage": "1869.17MiB / 6.70GiB",
+              "MemPerc": "27.25%",
+              "memory_bytes": 1959964672
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "4.67%",
+              "MemUsage": "41.60MiB / 6.70GiB",
+              "MemPerc": "0.61%",
+              "memory_bytes": 43618304
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040871.4633431,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "35.03%",
+              "MemUsage": "458.05MiB / 6.70GiB",
+              "MemPerc": "6.68%",
+              "memory_bytes": 480301056
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "408.89%",
+              "MemUsage": "1887.25MiB / 6.70GiB",
+              "MemPerc": "27.51%",
+              "memory_bytes": 1978929152
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "20.93%",
+              "MemUsage": "34.79MiB / 6.70GiB",
+              "MemPerc": "0.51%",
+              "memory_bytes": 36478976
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040874.3811932,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "191.36%",
+              "MemUsage": "530.58MiB / 6.70GiB",
+              "MemPerc": "7.73%",
+              "memory_bytes": 556351488
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "625.51%",
+              "MemUsage": "1876.56MiB / 6.70GiB",
+              "MemPerc": "27.36%",
+              "memory_bytes": 1967714304
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "0.02%",
+              "MemUsage": "34.31MiB / 6.70GiB",
+              "MemPerc": "0.50%",
+              "memory_bytes": 35979264
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040876.9922442,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "25.84%",
+              "MemUsage": "456.20MiB / 6.70GiB",
+              "MemPerc": "6.65%",
+              "memory_bytes": 478355456
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "590.59%",
+              "MemUsage": "1882.89MiB / 6.70GiB",
+              "MemPerc": "27.45%",
+              "memory_bytes": 1974349824
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "0.18%",
+              "MemUsage": "34.60MiB / 6.70GiB",
+              "MemPerc": "0.50%",
+              "memory_bytes": 36278272
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040879.5235903,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "4.79%",
+              "MemUsage": "455.84MiB / 6.70GiB",
+              "MemPerc": "6.65%",
+              "memory_bytes": 477982720
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "593.94%",
+              "MemUsage": "1883.74MiB / 6.70GiB",
+              "MemPerc": "27.46%",
+              "memory_bytes": 1975242752
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "0.30%",
+              "MemUsage": "34.36MiB / 6.70GiB",
+              "MemPerc": "0.50%",
+              "memory_bytes": 36024320
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040882.002431,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "3.02%",
+              "MemUsage": "456.82MiB / 6.70GiB",
+              "MemPerc": "6.66%",
+              "memory_bytes": 479010816
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "318.90%",
+              "MemUsage": "1929.78MiB / 6.70GiB",
+              "MemPerc": "28.13%",
+              "memory_bytes": 2023518208
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "27.55%",
+              "MemUsage": "35.73MiB / 6.70GiB",
+              "MemPerc": "0.52%",
+              "memory_bytes": 37466112
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040884.0940475,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "1.45%",
+              "MemUsage": "456.18MiB / 6.70GiB",
+              "MemPerc": "6.65%",
+              "memory_bytes": 478343168
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "54.59%",
+              "MemUsage": "1928.80MiB / 6.70GiB",
+              "MemPerc": "28.12%",
+              "memory_bytes": 2022498304
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "0.02%",
+              "MemUsage": "35.27MiB / 6.70GiB",
+              "MemPerc": "0.51%",
+              "memory_bytes": 36978688
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        }
+      ],
+      "spark_progress": [
+        {
+          "time": "2026-12-23T15:47:43.836427+00:00",
+          "event": "spark_progress",
+          "id": "14c453b7-7f9f-44b8-aa05-ff2f96b428e2",
+          "runId": "44a33e27-b4e5-4b52-982d-ca3c440b59cc",
+          "name": "bronze",
+          "timestamp": "2026-12-23T15:47:42.000Z",
+          "batchId": 8,
+          "numInputRows": 386,
+          "inputRowsPerSecond": 128.66666666666666,
+          "processedRowsPerSecond": 235.2224253503961,
+          "durationMs": {
+            "addBatch": 1473,
+            "commitOffsets": 75,
+            "getBatch": 0,
+            "latestOffset": 7,
+            "queryPlanning": 8,
+            "triggerExecution": 1641,
+            "walCommit": 76
+          },
+          "stateOperators": [],
+          "sources": [
+            {
+              "description": "KafkaV2[Subscribe[transactions.v1]]",
+              "startOffset": {
+                "transactions.v1": {
+                  "2": 398,
+                  "1": 363,
+                  "0": 382
+                }
+              },
+              "endOffset": {
+                "transactions.v1": {
+                  "2": 535,
+                  "1": 529,
+                  "0": 514
+                }
+              },
+              "latestOffset": {
+                "transactions.v1": {
+                  "2": 535,
+                  "1": 529,
+                  "0": 514
+                }
+              },
+              "numInputRows": 386,
+              "inputRowsPerSecond": 128.66666666666666,
+              "processedRowsPerSecond": 235.2224253503961,
+              "metrics": {
+                "avgOffsetsBehindLatest": "0.0",
+                "maxOffsetsBehindLatest": "0",
+                "minOffsetsBehindLatest": "0"
+              }
+            }
+          ],
+          "sink": {
+            "description": "DeltaSink[/data/bronze]",
+            "numOutputRows": -1
+          }
+        },
+        {
+          "time": "2026-12-23T15:47:49.376464+00:00",
+          "event": "spark_progress",
+          "id": "14c453b7-7f9f-44b8-aa05-ff2f96b428e2",
+          "runId": "44a33e27-b4e5-4b52-982d-ca3c440b59cc",
+          "name": "bronze",
+          "timestamp": "2026-12-23T15:47:45.000Z",
+          "batchId": 9,
+          "numInputRows": 3162,
+          "inputRowsPerSecond": 1054.0,
+          "processedRowsPerSecond": 767.8484701311315,
+          "durationMs": {
+            "addBatch": 3940,
+            "commitOffsets": 66,
+            "getBatch": 0,
+            "latestOffset": 6,
+            "queryPlanning": 13,
+            "triggerExecution": 4118,
+            "walCommit": 91
+          },
+          "stateOperators": [],
+          "sources": [
+            {
+              "description": "KafkaV2[Subscribe[transactions.v1]]",
+              "startOffset": {
+                "transactions.v1": {
+                  "2": 535,
+                  "1": 529,
+                  "0": 514
+                }
+              },
+              "endOffset": {
+                "transactions.v1": {
+                  "2": 1644,
+                  "1": 1743,
+                  "0": 1772
+                }
+              },
+              "latestOffset": {
+                "transactions.v1": {
+                  "2": 1644,
+                  "1": 1743,
+                  "0": 1772
+                }
+              },
+              "numInputRows": 3162,
+              "inputRowsPerSecond": 1054.0,
+              "processedRowsPerSecond": 767.8484701311315,
+              "metrics": {
+                "avgOffsetsBehindLatest": "0.0",
+                "maxOffsetsBehindLatest": "0",
+                "minOffsetsBehindLatest": "0"
+              }
+            }
+          ],
+          "sink": {
+            "description": "DeltaSink[/data/bronze]",
+            "numOutputRows": -1
+          }
+        },
+        {
+          "time": "2026-12-23T15:47:50.876210+00:00",
+          "event": "spark_progress",
+          "id": "0c6faf87-b6bf-46ca-b0d2-8a780926797a",
+          "runId": "e2098be0-0c4a-40b3-b95b-cbd6c98df97f",
+          "name": "silver",
+          "timestamp": "2026-12-23T15:47:45.000Z",
+          "batchId": 8,
+          "numInputRows": 386,
+          "inputRowsPerSecond": 128.66666666666666,
+          "processedRowsPerSecond": 67.83831282952548,
+          "durationMs": {
+            "addBatch": 5512,
+            "commitOffsets": 62,
+            "getBatch": 10,
+            "latestOffset": 6,
+            "queryPlanning": 7,
+            "triggerExecution": 5690,
+            "walCommit": 91
+          },
+          "stateOperators": [],
+          "sources": [
+            {
+              "description": "DeltaSource[file:/data/bronze]",
+              "startOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "b3e44ce1-fa8c-4895-ad56-0a7f5b97975d",
+                "reservoirVersion": 9,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "endOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "b3e44ce1-fa8c-4895-ad56-0a7f5b97975d",
+                "reservoirVersion": 10,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "latestOffset": null,
+              "numInputRows": 386,
+              "inputRowsPerSecond": 128.66666666666666,
+              "processedRowsPerSecond": 67.83831282952548
+            }
+          ],
+          "sink": {
+            "description": "ForeachBatchSink",
+            "numOutputRows": -1
+          }
+        },
+        {
+          "time": "2026-12-23T15:47:56.238943+00:00",
+          "event": "spark_progress",
+          "id": "6b8b977d-73db-4285-87ea-cff123d9e07e",
+          "runId": "7dea482f-363b-4ccd-8d58-2ae856963c1f",
+          "name": "gold_windows",
+          "timestamp": "2026-12-23T15:47:51.000Z",
+          "batchId": 14,
+          "numInputRows": 386,
+          "inputRowsPerSecond": 128.66666666666666,
+          "processedRowsPerSecond": 81.74502329521388,
+          "durationMs": {
+            "addBatch": 4527,
+            "commitOffsets": 68,
+            "getBatch": 7,
+            "latestOffset": 13,
+            "queryPlanning": 32,
+            "triggerExecution": 4722,
+            "walCommit": 74
+          },
+          "eventTime": {
+            "avg": "2025-01-02T00:05:03.055Z",
+            "max": "2025-01-02T00:05:29.023Z",
+            "min": "2025-01-02T00:05:00.660Z",
+            "watermark": "2025-01-01T23:58:28.899Z"
+          },
+          "stateOperators": [
+            {
+              "operatorName": "stateStoreSave",
+              "numRowsTotal": 45,
+              "numRowsUpdated": 22,
+              "allUpdatesTimeMs": 468,
+              "numRowsRemoved": 0,
+              "allRemovalsTimeMs": 5,
+              "commitTimeMs": 510,
+              "memoryUsedBytes": 18144,
+              "numRowsDroppedByWatermark": 0,
+              "numShufflePartitions": 4,
+              "numStateStoreInstances": 4,
+              "customMetrics": {
+                "loadedMapCacheHitCount": 60,
+                "loadedMapCacheMissCount": 4,
+                "stateOnCurrentVersionSizeBytes": 15232
+              }
+            }
+          ],
+          "sources": [
+            {
+              "description": "DeltaSource[file:/data/silver]",
+              "startOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "219acf92-d27c-48e5-bdcb-8e00a192cff8",
+                "reservoirVersion": 8,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "endOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "219acf92-d27c-48e5-bdcb-8e00a192cff8",
+                "reservoirVersion": 9,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "latestOffset": null,
+              "numInputRows": 386,
+              "inputRowsPerSecond": 128.66666666666666,
+              "processedRowsPerSecond": 81.74502329521388
+            }
+          ],
+          "sink": {
+            "description": "ForeachBatchSink",
+            "numOutputRows": -1
+          }
+        },
+        {
+          "time": "2026-12-23T15:47:56.586292+00:00",
+          "event": "spark_progress",
+          "id": "b781eb1d-80a9-4c24-bd24-91b484302c32",
+          "runId": "f97832a5-5be9-496e-a46f-93527bad256e",
+          "name": "gold_quality",
+          "timestamp": "2026-12-23T15:47:51.000Z",
+          "batchId": 8,
+          "numInputRows": 386,
+          "inputRowsPerSecond": 128.66666666666666,
+          "processedRowsPerSecond": 75.50860719874804,
+          "durationMs": {
+            "addBatch": 4925,
+            "commitOffsets": 82,
+            "getBatch": 9,
+            "latestOffset": 12,
+            "queryPlanning": 11,
+            "triggerExecution": 5112,
+            "walCommit": 73
+          },
+          "stateOperators": [
+            {
+              "operatorName": "stateStoreSave",
+              "numRowsTotal": 8,
+              "numRowsUpdated": 1,
+              "allUpdatesTimeMs": 189,
+              "numRowsRemoved": 0,
+              "allRemovalsTimeMs": 0,
+              "commitTimeMs": 421,
+              "memoryUsedBytes": 4000,
+              "numRowsDroppedByWatermark": 0,
+              "numShufflePartitions": 4,
+              "numStateStoreInstances": 4,
+              "customMetrics": {
+                "loadedMapCacheHitCount": 36,
+                "loadedMapCacheMissCount": 4,
+                "stateOnCurrentVersionSizeBytes": 2248
+              }
+            }
+          ],
+          "sources": [
+            {
+              "description": "DeltaSource[file:/data/silver]",
+              "startOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "219acf92-d27c-48e5-bdcb-8e00a192cff8",
+                "reservoirVersion": 8,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "endOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "219acf92-d27c-48e5-bdcb-8e00a192cff8",
+                "reservoirVersion": 9,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "latestOffset": null,
+              "numInputRows": 386,
+              "inputRowsPerSecond": 128.66666666666666,
+              "processedRowsPerSecond": 75.50860719874804
+            }
+          ],
+          "sink": {
+            "description": "ForeachBatchSink",
+            "numOutputRows": -1
+          }
+        },
+        {
+          "time": "2026-12-23T15:47:57.312785+00:00",
+          "event": "spark_progress",
+          "id": "6b8b977d-73db-4285-87ea-cff123d9e07e",
+          "runId": "7dea482f-363b-4ccd-8d58-2ae856963c1f",
+          "name": "gold_windows",
+          "timestamp": "2026-12-23T15:47:55.724Z",
+          "batchId": 15,
+          "numInputRows": 0,
+          "inputRowsPerSecond": 0.0,
+          "processedRowsPerSecond": 0.0,
+          "durationMs": {
+            "addBatch": 868,
+            "commitOffsets": 80,
+            "getBatch": 0,
+            "latestOffset": 3,
+            "queryPlanning": 90,
+            "triggerExecution": 1171,
+            "walCommit": 126
+          },
+          "eventTime": {
+            "watermark": "2025-01-02T00:03:29.023Z"
+          },
+          "stateOperators": [
+            {
+              "operatorName": "stateStoreSave",
+              "numRowsTotal": 22,
+              "numRowsUpdated": 0,
+              "allUpdatesTimeMs": 116,
+              "numRowsRemoved": 23,
+              "allRemovalsTimeMs": 88,
+              "commitTimeMs": 294,
+              "memoryUsedBytes": 18112,
+              "numRowsDroppedByWatermark": 0,
+              "numShufflePartitions": 4,
+              "numStateStoreInstances": 4,
+              "customMetrics": {
+                "loadedMapCacheHitCount": 68,
+                "loadedMapCacheMissCount": 4,
+                "stateOnCurrentVersionSizeBytes": 8384
+              }
+            }
+          ],
+          "sources": [
+            {
+              "description": "DeltaSource[file:/data/silver]",
+              "startOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "219acf92-d27c-48e5-bdcb-8e00a192cff8",
+                "reservoirVersion": 9,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "endOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "219acf92-d27c-48e5-bdcb-8e00a192cff8",
+                "reservoirVersion": 9,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "latestOffset": null,
+              "numInputRows": 0,
+              "inputRowsPerSecond": 0.0,
+              "processedRowsPerSecond": 0.0
+            }
+          ],
+          "sink": {
+            "description": "ForeachBatchSink",
+            "numOutputRows": -1
+          }
+        },
+        {
+          "time": "2026-12-23T15:48:00.261271+00:00",
+          "event": "spark_progress",
+          "id": "0c6faf87-b6bf-46ca-b0d2-8a780926797a",
+          "runId": "e2098be0-0c4a-40b3-b95b-cbd6c98df97f",
+          "name": "silver",
+          "timestamp": "2026-12-23T15:47:50.691Z",
+          "batchId": 9,
+          "numInputRows": 3162,
+          "inputRowsPerSecond": 555.6141275698471,
+          "processedRowsPerSecond": 348.5449735449736,
+          "durationMs": {
+            "addBatch": 8896,
+            "commitOffsets": 95,
+            "getBatch": 6,
+            "latestOffset": 4,
+            "queryPlanning": 7,
+            "triggerExecution": 9072,
+            "walCommit": 62
+          },
+          "stateOperators": [],
+          "sources": [
+            {
+              "description": "DeltaSource[file:/data/bronze]",
+              "startOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "b3e44ce1-fa8c-4895-ad56-0a7f5b97975d",
+                "reservoirVersion": 10,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "endOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "b3e44ce1-fa8c-4895-ad56-0a7f5b97975d",
+                "reservoirVersion": 11,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "latestOffset": null,
+              "numInputRows": 3162,
+              "inputRowsPerSecond": 555.6141275698471,
+              "processedRowsPerSecond": 348.5449735449736
+            }
+          ],
+          "sink": {
+            "description": "ForeachBatchSink",
+            "numOutputRows": -1
+          }
+        },
+        {
+          "time": "2026-12-23T15:48:01.154381+00:00",
+          "event": "spark_progress",
+          "id": "b781eb1d-80a9-4c24-bd24-91b484302c32",
+          "runId": "f97832a5-5be9-496e-a46f-93527bad256e",
+          "name": "gold_quality",
+          "timestamp": "2026-12-23T15:47:57.000Z",
+          "batchId": 9,
+          "numInputRows": 3162,
+          "inputRowsPerSecond": 3564.825253664036,
+          "processedRowsPerSecond": 807.2504467704877,
+          "durationMs": {
+            "addBatch": 3721,
+            "commitOffsets": 62,
+            "getBatch": 11,
+            "latestOffset": 7,
+            "queryPlanning": 22,
+            "triggerExecution": 3917,
+            "walCommit": 94
+          },
+          "stateOperators": [
+            {
+              "operatorName": "stateStoreSave",
+              "numRowsTotal": 8,
+              "numRowsUpdated": 1,
+              "allUpdatesTimeMs": 180,
+              "numRowsRemoved": 0,
+              "allRemovalsTimeMs": 0,
+              "commitTimeMs": 518,
+              "memoryUsedBytes": 4000,
+              "numRowsDroppedByWatermark": 0,
+              "numShufflePartitions": 4,
+              "numStateStoreInstances": 4,
+              "customMetrics": {
+                "loadedMapCacheHitCount": 44,
+                "loadedMapCacheMissCount": 4,
+                "stateOnCurrentVersionSizeBytes": 2248
+              }
+            }
+          ],
+          "sources": [
+            {
+              "description": "DeltaSource[file:/data/silver]",
+              "startOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "219acf92-d27c-48e5-bdcb-8e00a192cff8",
+                "reservoirVersion": 9,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "endOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "219acf92-d27c-48e5-bdcb-8e00a192cff8",
+                "reservoirVersion": 10,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "latestOffset": null,
+              "numInputRows": 3162,
+              "inputRowsPerSecond": 3564.825253664036,
+              "processedRowsPerSecond": 807.2504467704877
+            }
+          ],
+          "sink": {
+            "description": "ForeachBatchSink",
+            "numOutputRows": -1
+          }
+        },
+        {
+          "time": "2026-12-23T15:48:01.394737+00:00",
+          "event": "spark_progress",
+          "id": "6b8b977d-73db-4285-87ea-cff123d9e07e",
+          "runId": "7dea482f-363b-4ccd-8d58-2ae856963c1f",
+          "name": "gold_windows",
+          "timestamp": "2026-12-23T15:47:57.000Z",
+          "batchId": 16,
+          "numInputRows": 3162,
+          "inputRowsPerSecond": 2478.0564263322885,
+          "processedRowsPerSecond": 790.8954477238619,
+          "durationMs": {
+            "addBatch": 3753,
+            "commitOffsets": 72,
+            "getBatch": 11,
+            "latestOffset": 7,
+            "queryPlanning": 54,
+            "triggerExecution": 3998,
+            "walCommit": 99
+          },
+          "eventTime": {
+            "avg": "2025-01-02T00:05:04.862Z",
+            "max": "2025-01-02T00:05:32.649Z",
+            "min": "2025-01-02T00:05:00.946Z",
+            "watermark": "2025-01-02T00:03:29.023Z"
+          },
+          "stateOperators": [
+            {
+              "operatorName": "stateStoreSave",
+              "numRowsTotal": 24,
+              "numRowsUpdated": 24,
+              "allUpdatesTimeMs": 274,
+              "numRowsRemoved": 0,
+              "allRemovalsTimeMs": 0,
+              "commitTimeMs": 483,
+              "memoryUsedBytes": 14736,
+              "numRowsDroppedByWatermark": 0,
+              "numShufflePartitions": 4,
+              "numStateStoreInstances": 4,
+              "customMetrics": {
+                "loadedMapCacheHitCount": 76,
+                "loadedMapCacheMissCount": 4,
+                "stateOnCurrentVersionSizeBytes": 8512
+              }
+            }
+          ],
+          "sources": [
+            {
+              "description": "DeltaSource[file:/data/silver]",
+              "startOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "219acf92-d27c-48e5-bdcb-8e00a192cff8",
+                "reservoirVersion": 9,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "endOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "219acf92-d27c-48e5-bdcb-8e00a192cff8",
+                "reservoirVersion": 10,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "latestOffset": null,
+              "numInputRows": 3162,
+              "inputRowsPerSecond": 2478.0564263322885,
+              "processedRowsPerSecond": 790.8954477238619
+            }
+          ],
+          "sink": {
+            "description": "ForeachBatchSink",
+            "numOutputRows": -1
+          }
+        },
+        {
+          "time": "2026-12-23T15:48:01.775791+00:00",
+          "event": "spark_progress",
+          "id": "6b8b977d-73db-4285-87ea-cff123d9e07e",
+          "runId": "7dea482f-363b-4ccd-8d58-2ae856963c1f",
+          "name": "gold_windows",
+          "timestamp": "2026-12-23T15:48:01.000Z",
+          "batchId": 17,
+          "numInputRows": 0,
+          "inputRowsPerSecond": 0.0,
+          "processedRowsPerSecond": 0.0,
+          "durationMs": {
+            "addBatch": 393,
+            "commitOffsets": 67,
+            "getBatch": 0,
+            "latestOffset": 2,
+            "queryPlanning": 27,
+            "triggerExecution": 554,
+            "walCommit": 63
+          },
+          "eventTime": {
+            "watermark": "2025-01-02T00:03:32.649Z"
+          },
+          "stateOperators": [
+            {
+              "operatorName": "stateStoreSave",
+              "numRowsTotal": 24,
+              "numRowsUpdated": 0,
+              "allUpdatesTimeMs": 80,
+              "numRowsRemoved": 0,
+              "allRemovalsTimeMs": 12,
+              "commitTimeMs": 311,
+              "memoryUsedBytes": 10944,
+              "numRowsDroppedByWatermark": 0,
+              "numShufflePartitions": 4,
+              "numStateStoreInstances": 4,
+              "customMetrics": {
+                "loadedMapCacheHitCount": 84,
+                "loadedMapCacheMissCount": 4,
+                "stateOnCurrentVersionSizeBytes": 8512
+              }
+            }
+          ],
+          "sources": [
+            {
+              "description": "DeltaSource[file:/data/silver]",
+              "startOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "219acf92-d27c-48e5-bdcb-8e00a192cff8",
+                "reservoirVersion": 10,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "endOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "219acf92-d27c-48e5-bdcb-8e00a192cff8",
+                "reservoirVersion": 10,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "latestOffset": null,
+              "numInputRows": 0,
+              "inputRowsPerSecond": 0.0,
+              "processedRowsPerSecond": 0.0
+            }
+          ],
+          "sink": {
+            "description": "ForeachBatchSink",
+            "numOutputRows": -1
+          }
+        }
+      ],
+      "gold_matches_batch": true
+    },
+    {
+      "name": "batched",
+      "run_id": "bench-batched-7102",
+      "scenario": "peak",
+      "seed": 7102,
+      "transactions": 1600,
+      "batch_transactions": 250,
+      "event_start": "2025-01-02T00:10:00+00:00",
+      "producer": {
+        "duration_seconds": 0.8858027399983257,
+        "events_committed": 3552,
+        "events_per_second": 4009.922118785401,
+        "resume_at": 0,
+        "run_id": "bench-batched-7102",
+        "transactions": 1600
+      },
+      "publish_start_to_gold_visible_seconds": 19.563,
+      "publish_return_to_gold_visible_seconds": 17.234,
+      "pipeline_events_per_second": 181.567,
+      "published_to_silver_seconds": {
+        "max": 6.302,
+        "p50": 6.164,
+        "p95": 6.302
+      },
+      "dispositions": {
+        "ACCEPTED": 3552
+      },
+      "max_sampled_offset_lag": 0.0,
+      "query_timings": {
+        "bronze": {
+          "batches": 1,
+          "median_batch_seconds": 2.298,
+          "max_batch_seconds": 2.298,
+          "source_rows": 3552,
+          "max_reported_rows_per_second": 1545.6919060052219
+        },
+        "silver": {
+          "batches": 1,
+          "median_batch_seconds": 10.103,
+          "max_batch_seconds": 10.103,
+          "source_rows": 3552,
+          "max_reported_rows_per_second": 351.5787389884193
+        },
+        "gold_windows": {
+          "batches": 1,
+          "median_batch_seconds": 3.931,
+          "max_batch_seconds": 3.931,
+          "source_rows": 3552,
+          "max_reported_rows_per_second": 903.5868735690664
+        },
+        "gold_quality": {
+          "batches": 1,
+          "median_batch_seconds": 6.628,
+          "max_batch_seconds": 6.628,
+          "source_rows": 3552,
+          "max_reported_rows_per_second": 535.908267954134
+        }
+      },
+      "resource_samples": [
+        {
+          "epoch": 1798040890.0565317,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "0.00%",
+              "MemUsage": "453.91MiB / 6.70GiB",
+              "MemPerc": "6.62%",
+              "memory_bytes": 475955200
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "0.00%",
+              "MemUsage": "1927.05MiB / 6.70GiB",
+              "MemPerc": "28.09%",
+              "memory_bytes": 2020663296
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "0.00%",
+              "MemUsage": "43.93MiB / 6.70GiB",
+              "MemPerc": "0.64%",
+              "memory_bytes": 46063616
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040892.2869174,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "19.03%",
+              "MemUsage": "472.58MiB / 6.70GiB",
+              "MemPerc": "6.89%",
+              "memory_bytes": 495534080
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "56.62%",
+              "MemUsage": "1928.20MiB / 6.70GiB",
+              "MemPerc": "28.11%",
+              "memory_bytes": 2021863424
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "66.72%",
+              "MemUsage": "38.22MiB / 6.70GiB",
+              "MemPerc": "0.56%",
+              "memory_bytes": 40079360
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040894.5562365,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "5.32%",
+              "MemUsage": "471.89MiB / 6.70GiB",
+              "MemPerc": "6.88%",
+              "memory_bytes": 494817280
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "263.91%",
+              "MemUsage": "1930.67MiB / 6.70GiB",
+              "MemPerc": "28.14%",
+              "memory_bytes": 2024456192
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "0.26%",
+              "MemUsage": "37.30MiB / 6.70GiB",
+              "MemPerc": "0.54%",
+              "memory_bytes": 39116800
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040896.8980339,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "2.05%",
+              "MemUsage": "471.78MiB / 6.70GiB",
+              "MemPerc": "6.88%",
+              "memory_bytes": 494698496
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "331.32%",
+              "MemUsage": "1933.17MiB / 6.70GiB",
+              "MemPerc": "28.18%",
+              "memory_bytes": 2027077632
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "0.01%",
+              "MemUsage": "36.62MiB / 6.70GiB",
+              "MemPerc": "0.53%",
+              "memory_bytes": 38404096
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040899.1193867,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "27.34%",
+              "MemUsage": "467.84MiB / 6.70GiB",
+              "MemPerc": "6.82%",
+              "memory_bytes": 490561536
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "348.25%",
+              "MemUsage": "1937.98MiB / 6.70GiB",
+              "MemPerc": "28.25%",
+              "memory_bytes": 2032119808
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "0.02%",
+              "MemUsage": "36.44MiB / 6.70GiB",
+              "MemPerc": "0.53%",
+              "memory_bytes": 38207488
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040901.5674298,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "183.57%",
+              "MemUsage": "537.87MiB / 6.70GiB",
+              "MemPerc": "7.84%",
+              "memory_bytes": 563998720
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "350.60%",
+              "MemUsage": "1943.80MiB / 6.70GiB",
+              "MemPerc": "28.34%",
+              "memory_bytes": 2038218752
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "23.75%",
+              "MemUsage": "46.23MiB / 6.70GiB",
+              "MemPerc": "0.67%",
+              "memory_bytes": 48476160
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040904.44591,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "36.95%",
+              "MemUsage": "464.45MiB / 6.70GiB",
+              "MemPerc": "6.77%",
+              "memory_bytes": 487006208
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "605.02%",
+              "MemUsage": "1987.34MiB / 6.70GiB",
+              "MemPerc": "28.97%",
+              "memory_bytes": 2083880960
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "19.63%",
+              "MemUsage": "37.00MiB / 6.70GiB",
+              "MemPerc": "0.54%",
+              "memory_bytes": 38801408
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040907.365522,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "2.44%",
+              "MemUsage": "465.06MiB / 6.70GiB",
+              "MemPerc": "6.78%",
+              "memory_bytes": 487653376
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "399.05%",
+              "MemUsage": "2076.25MiB / 6.70GiB",
+              "MemPerc": "30.27%",
+              "memory_bytes": 2177110016
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "0.02%",
+              "MemUsage": "36.59MiB / 6.70GiB",
+              "MemPerc": "0.53%",
+              "memory_bytes": 38367232
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        }
+      ],
+      "spark_progress": [
+        {
+          "time": "2026-12-23T15:48:14.597261+00:00",
+          "event": "spark_progress",
+          "id": "14c453b7-7f9f-44b8-aa05-ff2f96b428e2",
+          "runId": "44a33e27-b4e5-4b52-982d-ca3c440b59cc",
+          "name": "bronze",
+          "timestamp": "2026-12-23T15:48:12.000Z",
+          "batchId": 10,
+          "numInputRows": 3552,
+          "inputRowsPerSecond": 1184.0,
+          "processedRowsPerSecond": 1545.6919060052219,
+          "durationMs": {
+            "addBatch": 2147,
+            "commitOffsets": 70,
+            "getBatch": 0,
+            "latestOffset": 5,
+            "queryPlanning": 8,
+            "triggerExecution": 2298,
+            "walCommit": 66
+          },
+          "stateOperators": [],
+          "sources": [
+            {
+              "description": "KafkaV2[Subscribe[transactions.v1]]",
+              "startOffset": {
+                "transactions.v1": {
+                  "2": 1644,
+                  "1": 1743,
+                  "0": 1772
+                }
+              },
+              "endOffset": {
+                "transactions.v1": {
+                  "2": 2824,
+                  "1": 2961,
+                  "0": 2947
+                }
+              },
+              "latestOffset": {
+                "transactions.v1": {
+                  "2": 2824,
+                  "1": 2961,
+                  "0": 2947
+                }
+              },
+              "numInputRows": 3552,
+              "inputRowsPerSecond": 1184.0,
+              "processedRowsPerSecond": 1545.6919060052219,
+              "metrics": {
+                "avgOffsetsBehindLatest": "0.0",
+                "maxOffsetsBehindLatest": "0",
+                "minOffsetsBehindLatest": "0"
+              }
+            }
+          ],
+          "sink": {
+            "description": "DeltaSink[/data/bronze]",
+            "numOutputRows": -1
+          }
+        },
+        {
+          "time": "2026-12-23T15:48:25.485498+00:00",
+          "event": "spark_progress",
+          "id": "6b8b977d-73db-4285-87ea-cff123d9e07e",
+          "runId": "7dea482f-363b-4ccd-8d58-2ae856963c1f",
+          "name": "gold_windows",
+          "timestamp": "2026-12-23T15:48:21.000Z",
+          "batchId": 18,
+          "numInputRows": 3552,
+          "inputRowsPerSecond": 1184.3947982660886,
+          "processedRowsPerSecond": 903.5868735690664,
+          "durationMs": {
+            "addBatch": 3675,
+            "commitOffsets": 88,
+            "getBatch": 8,
+            "latestOffset": 6,
+            "queryPlanning": 37,
+            "triggerExecution": 3931,
+            "walCommit": 115
+          },
+          "eventTime": {
+            "avg": "2025-01-02T00:10:04.789Z",
+            "max": "2025-01-02T00:10:31.053Z",
+            "min": "2025-01-02T00:10:00.622Z",
+            "watermark": "2025-01-02T00:03:32.649Z"
+          },
+          "stateOperators": [
+            {
+              "operatorName": "stateStoreSave",
+              "numRowsTotal": 48,
+              "numRowsUpdated": 24,
+              "allUpdatesTimeMs": 294,
+              "numRowsRemoved": 0,
+              "allRemovalsTimeMs": 1,
+              "commitTimeMs": 311,
+              "memoryUsedBytes": 18624,
+              "numRowsDroppedByWatermark": 0,
+              "numShufflePartitions": 4,
+              "numStateStoreInstances": 4,
+              "customMetrics": {
+                "loadedMapCacheHitCount": 92,
+                "loadedMapCacheMissCount": 4,
+                "stateOnCurrentVersionSizeBytes": 16192
+              }
+            }
+          ],
+          "sources": [
+            {
+              "description": "DeltaSource[file:/data/silver]",
+              "startOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "219acf92-d27c-48e5-bdcb-8e00a192cff8",
+                "reservoirVersion": 10,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "endOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "219acf92-d27c-48e5-bdcb-8e00a192cff8",
+                "reservoirVersion": 11,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "latestOffset": null,
+              "numInputRows": 3552,
+              "inputRowsPerSecond": 1184.3947982660886,
+              "processedRowsPerSecond": 903.5868735690664
+            }
+          ],
+          "sink": {
+            "description": "ForeachBatchSink",
+            "numOutputRows": -1
+          }
+        },
+        {
+          "time": "2026-12-23T15:48:26.035513+00:00",
+          "event": "spark_progress",
+          "id": "0c6faf87-b6bf-46ca-b0d2-8a780926797a",
+          "runId": "e2098be0-0c4a-40b3-b95b-cbd6c98df97f",
+          "name": "silver",
+          "timestamp": "2026-12-23T15:48:15.000Z",
+          "batchId": 10,
+          "numInputRows": 3552,
+          "inputRowsPerSecond": 1184.0,
+          "processedRowsPerSecond": 351.5787389884193,
+          "durationMs": {
+            "addBatch": 9870,
+            "commitOffsets": 103,
+            "getBatch": 8,
+            "latestOffset": 11,
+            "queryPlanning": 9,
+            "triggerExecution": 10103,
+            "walCommit": 101
+          },
+          "stateOperators": [],
+          "sources": [
+            {
+              "description": "DeltaSource[file:/data/bronze]",
+              "startOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "b3e44ce1-fa8c-4895-ad56-0a7f5b97975d",
+                "reservoirVersion": 11,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "endOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "b3e44ce1-fa8c-4895-ad56-0a7f5b97975d",
+                "reservoirVersion": 12,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "latestOffset": null,
+              "numInputRows": 3552,
+              "inputRowsPerSecond": 1184.0,
+              "processedRowsPerSecond": 351.5787389884193
+            }
+          ],
+          "sink": {
+            "description": "ForeachBatchSink",
+            "numOutputRows": -1
+          }
+        },
+        {
+          "time": "2026-12-23T15:48:26.555593+00:00",
+          "event": "spark_progress",
+          "id": "6b8b977d-73db-4285-87ea-cff123d9e07e",
+          "runId": "7dea482f-363b-4ccd-8d58-2ae856963c1f",
+          "name": "gold_windows",
+          "timestamp": "2026-12-23T15:48:24.933Z",
+          "batchId": 19,
+          "numInputRows": 0,
+          "inputRowsPerSecond": 0.0,
+          "processedRowsPerSecond": 0.0,
+          "durationMs": {
+            "addBatch": 734,
+            "commitOffsets": 142,
+            "getBatch": 1,
+            "latestOffset": 5,
+            "queryPlanning": 59,
+            "triggerExecution": 1039,
+            "walCommit": 95
+          },
+          "eventTime": {
+            "watermark": "2025-01-02T00:08:31.053Z"
+          },
+          "stateOperators": [
+            {
+              "operatorName": "stateStoreSave",
+              "numRowsTotal": 24,
+              "numRowsUpdated": 0,
+              "allUpdatesTimeMs": 242,
+              "numRowsRemoved": 24,
+              "allRemovalsTimeMs": 140,
+              "commitTimeMs": 393,
+              "memoryUsedBytes": 19008,
+              "numRowsDroppedByWatermark": 0,
+              "numShufflePartitions": 4,
+              "numStateStoreInstances": 4,
+              "customMetrics": {
+                "loadedMapCacheHitCount": 100,
+                "loadedMapCacheMissCount": 4,
+                "stateOnCurrentVersionSizeBytes": 8896
+              }
+            }
+          ],
+          "sources": [
+            {
+              "description": "DeltaSource[file:/data/silver]",
+              "startOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "219acf92-d27c-48e5-bdcb-8e00a192cff8",
+                "reservoirVersion": 11,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "endOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "219acf92-d27c-48e5-bdcb-8e00a192cff8",
+                "reservoirVersion": 11,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "latestOffset": null,
+              "numInputRows": 0,
+              "inputRowsPerSecond": 0.0,
+              "processedRowsPerSecond": 0.0
+            }
+          ],
+          "sink": {
+            "description": "ForeachBatchSink",
+            "numOutputRows": -1
+          }
+        },
+        {
+          "time": "2026-12-23T15:48:27.896747+00:00",
+          "event": "spark_progress",
+          "id": "b781eb1d-80a9-4c24-bd24-91b484302c32",
+          "runId": "f97832a5-5be9-496e-a46f-93527bad256e",
+          "name": "gold_quality",
+          "timestamp": "2026-12-23T15:48:21.000Z",
+          "batchId": 10,
+          "numInputRows": 3552,
+          "inputRowsPerSecond": 1184.0,
+          "processedRowsPerSecond": 535.908267954134,
+          "durationMs": {
+            "addBatch": 6359,
+            "commitOffsets": 118,
+            "getBatch": 10,
+            "latestOffset": 6,
+            "queryPlanning": 14,
+            "triggerExecution": 6628,
+            "walCommit": 118
+          },
+          "stateOperators": [
+            {
+              "operatorName": "stateStoreSave",
+              "numRowsTotal": 8,
+              "numRowsUpdated": 1,
+              "allUpdatesTimeMs": 155,
+              "numRowsRemoved": 0,
+              "allRemovalsTimeMs": 0,
+              "commitTimeMs": 445,
+              "memoryUsedBytes": 4000,
+              "numRowsDroppedByWatermark": 0,
+              "numShufflePartitions": 4,
+              "numStateStoreInstances": 4,
+              "customMetrics": {
+                "loadedMapCacheHitCount": 52,
+                "loadedMapCacheMissCount": 4,
+                "stateOnCurrentVersionSizeBytes": 2248
+              }
+            }
+          ],
+          "sources": [
+            {
+              "description": "DeltaSource[file:/data/silver]",
+              "startOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "219acf92-d27c-48e5-bdcb-8e00a192cff8",
+                "reservoirVersion": 10,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "endOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "219acf92-d27c-48e5-bdcb-8e00a192cff8",
+                "reservoirVersion": 11,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "latestOffset": null,
+              "numInputRows": 3552,
+              "inputRowsPerSecond": 1184.0,
+              "processedRowsPerSecond": 535.908267954134
+            }
+          ],
+          "sink": {
+            "description": "ForeachBatchSink",
+            "numOutputRows": -1
+          }
+        }
+      ],
+      "gold_matches_batch": true
+    },
+    {
+      "name": "exceptional",
+      "run_id": "bench-exceptional-7103",
+      "scenario": "exceptional",
+      "seed": 7103,
+      "transactions": 250,
+      "batch_transactions": 250,
+      "event_start": "2025-01-02T00:15:00+00:00",
+      "producer": {
+        "duration_seconds": 0.6360577480008942,
+        "events_committed": 649,
+        "events_per_second": 1020.3476052917881,
+        "resume_at": 0,
+        "run_id": "bench-exceptional-7103",
+        "transactions": 250
+      },
+      "publish_start_to_gold_visible_seconds": 20.735,
+      "publish_return_to_gold_visible_seconds": 18.5,
+      "pipeline_events_per_second": 31.3,
+      "published_to_silver_seconds": {
+        "max": 6.129,
+        "p50": 6.129,
+        "p95": 6.129
+      },
+      "dispositions": {
+        "ACCEPTED": 541,
+        "DUPLICATE": 50,
+        "LATE": 15,
+        "QUARANTINED": 43
+      },
+      "max_sampled_offset_lag": 0.0,
+      "query_timings": {
+        "bronze": {
+          "batches": 1,
+          "median_batch_seconds": 2.569,
+          "max_batch_seconds": 2.569,
+          "source_rows": 649,
+          "max_reported_rows_per_second": 252.6274815103153
+        },
+        "silver": {
+          "batches": 1,
+          "median_batch_seconds": 6.48,
+          "max_batch_seconds": 6.48,
+          "source_rows": 649,
+          "max_reported_rows_per_second": 100.15432098765432
+        },
+        "gold_windows": {
+          "batches": 1,
+          "median_batch_seconds": 6.781,
+          "max_batch_seconds": 6.781,
+          "source_rows": 649,
+          "max_reported_rows_per_second": 95.70859755198349
+        },
+        "gold_quality": {
+          "batches": 1,
+          "median_batch_seconds": 5.092,
+          "max_batch_seconds": 5.092,
+          "source_rows": 649,
+          "max_reported_rows_per_second": 127.45483110761981
+        }
+      },
+      "resource_samples": [
+        {
+          "epoch": 1798040913.937338,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "0.00%",
+              "MemUsage": "485.87MiB / 6.70GiB",
+              "MemPerc": "7.08%",
+              "memory_bytes": 509472768
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "0.00%",
+              "MemUsage": "2074.58MiB / 6.70GiB",
+              "MemPerc": "30.24%",
+              "memory_bytes": 2175352832
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "0.00%",
+              "MemUsage": "43.82MiB / 6.70GiB",
+              "MemPerc": "0.64%",
+              "memory_bytes": 45953024
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040916.205051,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "182.12%",
+              "MemUsage": "469.19MiB / 6.70GiB",
+              "MemPerc": "6.84%",
+              "memory_bytes": 491982848
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "108.64%",
+              "MemUsage": "2077.75MiB / 6.70GiB",
+              "MemPerc": "30.29%",
+              "memory_bytes": 2178678784
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "44.11%",
+              "MemUsage": "38.98MiB / 6.70GiB",
+              "MemPerc": "0.57%",
+              "memory_bytes": 40873984
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040918.4796205,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "3.20%",
+              "MemUsage": "463.36MiB / 6.70GiB",
+              "MemPerc": "6.75%",
+              "memory_bytes": 485867520
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "193.75%",
+              "MemUsage": "2079.52MiB / 6.70GiB",
+              "MemPerc": "30.31%",
+              "memory_bytes": 2180530176
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "0.02%",
+              "MemUsage": "38.45MiB / 6.70GiB",
+              "MemPerc": "0.56%",
+              "memory_bytes": 40316928
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040920.8659792,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "2.34%",
+              "MemUsage": "463.51MiB / 6.70GiB",
+              "MemPerc": "6.76%",
+              "memory_bytes": 486023168
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "308.44%",
+              "MemUsage": "1989.30MiB / 6.70GiB",
+              "MemPerc": "29.00%",
+              "memory_bytes": 2085933056
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "0.13%",
+              "MemUsage": "37.94MiB / 6.70GiB",
+              "MemPerc": "0.55%",
+              "memory_bytes": 39784448
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040923.049467,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "1.88%",
+              "MemUsage": "463.76MiB / 6.70GiB",
+              "MemPerc": "6.76%",
+              "memory_bytes": 486285312
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "301.70%",
+              "MemUsage": "1991.50MiB / 6.70GiB",
+              "MemPerc": "29.03%",
+              "memory_bytes": 2088243200
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "0.02%",
+              "MemUsage": "37.70MiB / 6.70GiB",
+              "MemPerc": "0.55%",
+              "memory_bytes": 39534592
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040925.4829931,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "2.47%",
+              "MemUsage": "463.68MiB / 6.70GiB",
+              "MemPerc": "6.76%",
+              "memory_bytes": 486207488
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "434.43%",
+              "MemUsage": "2004.31MiB / 6.70GiB",
+              "MemPerc": "29.22%",
+              "memory_bytes": 2101673984
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "31.17%",
+              "MemUsage": "38.62MiB / 6.70GiB",
+              "MemPerc": "0.56%",
+              "memory_bytes": 40493056
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040928.454813,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "144.39%",
+              "MemUsage": "531.06MiB / 6.70GiB",
+              "MemPerc": "7.74%",
+              "memory_bytes": 556859392
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "341.28%",
+              "MemUsage": "1992.30MiB / 6.70GiB",
+              "MemPerc": "29.04%",
+              "memory_bytes": 2089082880
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "0.02%",
+              "MemUsage": "37.96MiB / 6.70GiB",
+              "MemPerc": "0.55%",
+              "memory_bytes": 39809024
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040930.9961479,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "63.05%",
+              "MemUsage": "466.42MiB / 6.70GiB",
+              "MemPerc": "6.80%",
+              "memory_bytes": 489078784
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "331.64%",
+              "MemUsage": "1992.97MiB / 6.70GiB",
+              "MemPerc": "29.05%",
+              "memory_bytes": 2089779200
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "0.17%",
+              "MemUsage": "38.21MiB / 6.70GiB",
+              "MemPerc": "0.56%",
+              "memory_bytes": 40062976
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        },
+        {
+          "epoch": 1798040933.5210917,
+          "containers": [
+            {
+              "Name": "txintel-evidence-kafka-1",
+              "CPUPerc": "2.29%",
+              "MemUsage": "463.55MiB / 6.70GiB",
+              "MemPerc": "6.76%",
+              "memory_bytes": 486072320
+            },
+            {
+              "Name": "txintel-evidence-spark-1",
+              "CPUPerc": "166.45%",
+              "MemUsage": "1991.83MiB / 6.70GiB",
+              "MemPerc": "29.04%",
+              "memory_bytes": 2088583168
+            },
+            {
+              "Name": "txintel-evidence-producer-1",
+              "CPUPerc": "0.02%",
+              "MemUsage": "38.21MiB / 6.70GiB",
+              "MemPerc": "0.56%",
+              "memory_bytes": 40062976
+            }
+          ],
+          "kafka_offset_lag": 0.0
+        }
+      ],
+      "spark_progress": [
+        {
+          "time": "2026-12-23T15:48:38.903914+00:00",
+          "event": "spark_progress",
+          "id": "14c453b7-7f9f-44b8-aa05-ff2f96b428e2",
+          "runId": "44a33e27-b4e5-4b52-982d-ca3c440b59cc",
+          "name": "bronze",
+          "timestamp": "2026-12-23T15:48:36.000Z",
+          "batchId": 11,
+          "numInputRows": 649,
+          "inputRowsPerSecond": 216.33333333333334,
+          "processedRowsPerSecond": 252.6274815103153,
+          "durationMs": {
+            "addBatch": 2376,
+            "commitOffsets": 103,
+            "getBatch": 0,
+            "latestOffset": 7,
+            "queryPlanning": 12,
+            "triggerExecution": 2569,
+            "walCommit": 70
+          },
+          "stateOperators": [],
+          "sources": [
+            {
+              "description": "KafkaV2[Subscribe[transactions.v1]]",
+              "startOffset": {
+                "transactions.v1": {
+                  "2": 2824,
+                  "1": 2961,
+                  "0": 2947
+                }
+              },
+              "endOffset": {
+                "transactions.v1": {
+                  "2": 3042,
+                  "1": 3183,
+                  "0": 3159
+                }
+              },
+              "latestOffset": {
+                "transactions.v1": {
+                  "2": 3042,
+                  "1": 3183,
+                  "0": 3159
+                }
+              },
+              "numInputRows": 649,
+              "inputRowsPerSecond": 216.33333333333334,
+              "processedRowsPerSecond": 252.6274815103153,
+              "metrics": {
+                "avgOffsetsBehindLatest": "0.0",
+                "maxOffsetsBehindLatest": "0",
+                "minOffsetsBehindLatest": "0"
+              }
+            }
+          ],
+          "sink": {
+            "description": "DeltaSink[/data/bronze]",
+            "numOutputRows": -1
+          }
+        },
+        {
+          "time": "2026-12-23T15:48:46.176730+00:00",
+          "event": "spark_progress",
+          "id": "0c6faf87-b6bf-46ca-b0d2-8a780926797a",
+          "runId": "e2098be0-0c4a-40b3-b95b-cbd6c98df97f",
+          "name": "silver",
+          "timestamp": "2026-12-23T15:48:39.001Z",
+          "batchId": 11,
+          "numInputRows": 649,
+          "inputRowsPerSecond": 216.2612462512496,
+          "processedRowsPerSecond": 100.15432098765432,
+          "durationMs": {
+            "addBatch": 6243,
+            "commitOffsets": 88,
+            "getBatch": 12,
+            "latestOffset": 13,
+            "queryPlanning": 9,
+            "triggerExecution": 6480,
+            "walCommit": 113
+          },
+          "stateOperators": [],
+          "sources": [
+            {
+              "description": "DeltaSource[file:/data/bronze]",
+              "startOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "b3e44ce1-fa8c-4895-ad56-0a7f5b97975d",
+                "reservoirVersion": 12,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "endOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "b3e44ce1-fa8c-4895-ad56-0a7f5b97975d",
+                "reservoirVersion": 13,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "latestOffset": null,
+              "numInputRows": 649,
+              "inputRowsPerSecond": 216.2612462512496,
+              "processedRowsPerSecond": 100.15432098765432
+            }
+          ],
+          "sink": {
+            "description": "ForeachBatchSink",
+            "numOutputRows": -1
+          }
+        },
+        {
+          "time": "2026-12-23T15:48:50.436560+00:00",
+          "event": "spark_progress",
+          "id": "b781eb1d-80a9-4c24-bd24-91b484302c32",
+          "runId": "f97832a5-5be9-496e-a46f-93527bad256e",
+          "name": "gold_quality",
+          "timestamp": "2026-12-23T15:48:45.001Z",
+          "batchId": 11,
+          "numInputRows": 649,
+          "inputRowsPerSecond": 216.2612462512496,
+          "processedRowsPerSecond": 127.45483110761981,
+          "durationMs": {
+            "addBatch": 4892,
+            "commitOffsets": 90,
+            "getBatch": 8,
+            "latestOffset": 5,
+            "queryPlanning": 14,
+            "triggerExecution": 5092,
+            "walCommit": 83
+          },
+          "stateOperators": [
+            {
+              "operatorName": "stateStoreSave",
+              "numRowsTotal": 8,
+              "numRowsUpdated": 5,
+              "allUpdatesTimeMs": 746,
+              "numRowsRemoved": 0,
+              "allRemovalsTimeMs": 0,
+              "commitTimeMs": 799,
+              "memoryUsedBytes": 4288,
+              "numRowsDroppedByWatermark": 0,
+              "numShufflePartitions": 4,
+              "numStateStoreInstances": 4,
+              "customMetrics": {
+                "loadedMapCacheHitCount": 60,
+                "loadedMapCacheMissCount": 4,
+                "stateOnCurrentVersionSizeBytes": 2248
+              }
+            }
+          ],
+          "sources": [
+            {
+              "description": "DeltaSource[file:/data/silver]",
+              "startOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "219acf92-d27c-48e5-bdcb-8e00a192cff8",
+                "reservoirVersion": 11,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "endOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "219acf92-d27c-48e5-bdcb-8e00a192cff8",
+                "reservoirVersion": 12,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "latestOffset": null,
+              "numInputRows": 649,
+              "inputRowsPerSecond": 216.2612462512496,
+              "processedRowsPerSecond": 127.45483110761981
+            }
+          ],
+          "sink": {
+            "description": "ForeachBatchSink",
+            "numOutputRows": -1
+          }
+        },
+        {
+          "time": "2026-12-23T15:48:52.221944+00:00",
+          "event": "spark_progress",
+          "id": "6b8b977d-73db-4285-87ea-cff123d9e07e",
+          "runId": "7dea482f-363b-4ccd-8d58-2ae856963c1f",
+          "name": "gold_windows",
+          "timestamp": "2026-12-23T15:48:45.000Z",
+          "batchId": 20,
+          "numInputRows": 649,
+          "inputRowsPerSecond": 216.33333333333334,
+          "processedRowsPerSecond": 95.70859755198349,
+          "durationMs": {
+            "addBatch": 6541,
+            "commitOffsets": 93,
+            "getBatch": 10,
+            "latestOffset": 6,
+            "queryPlanning": 50,
+            "triggerExecution": 6781,
+            "walCommit": 79
+          },
+          "eventTime": {
+            "avg": "2025-01-02T00:15:02.923Z",
+            "max": "2025-01-02T00:15:30.047Z",
+            "min": "2025-01-02T00:15:00.655Z",
+            "watermark": "2025-01-02T00:08:31.053Z"
+          },
+          "stateOperators": [
+            {
+              "operatorName": "stateStoreSave",
+              "numRowsTotal": 46,
+              "numRowsUpdated": 22,
+              "allUpdatesTimeMs": 444,
+              "numRowsRemoved": 0,
+              "allRemovalsTimeMs": 7,
+              "commitTimeMs": 730,
+              "memoryUsedBytes": 18304,
+              "numRowsDroppedByWatermark": 0,
+              "numShufflePartitions": 4,
+              "numStateStoreInstances": 4,
+              "customMetrics": {
+                "loadedMapCacheHitCount": 108,
+                "loadedMapCacheMissCount": 4,
+                "stateOnCurrentVersionSizeBytes": 15488
+              }
+            }
+          ],
+          "sources": [
+            {
+              "description": "DeltaSource[file:/data/silver]",
+              "startOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "219acf92-d27c-48e5-bdcb-8e00a192cff8",
+                "reservoirVersion": 11,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "endOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "219acf92-d27c-48e5-bdcb-8e00a192cff8",
+                "reservoirVersion": 12,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "latestOffset": null,
+              "numInputRows": 649,
+              "inputRowsPerSecond": 216.33333333333334,
+              "processedRowsPerSecond": 95.70859755198349
+            }
+          ],
+          "sink": {
+            "description": "ForeachBatchSink",
+            "numOutputRows": -1
+          }
+        },
+        {
+          "time": "2026-12-23T15:48:52.866818+00:00",
+          "event": "spark_progress",
+          "id": "6b8b977d-73db-4285-87ea-cff123d9e07e",
+          "runId": "7dea482f-363b-4ccd-8d58-2ae856963c1f",
+          "name": "gold_windows",
+          "timestamp": "2026-12-23T15:48:51.783Z",
+          "batchId": 21,
+          "numInputRows": 0,
+          "inputRowsPerSecond": 0.0,
+          "processedRowsPerSecond": 0.0,
+          "durationMs": {
+            "addBatch": 528,
+            "commitOffsets": 86,
+            "getBatch": 0,
+            "latestOffset": 3,
+            "queryPlanning": 59,
+            "triggerExecution": 773,
+            "walCommit": 94
+          },
+          "eventTime": {
+            "watermark": "2025-01-02T00:13:30.047Z"
+          },
+          "stateOperators": [
+            {
+              "operatorName": "stateStoreSave",
+              "numRowsTotal": 22,
+              "numRowsUpdated": 0,
+              "allUpdatesTimeMs": 118,
+              "numRowsRemoved": 24,
+              "allRemovalsTimeMs": 114,
+              "commitTimeMs": 281,
+              "memoryUsedBytes": 18496,
+              "numRowsDroppedByWatermark": 0,
+              "numShufflePartitions": 4,
+              "numStateStoreInstances": 4,
+              "customMetrics": {
+                "loadedMapCacheHitCount": 116,
+                "loadedMapCacheMissCount": 4,
+                "stateOnCurrentVersionSizeBytes": 8512
+              }
+            }
+          ],
+          "sources": [
+            {
+              "description": "DeltaSource[file:/data/silver]",
+              "startOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "219acf92-d27c-48e5-bdcb-8e00a192cff8",
+                "reservoirVersion": 12,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "endOffset": {
+                "sourceVersion": 1,
+                "reservoirId": "219acf92-d27c-48e5-bdcb-8e00a192cff8",
+                "reservoirVersion": 12,
+                "index": -1,
+                "isStartingVersion": false
+              },
+              "latestOffset": null,
+              "numInputRows": 0,
+              "inputRowsPerSecond": 0.0,
+              "processedRowsPerSecond": 0.0
+            }
+          ],
+          "sink": {
+            "description": "ForeachBatchSink",
+            "numOutputRows": -1
+          }
+        }
+      ],
+      "gold_matches_batch": true
+    }
+  ],
+  "status": "passed",
+  "recovery_drills": [
+    {
+      "name": "Spark exit after Silver commit and checkpoint restart",
+      "seconds": 117.28
+    },
+    {
+      "name": "producer interruption and broker cursor resume while Spark was down",
+      "producer_seconds": 10.06,
+      "spark_and_producer_seconds": 172.64
+    },
+    {
+      "name": "temporary Kafka unavailability",
+      "seconds": 73.02
+    }
+  ]
+}

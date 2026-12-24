@@ -1,0 +1,6 @@
+-r requirements-base.txt
+delta-spark==3.3.2
+importlib-metadata==8.7.0
+py4j==0.10.9.7
+pyspark==3.5.7
+zipp==3.23.0

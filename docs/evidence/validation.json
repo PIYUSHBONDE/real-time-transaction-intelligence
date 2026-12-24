@@ -1,0 +1,219 @@
+{
+  "status": "passed",
+  "source": "Independent D: verification of the original real Docker Compose run and its structured service logs.",
+  "unit_test_output": "19 passed in 0.33s",
+  "checks": [
+    {
+      "name": "deterministic initial and disorder fixtures",
+      "decisions": {
+        "status-after-refund": "ACCEPTED",
+        "commit-before-exit": "ACCEPTED",
+        "refund-a": "ACCEPTED",
+        "frontier-boundary": "TOO_LATE",
+        "duplicate-a": "EVENT_DUPLICATE",
+        "contradictory-outcome": "LIFECYCLE_CONFLICT",
+        "changed-event-id": "EVENT_ID_CONFLICT",
+        "advance-frontier": "ACCEPTED",
+        "late-cross-window": "TOO_LATE",
+        "within-lateness": "ACCEPTED",
+        "capture-a": "ACCEPTED",
+        "auth-a-out-of-order": "ACCEPTED",
+        "failed-b": "ACCEPTED",
+        "auth-only": "ACCEPTED",
+        "malformed": "MALFORMED_JSON",
+        "unsupported": "UNSUPPORTED_VERSION",
+        "invalid-amount": "INVALID_SCHEMA"
+      },
+      "fixture_errors": [],
+      "refund_status_after_reordered_review": "REFUNDED"
+    },
+    {
+      "name": "Spark exit after Silver commit and checkpoint restart",
+      "seconds": 117.28,
+      "fault": {
+        "time": "2026-12-23T15:12:57.222608+00:00",
+        "event": "injected_spark_exit_after_commit",
+        "stage": "silver",
+        "batch_id": 3
+      },
+      "stable_checkpoint_query_id_with_new_run_id": true,
+      "duplicate_silver_positions": 0,
+      "gold_matches_batch": true
+    },
+    {
+      "name": "producer interruption and broker cursor resume while Spark was down",
+      "producer_seconds": 10.06,
+      "spark_and_producer_seconds": 172.64,
+      "resume_at": 20,
+      "expected_events": 175,
+      "accepted_events": 175,
+      "lost_events": 0,
+      "duplicate_from_retry": 0,
+      "exact_event_ids_match": true
+    },
+    {
+      "name": "temporary Kafka unavailability",
+      "seconds": 73.02,
+      "observed_init_retries": 5,
+      "expected_events": 63,
+      "accepted_events": 63,
+      "lost_events": 0,
+      "duplicate_from_retry": 0,
+      "exact_event_ids_match": true
+    },
+    {
+      "name": "read-committed replay and durable deduplication",
+      "raw_records_replayed": 255,
+      "new_accepted_events": 0,
+      "gold_unchanged": true,
+      "snapshot": {
+        "versions": {
+          "bronze": 7,
+          "silver": 6,
+          "gold_windows": 5,
+          "gold_quality": 6
+        },
+        "bronze_rows": 510,
+        "silver_rows": 510,
+        "gold_rows": 32,
+        "unique_bronze_positions": true,
+        "unique_silver_positions": true,
+        "unique_accepted_event_ids": true,
+        "unique_accepted_slots": true,
+        "gold_matches_batch": true,
+        "quality_matches_silver": true,
+        "published_to_silver_seconds": {
+          "p50": 7.997,
+          "p95": 7.998,
+          "max": 7.998
+        },
+        "fixture_errors": [],
+        "fixture_observed": {
+          "status-after-refund": "ACCEPTED",
+          "commit-before-exit": "ACCEPTED",
+          "refund-a": "ACCEPTED",
+          "frontier-boundary": "TOO_LATE",
+          "duplicate-a": "EVENT_DUPLICATE",
+          "contradictory-outcome": "LIFECYCLE_CONFLICT",
+          "changed-event-id": "EVENT_ID_CONFLICT",
+          "advance-frontier": "ACCEPTED",
+          "late-cross-window": "TOO_LATE",
+          "within-lateness": "ACCEPTED",
+          "capture-a": "ACCEPTED",
+          "auth-a-out-of-order": "ACCEPTED",
+          "failed-b": "ACCEPTED",
+          "auth-only": "ACCEPTED",
+          "malformed": "MALFORMED_JSON",
+          "unsupported": "UNSUPPORTED_VERSION",
+          "invalid-amount": "INVALID_SCHEMA"
+        },
+        "lifecycle_fixture_a": "REFUNDED",
+        "selected_rows": 255,
+        "selected_accepted_events": [],
+        "selected_dispositions": {
+          "QUARANTINED": 5,
+          "DUPLICATE": 248,
+          "LATE": 2
+        },
+        "totals_by_currency": {
+          "EUR": {
+            "successes": 28,
+            "failures": 1,
+            "refunds": 2,
+            "gross_minor": 102614,
+            "refund_minor": 5680
+          },
+          "GBP": {
+            "successes": 8,
+            "failures": 1,
+            "refunds": 1,
+            "gross_minor": 31718,
+            "refund_minor": 3592
+          },
+          "USD": {
+            "successes": 71,
+            "failures": 4,
+            "refunds": 3,
+            "gross_minor": 330169,
+            "refund_minor": 8430
+          }
+        }
+      }
+    },
+    {
+      "name": "stateful Gold windows",
+      "watermark_drops": 0,
+      "evicted_aggregate_state_rows": 2,
+      "checkpoint_query_runs": {
+        "bronze": [
+          {
+            "query_id": "14c453b7-7f9f-44b8-aa05-ff2f96b428e2",
+            "run_id": "e9e7360f-cf8e-4f8d-bc48-0ff2c51c448b",
+            "time": "2026-12-23T15:09:21.049243+00:00"
+          },
+          {
+            "query_id": "14c453b7-7f9f-44b8-aa05-ff2f96b428e2",
+            "run_id": "66d748db-de97-43dd-9c23-fb61aa764b88",
+            "time": "2026-12-23T15:13:40.796344+00:00"
+          },
+          {
+            "query_id": "14c453b7-7f9f-44b8-aa05-ff2f96b428e2",
+            "run_id": "44a33e27-b4e5-4b52-982d-ca3c440b59cc",
+            "time": "2026-12-23T15:15:48.108394+00:00"
+          }
+        ],
+        "silver": [
+          {
+            "query_id": "0c6faf87-b6bf-46ca-b0d2-8a780926797a",
+            "run_id": "3e61b6ec-f981-4a79-ae38-2dad45697088",
+            "time": "2026-12-23T15:09:21.216969+00:00"
+          },
+          {
+            "query_id": "0c6faf87-b6bf-46ca-b0d2-8a780926797a",
+            "run_id": "0f75da85-fc17-4704-bc16-9311149760fc",
+            "time": "2026-12-23T15:13:40.905716+00:00"
+          },
+          {
+            "query_id": "0c6faf87-b6bf-46ca-b0d2-8a780926797a",
+            "run_id": "e2098be0-0c4a-40b3-b95b-cbd6c98df97f",
+            "time": "2026-12-23T15:15:48.267747+00:00"
+          }
+        ],
+        "gold_windows": [
+          {
+            "query_id": "6b8b977d-73db-4285-87ea-cff123d9e07e",
+            "run_id": "508eec9c-f191-4f64-992e-c87d49f3ffb3",
+            "time": "2026-12-23T15:09:21.399701+00:00"
+          },
+          {
+            "query_id": "6b8b977d-73db-4285-87ea-cff123d9e07e",
+            "run_id": "14339186-7533-494f-bc0b-239ea138ec27",
+            "time": "2026-12-23T15:13:40.966281+00:00"
+          },
+          {
+            "query_id": "6b8b977d-73db-4285-87ea-cff123d9e07e",
+            "run_id": "7dea482f-363b-4ccd-8d58-2ae856963c1f",
+            "time": "2026-12-23T15:15:48.407631+00:00"
+          }
+        ],
+        "gold_quality": [
+          {
+            "query_id": "b781eb1d-80a9-4c24-bd24-91b484302c32",
+            "run_id": "d004c1df-3bd0-4f93-9856-4e3dab150017",
+            "time": "2026-12-23T15:09:21.629715+00:00"
+          },
+          {
+            "query_id": "b781eb1d-80a9-4c24-bd24-91b484302c32",
+            "run_id": "6d667397-c4a3-485c-bca3-903e1afa2d0a",
+            "time": "2026-12-23T15:13:41.061043+00:00"
+          },
+          {
+            "query_id": "b781eb1d-80a9-4c24-bd24-91b484302c32",
+            "run_id": "f97832a5-5be9-496e-a46f-93527bad256e",
+            "time": "2026-12-23T15:15:48.601271+00:00"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+--- a/txintel/streaming.py
++++ b/txintel/streaming.py
+@@ -182,8 +182,6 @@
+ 
+ 
+ def silver_writer(spark):
+-    table = DeltaTable.forPath(spark, path("silver"))
+-
+     def write(batch, batch_id):
+         lookup_started = time.perf_counter()
+         staged = classify(spark, batch).persist(StorageLevel.MEMORY_AND_DISK)
+@@ -212,8 +210,10 @@
+                           "frontier_ts": F.lit(frontier).cast("timestamp"), "processed_at": F.current_timestamp(),
+                       }))
+             sink_started = time.perf_counter()
+-            (table.alias("target").merge(output.alias("source"), "target.source_id = source.source_id")
+-             .whenNotMatchedInsertAll().execute())
++            # The sole Silver writer has already excluded every committed source position.
++            # An interrupted append commits the complete batch or none of it. A retried
++            # batch applies the same ledger lookup before writing any new positions.
++            output.write.format("delta").mode("append").save(path("silver"))
+             if summary["oldest_publication"] is not None:
+                 LATENCY.set(max(0, time.time() - summary["oldest_publication"] / 1000))
+             log("silver_commit", batch_id=batch_id, rows=summary["count"], admission_frontier=frontier,
